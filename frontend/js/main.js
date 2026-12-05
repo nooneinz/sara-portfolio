@@ -58,6 +58,7 @@
     root.dir = l === "en" ? "ltr" : "rtl";
     document.querySelectorAll("[data-en]").forEach((el) => { el.innerHTML = l === "en" ? el.dataset.en : el.dataset.ar; });
     document.querySelectorAll("[data-en-ph]").forEach((el) => el.setAttribute("placeholder", l === "en" ? el.dataset.enPh : el.dataset.arPh));
+    document.querySelectorAll("[data-en-label]").forEach((el) => el.setAttribute("aria-label", l === "en" ? el.dataset.enLabel : el.dataset.arLabel));
     buildRolls();
     if (langBtn) { setRoll(langBtn, l === "en" ? "عربي" : "EN"); langBtn.setAttribute("aria-label", t("sw")); }
     document.querySelector(".logo")?.setAttribute("aria-label", t("home"));
@@ -659,6 +660,21 @@
     }), { threshold: 0.6 });
     document.querySelectorAll("[data-count]").forEach((el) => co.observe(el));
   }
+
+
+  /* ---------------- Carousel arrows + position ---------------- */
+  document.querySelectorAll(".drag-hint").forEach((hint) => {
+    const tr = hint.parentElement.querySelector(".track");
+    if (!tr) return;
+    const n = hint.querySelector(".hint-n");
+    const slidesOf = () => [...tr.children];
+    const cur = () => { const s = slidesOf(); const i = s.findIndex((x) => x.classList.contains("is-current")); return i < 0 ? 0 : i; };
+    const show = () => { n.textContent = `${String(cur() + 1).padStart(2, "0")} / ${String(slidesOf().length).padStart(2, "0")}`; };
+    hint.querySelector(".arrow-prev").addEventListener("click", () => { const s = slidesOf(); glideTo(tr, s[clamp(cur() - 1, 0, s.length - 1)], true); });
+    hint.querySelector(".arrow-next").addEventListener("click", () => { const s = slidesOf(); glideTo(tr, s[clamp(cur() + 1, 0, s.length - 1)], true); });
+    new MutationObserver(show).observe(tr, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
+    show();
+  });
 
   if (lang === "en") applyLang("en");
   else { buildRolls(); if (langBtn) setRoll(langBtn, "EN");  }
