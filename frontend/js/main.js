@@ -409,17 +409,9 @@
   let items = [];
 
   /* ---------- Showcase: projects side by side, one at a time ----------
-     A horizontal track with snap points. A bar under it (dots, arrows, counter) and an
-     index of every project let a visitor reach any project without long scrolling. */
+     A horizontal track with snap points: swipe, drag, scroll sideways or use the arrow keys. */
   const track = document.getElementById("track");
   const showcase = document.getElementById("showcase");
-  const dotsEl = document.getElementById("bar-dots");
-  const countEl = document.getElementById("bar-count");
-  const prevBtn = document.getElementById("slide-prev");
-  const nextBtn = document.getElementById("slide-next");
-  const indexBtn = document.getElementById("index-open");
-  const indexPanel = document.getElementById("index-panel");
-  const indexList = document.getElementById("index-list");
   let slide = 0;
   let slideIO = null;
 
@@ -453,10 +445,31 @@
   function markSlide(i) {
     slide = i;
     [...track.children].forEach((s, k) => s.classList.toggle("is-current", k === i));
-    [...dotsEl.children].forEach((d, k) => d.toggleAttribute("aria-current", k === i));
-    countEl.textContent = `${pad(i + 1)} / ${pad(items.length)}`;
-    prevBtn.disabled = i === 0;
-    nextBtn.disabled = i === items.length - 1;
+  }
+  const slidesKeys = (tr, getIdx, count, go) => tr.addEventListener("keydown", (e) => {
+    if (e.target !== tr) return;
+    const rtl = root.dir === "rtl";
+    const dir = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, Home: -Infinity, End: Infinity }[e.key];
+    if (dir === undefined) return;
+    e.preventDefault();
+    go(Number.isFinite(dir) ? getIdx() + dir : dir < 0 ? 0 : count() - 1);
+  });
+  /* Mouse drag scrolls a track like a swipe does on touch screens. */
+  function enableDrag(tr) {
+    let down = null, moved = false;
+    tr.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0) return; down = { x: e.clientX, left: tr.scrollLeft }; moved = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 6) { moved = true; tr.classList.add("is-dragging"); glideStop(tr); }
+      if (moved) tr.scrollLeft = down.left - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!down) return;
+      down = null;
+      tr.classList.remove("is-dragging");
+    });
+    tr.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
 
   function renderShowcase() {
@@ -464,9 +477,7 @@
     showcase.setAttribute("aria-label", lang === "en" ? "Projects" : "المشاريع");
     track.innerHTML = items.map((p, i) => {
       let side = "";
-      if (p.image) {
-        side = `<a class="slide-shot" href="#work/${escHtml(p.id)}" tabindex="-1" aria-hidden="true"><img src="${escHtml(p.image)}" alt="" ${i > 1 ? 'loading="lazy"' : ""} decoding="async" /></a>`;
-      } else if (p.metric) {
+      if (p.metric) {
         side = `<div class="slide-metric"><strong lang="en" dir="ltr">${escHtml(p.metric)}</strong><span>${pick(p, "metric")}</span></div>`;
       } else {
         side = `<p class="slide-solution">${pick(p, "solution")}</p>`;
@@ -484,17 +495,6 @@
       </li>`;
     }).join("");
 
-    dotsEl.innerHTML = items.map((p, i) => `<button type="button" class="bar-dot" data-i="${i}" aria-label="${pad(i + 1)} — ${escHtml(p.title)}"></button>`).join("");
-    indexList.innerHTML = items.map((p, i) => `<li><button type="button" class="index-item" data-i="${i}">
-        <span class="index-n" lang="en" dir="ltr">${pad(i + 1)}</span>
-        <span class="index-t" lang="en" dir="ltr">${escHtml(p.title)}</span>
-        <span class="index-k">${pick(p, "kind")}</span>
-      </button></li>`).join("");
-    prevBtn.setAttribute("aria-label", t("prev"));
-    nextBtn.setAttribute("aria-label", t("next"));
-    document.getElementById("index-label").textContent = t("index");
-    indexPanel.setAttribute("aria-label", t("indexTitle"));
-
     slideIO?.disconnect();
     slideIO = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) markSlide([...track.children].indexOf(e.target)); });
@@ -506,87 +506,30 @@
     buildRolls();
   }
 
-  prevBtn.addEventListener("click", () => goTo(slide - 1));
-  nextBtn.addEventListener("click", () => goTo(slide + 1));
-  dotsEl.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-i]");
-    if (b) goTo(Number(b.dataset.i));
-  });
-  track.addEventListener("keydown", (e) => {
-    if (e.target !== track) return;
-    const rtl = root.dir === "rtl";
-    const dir = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, Home: -Infinity, End: Infinity }[e.key];
-    if (dir === undefined) return;
-    e.preventDefault();
-    goTo(Number.isFinite(dir) ? slide + dir : dir < 0 ? 0 : items.length - 1);
-  });
-
-  /* Quick index: every project in one panel, one click to jump */
-  let indexReturn = null;
-  const setIndex = (open) => {
-    indexPanel.hidden = !open;
-    indexBtn.setAttribute("aria-expanded", String(open));
-    if (open) { indexReturn = indexBtn; indexList.querySelector(`[data-i="${slide}"]`)?.focus({ preventScroll: true }); }
-    else if (indexReturn) { indexReturn.focus({ preventScroll: true }); indexReturn = null; }
-  };
-  indexBtn.addEventListener("click", () => setIndex(indexPanel.hidden));
-  indexList.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-i]");
-    if (!b) return;
-    setIndex(false);
-    goTo(Number(b.dataset.i));
-  });
-  document.addEventListener("click", (e) => {
-    if (!indexPanel.hidden && !e.target.closest("#index-panel, #index-open")) setIndex(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !indexPanel.hidden) { e.stopPropagation(); setIndex(false); }
-  }, true);
-  // The panel belongs to the works section: close it when the section leaves the screen.
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !indexPanel.hidden) { indexPanel.hidden = true; indexBtn.setAttribute("aria-expanded", "false"); } })
-    .observe(document.getElementById("projects"));
+  slidesKeys(track, () => slide, () => items.length, goTo);
+  enableDrag(track);
 
   /* ---------- Certificates showcase: same behaviour as the projects, one issuer per slide ---------- */
   const certTrack = document.getElementById("cert-track");
-  const certPrev = document.getElementById("cert-prev");
-  const certNext = document.getElementById("cert-next");
-  const certDots = document.getElementById("cert-dots");
-  const certCount = document.getElementById("cert-count");
-  let certIdx = 0;
   function labelCerts() {
     if (!certTrack) return;
-    certPrev.setAttribute("aria-label", t("prev"));
-    certNext.setAttribute("aria-label", t("next"));
     document.getElementById("cert-showcase").setAttribute("aria-label", lang === "en" ? "Certificates" : "الشهادات");
   }
   if (certTrack) {
     const slides = [...certTrack.children];
+    let certIdx = 0;
     const goCert = (i, smooth = true) => glideTo(certTrack, slides[clamp(i, 0, slides.length - 1)], smooth);
-    const markCert = (i) => {
-      certIdx = i;
-      slides.forEach((s, k) => s.classList.toggle("is-current", k === i));
-      [...certDots.children].forEach((d, k) => d.toggleAttribute("aria-current", k === i));
-      certCount.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
-      certPrev.disabled = i === 0;
-      certNext.disabled = i === slides.length - 1;
-    };
-    certDots.innerHTML = slides.map((s, i) => `<button type="button" class="bar-dot" data-i="${i}" aria-label="${pad(i + 1)} — ${escHtml(s.querySelector(".slide-title").textContent)}"></button>`).join("");
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) markCert(slides.indexOf(e.target)); });
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        certIdx = slides.indexOf(e.target);
+        slides.forEach((s, k) => s.classList.toggle("is-current", k === certIdx));
+      });
     }, { root: certTrack, threshold: 0.6 });
     slides.forEach((s) => io.observe(s));
-    markCert(0);
-    certPrev.addEventListener("click", () => goCert(certIdx - 1));
-    certNext.addEventListener("click", () => goCert(certIdx + 1));
-    certDots.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) goCert(Number(b.dataset.i)); });
-    certTrack.addEventListener("keydown", (e) => {
-      if (e.target !== certTrack) return;
-      const rtl = root.dir === "rtl";
-      const dir = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, Home: -Infinity, End: Infinity }[e.key];
-      if (dir === undefined) return;
-      e.preventDefault();
-      goCert(Number.isFinite(dir) ? certIdx + dir : dir < 0 ? 0 : slides.length - 1);
-    });
+    slides[0]?.classList.add("is-current");
+    slidesKeys(certTrack, () => certIdx, () => slides.length, goCert);
+    enableDrag(certTrack);
   }
 
   /* ---------- Project page (#work/<id>) ---------- */
@@ -685,7 +628,7 @@
     try {
       const res = await fetch("data/projects.json", { cache: "no-cache" });
       if (!res.ok) return;
-      items = await res.json();
+      items = (await res.json()).map((p) => ({ ...p, image: null })); // no project screenshots
       renderWorks();
       route();
     } catch { /* keep the section empty */ }
