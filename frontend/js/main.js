@@ -691,6 +691,7 @@
 
   /* ---------------- Floating chat ---------------- */
   const chatFab = document.getElementById("chat-fab"), chatPanel = document.getElementById("chat-panel");
+  if (chatFab && chatPanel) document.body.append(chatFab, chatPanel); // top level, so no section stacking context can paint over it
   const setChat = (open) => { chatPanel?.classList.toggle("is-open", open); chatFab?.setAttribute("aria-expanded", String(open)); if (open) document.getElementById("chat-input")?.focus({ preventScroll: true }); };
   chatFab?.addEventListener("click", () => setChat(!chatPanel.classList.contains("is-open")));
   document.querySelectorAll('a[href="#ask"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); setChat(true); }));

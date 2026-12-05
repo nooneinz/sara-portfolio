@@ -1151,3 +1151,7 @@ html[dir="rtl"] .drag-hint .arrow-next { transform: scaleX(-1); }
 
 .chat-fab { width: 56px; height: 56px; min-height: 0; padding: 0; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); cursor: pointer; transition: background-color var(--t) var(--ease), transform var(--t) var(--ease); }
 .chat-fab:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+/* The chat panel is opaque: page text must never show through it */
+.intro-chat.glass { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--line-strong); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+.intro-chat .chat, .intro-chat .chat-head, .intro-chat .chat-log, .intro-chat .chat-form { background: transparent; }
