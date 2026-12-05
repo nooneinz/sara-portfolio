@@ -409,6 +409,9 @@
   const pick = (p, k) => escHtml(lang === "en" ? p[k + "_en"] : p[k + "_ar"]);
   const pad = (n, len = 2) => String(n).padStart(len, "0");
   let items = [];
+  let showAll = false; // the journey starts with the three strongest projects; the rest sit one tap away
+  const TOP = 3;
+  const shown = () => (showAll ? items : items.slice(0, TOP));
 
   /* ---------- Showcase: projects side by side, one at a time ----------
      A horizontal track with snap points: swipe, drag, scroll sideways or use the arrow keys. */
@@ -443,7 +446,7 @@
     };
     g.raf = requestAnimationFrame(step);
   }
-  const goTo = (i, smooth = true) => glideTo(track, track.children[clamp(i, 0, items.length - 1)], smooth);
+  const goTo = (i, smooth = true) => glideTo(track, track.children[clamp(i, 0, shown().length - 1)], smooth);
   function markSlide(i) {
     slide = i;
     [...track.children].forEach((s, k) => s.classList.toggle("is-current", k === i));
@@ -477,16 +480,17 @@
   function renderShowcase() {
     track.setAttribute("aria-label", lang === "en" ? "Projects" : "المشاريع");
     showcase.setAttribute("aria-label", lang === "en" ? "Projects" : "المشاريع");
-    track.innerHTML = items.map((p, i) => {
+    const list = shown();
+    track.innerHTML = list.map((p, i) => {
       let side = "";
       if (p.metric) {
         side = `<div class="slide-metric"><strong lang="en" dir="ltr">${escHtml(p.metric)}</strong><span>${pick(p, "metric")}</span></div>`;
       } else {
         side = `<p class="slide-solution">${pick(p, "solution")}</p>`;
       }
-      return `<li class="slide" aria-roledescription="slide" aria-label="${pad(i + 1)} / ${pad(items.length)}">
+      return `<li class="slide" aria-roledescription="slide" aria-label="${pad(i + 1)} / ${pad(list.length)}">
         <div class="slide-text">
-          <p class="slide-n" lang="en" dir="ltr">${pad(i + 1)} / ${pad(items.length)}</p>
+          <p class="slide-n" lang="en" dir="ltr">${pad(i + 1)} / ${pad(list.length)}</p>
           <h3 class="slide-title" lang="en" dir="ltr">${escHtml(p.title)}</h3>
           <p class="slide-kind">${pick(p, "kind")}</p>
           <p class="slide-problem">${pick(p, "problem")}</p>
@@ -502,13 +506,21 @@
       entries.forEach((e) => { if (e.isIntersecting) markSlide([...track.children].indexOf(e.target)); });
     }, { root: track, threshold: 0.6 });
     [...track.children].forEach((s) => slideIO.observe(s));
-    markSlide(clamp(slide, 0, items.length - 1));
+    slide = clamp(slide, 0, list.length - 1);
+    markSlide(slide);
+    const allBtn = document.getElementById("all-toggle");
+    if (allBtn) {
+      allBtn.hidden = items.length <= TOP;
+      allBtn.querySelector("span").textContent = showAll ? (lang === "en" ? "Show top 3 only" : "عرض الأهم فقط") : (lang === "en" ? `All ${items.length} projects` : `كل المشاريع (${items.length})`);
+    }
+    document.dispatchEvent(new Event("showcase-updated"));
     goTo(slide, false);
     labelCerts();
     buildRolls();
   }
 
-  slidesKeys(track, () => slide, () => items.length, goTo);
+  slidesKeys(track, () => slide, () => shown().length, goTo);
+  document.getElementById("all-toggle")?.addEventListener("click", () => { showAll = !showAll; slide = 0; renderShowcase(); goTo(0, false); });
   enableDrag(track);
 
   /* ---------- Certificates showcase: same behaviour as the projects, one issuer per slide ---------- */
@@ -675,6 +687,14 @@
     new MutationObserver(show).observe(tr, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
     show();
   });
+
+
+  /* ---------------- Floating chat ---------------- */
+  const chatFab = document.getElementById("chat-fab"), chatPanel = document.getElementById("chat-panel");
+  const setChat = (open) => { chatPanel?.classList.toggle("is-open", open); chatFab?.setAttribute("aria-expanded", String(open)); if (open) document.getElementById("chat-input")?.focus({ preventScroll: true }); };
+  chatFab?.addEventListener("click", () => setChat(!chatPanel.classList.contains("is-open")));
+  document.querySelectorAll('a[href="#ask"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); setChat(true); }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && chatPanel?.classList.contains("is-open")) { setChat(false); chatFab?.focus(); } });
 
   if (lang === "en") applyLang("en");
   else { buildRolls(); if (langBtn) setRoll(langBtn, "EN");  }

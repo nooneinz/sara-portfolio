@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261206f" />
+  <link rel="stylesheet" href="css/styles.css?v=20261206h" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
@@ -120,7 +120,8 @@
           </div>
         </div>
 
-        <div class="intro-chat glass">
+        <button type="button" class="chat-fab pill pill-accent" id="chat-fab" aria-controls="ask" aria-expanded="false"><span data-en="Ask Sara">اسأل سارة</span></button>
+        <div class="intro-chat glass" id="chat-panel">
         <div id="ask" class="chat" aria-label="المساعد الذكي">
           <div class="chat-head">
             <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -164,6 +165,7 @@
           <ul class="track" id="track" tabindex="0"></ul>
         </div>
         <div class="drag-hint"><button type="button" class="arrow arrow-prev" aria-label="السابق" data-ar-label="السابق" data-en-label="Previous">→</button><button type="button" class="arrow arrow-next" aria-label="التالي" data-ar-label="التالي" data-en-label="Next">→</button><span class="hint-text" data-en="Drag or swipe to browse">اسحبي أو مرّري للتصفح</span><span class="hint-n" lang="en" dir="ltr"></span></div>
+        <p class="all-wrap"><button type="button" class="pill pill-ghost" id="all-toggle" hidden><span>كل المشاريع</span></button></p>
       </div>
     </section>
 
@@ -258,220 +260,6 @@
             <div class="xp-date"><span data-en="Jul 2026 — Sep 2026">يوليو 2026 — سبتمبر 2026</span></div>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- ================= ENTREPRENEURSHIP ================= -->
-    <section id="entrepreneurship" class="entrepreneurship" data-scene="c" data-veil="high">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="display section-title" data-en="Entrepreneurship &amp; community">ريادة الأعمال والمجتمع</h2>
-          <p class="section-lead" data-en="I am growing Baseera from a project into a viable venture: a real problem, a real user, and a business that can stand on its own.">أطوّر «بصيرة» من مشروع إلى مشروع ريادي قابل للاستمرار: مشكلة حقيقية، ومستخدم حقيقي، وعمل يقدر يقف بنفسه.</p>
-          <p class="ent-cta"><a class="pill pill-ink" href="#projects"><span data-roll data-en="See Baseera">شاهد بصيرة</span><span class="pill-dot" aria-hidden="true">→</span></a></p>
-        </header>
-        <ul class="ent-list">
-          <li class="ent-row">
-            <div class="ent-date" data-en="20 — 24 Sep 2026">20 — 24 سبتمبر 2026</div>
-            <div class="ent-main">
-              <h3 class="ent-title" data-en="Entrepreneurship Camp for Innovators">معسكر رواد ريادة الأعمال للمبتكرين</h3>
-              <p class="xp-role" data-en="University track · with Riyada and the Ministry of Higher Education, Research &amp; Innovation">فئة التعليم الجامعي · بالتعاون مع ريادة ووزارة التعليم العالي والبحث العلمي والابتكار</p>
-              <p class="xp-desc" data-en="Five days that confirmed real innovation does not start with technology alone but with understanding real problems and creating tangible value. This is where I began to see Baseera as a venture.">خمسة أيام أكدت لي إن الابتكار الحقيقي ما يبدأ بالتقنية وحدها، بل بفهم المشكلات الحقيقية وصناعة أثر ملموس. هنا بدأت أنظر لبصيرة كمشروع ريادي.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Entrepreneurship</li><li>Innovation</li><li>Riyada</li></ul>
-            </div>
-            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/camp.jpg" alt="معسكر رواد ريادة الأعمال للمبتكرين" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
-          </li>
-          <li class="ent-row">
-            <div class="ent-date" data-en="25 — 29 Oct 2026">25 — 29 أكتوبر 2026</div>
-            <div class="ent-main">
-              <h3 class="ent-title" data-en="Developing local suppliers for SMEs">تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة</h3>
-              <p class="xp-role" data-en="Al-Ansar Institute · Riyada · Muscat Entrepreneurship Hall">معهد الأنصار للعلوم الإدارية · ريادة · قاعة ريادة الأعمال بمسقط</p>
-              <p class="xp-desc" data-en="A 25-hour training programme under the Ministry of Labour, linking an idea to the supply chain and to working with small and medium enterprises. I received a certificate of attendance.">برنامج تدريبي من 25 ساعة تحت إشراف وزارة العمل، يربط الفكرة بسلسلة التوريد والعمل مع المؤسسات الصغيرة والمتوسطة. حصلت فيه على شهادة حضور.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>SMEs</li><li>Supply chain</li><li>25 hours</li></ul>
-            </div>
-            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/smes-1.jpg" alt="تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/smes-2.jpg" alt="تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
-          </li>
-          <li class="ent-row">
-            <div class="ent-date" data-en="Jul 2026">يوليو 2026</div>
-            <div class="ent-main">
-              <h3 class="ent-title" data-en="Engineer It With AI launch">حفل تدشين مسابقة Engineer It With AI</h3>
-              <p class="xp-role" data-en="Ministry of Transport, Communications &amp; IT · Madaar">وزارة النقل والاتصالات وتقنية المعلومات · Madaar</p>
-              <p class="xp-desc" data-en="I attended the launch ceremony, where we presented Baseera to fellow innovators, the first step in turning it from a technical project into a venture.">حضرت حفل التدشين وعرضنا فيه فكرة مشروع «بصيرة» أمام المبتكرين، وكانت أول خطوة لتحويله من مشروع تقني إلى مشروع ريادي.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Pitch</li><li>Baseera</li><li>Agentic AI</li></ul>
-            </div>
-            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/eia-1.jpg" alt="حفل تدشين مسابقة Engineer It With AI" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/eia-2.jpg" alt="حفل تدشين مسابقة Engineer It With AI" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
-          </li>
-        </ul>
-        <h3 id="community" class="ent-sub" data-en="Workshops &amp; community">الورش والمجتمع</h3>
-        <ul class="ent-list">
-          <li class="ent-row">
-            <div class="ent-date" data-en="16 Nov 2026">16 نوفمبر 2026</div>
-            <div class="ent-main">
-              <h3 class="ent-title" data-en="Workshop: Claude, your coding partner">ورشة «Claude شريكك في البرمجة»</h3>
-              <p class="xp-role" data-en="Majan Programmers">مجان للمبرمجين · Majan Programmers</p>
-              <p class="xp-desc" data-en="A hands-on workshop where we built practical projects and tested how AI can be a partner that saves time and supports continuous development. I received a certificate of appreciation.">ورشة تطبيقية بنينا فيها مشاريع عملية واختبرنا كيف يصير الذكاء الاصطناعي شريكًا يختصر الوقت ويساعد في التطوير المستمر. حصلت على شهادة شكر وتقدير.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Claude</li><li>AI-assisted coding</li></ul>
-            </div>
-            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/community/claude-workshop.jpg" alt="ورشة «Claude شريكك في البرمجة»" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
-          </li>
-          <li class="ent-row">
-            <div class="ent-date" data-en="2 Oct 2026">2 أكتوبر 2026</div>
-            <div class="ent-main">
-              <h3 class="ent-title" data-en="Workshop: Analytical thinking for programmers">ورشة «التفكير التحليلي للمبرمجين»</h3>
-              <p class="xp-role" data-en="Majan Programmers with Ramz · led by Khalfan Al-Omari">مجان للمبرمجين بالتعاون مع رمز · مع الأستاذ خلفان العمري</p>
-              <p class="xp-desc" data-en="I learned to start from the root of the problem, try it by hand on a small example, break it down before building, find likely failure points, and think for myself before reaching for ready-made answers.">تعلمت أبدأ بفهم أصل المشكلة، وأجرّبها يدويًا على مثال صغير، وأقسّمها قبل البناء، وأحدد نقاط الخطأ المحتملة، وأعتمد على تفكيري قبل الحلول الجاهزة.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Problem solving</li><li>Analytical thinking</li></ul>
-            </div>
-            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/community/analytical-thinking.jpg" alt="ورشة «التفكير التحليلي للمبرمجين»" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
-          </li>
-          <li class="ent-row">
-            <div class="ent-date" data-en="2026">2026</div>
-            <div class="ent-main">
-              <h3 class="ent-title" data-en="Majan youth empowerment programme · first edition">برنامج مجان لتمكين الشباب · النسخة الأولى</h3>
-              <p class="xp-role" data-en="Majan Programmers">Majan Programmers</p>
-              <p class="xp-desc" data-en="The programme began with Angular fundamentals and building projects with it, then hands-on workshops on CSS frameworks and modern web interfaces.">بدأ البرنامج بأساسيات Angular وبناء المشاريع بها، ثم ورش تطبيقية على أطر CSS وواجهات الويب الحديثة.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Angular</li><li>CSS</li><li>Web</li></ul>
-            </div>
-            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/community/majan-program.jpg" alt="برنامج مجان لتمكين الشباب · النسخة الأولى" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ================= TIMELINE 2026 ================= -->
-    <section id="timeline" class="timeline" data-scene="c" data-veil="high">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="display section-title" data-en="2026, month by month">٢٠٢٦ شهرًا بشهر</h2>
-          <p class="section-lead" data-en="Everything I finished, joined and built this year.">كل ما أنجزته وانضممت له وبنيته هذه السنة.</p>
-        </header>
-        <ol class="tl">
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="4 — 6 Mar">4 — 6 مارس</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#achievements"><h3 class="tl-title" data-en="Machine learning foundations">أساسيات تعلّم الآلة</h3></a>
-              <p class="xp-desc" data-en="Completed Machine Learning with Python and A Quick Introduction to Machine Learning on Cognitive Class.">أنهيت دورتي Machine Learning with Python وA Quick Introduction to Machine Learning على Cognitive Class.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Certificate</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="14 Apr">14 أبريل</p>
-            <div class="tl-body">
-              <h3 class="tl-title" data-en="ChatGPT Alternatives Workshop">ورشة بدائل ChatGPT</h3>
-              <p class="xp-desc" data-en="An intensive Skillova workshop on bringing specialised AI tools such as Claude into daily workflows.">ورشة مكثفة من Skillova لدمج أدوات ذكاء اصطناعي متخصصة في سير العمل، مثل Claude.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Workshop</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="May">مايو</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#projects"><h3 class="tl-title" data-en="Purchase Prediction Engine and an IBM credential">محرك التنبؤ بالشراء وشهادة IBM</h3></a>
-              <p class="xp-desc" data-en="Built a TensorFlow neural network that predicts purchase intent with up to 89% accuracy, and earned Make Agentic AI Work for You from IBM (16 May).">بنيت نموذج شبكة عصبية بـ TensorFlow يتوقع نية الشراء بدقة حتى 89%، وحصلت على Make Agentic AI Work for You من IBM (16 مايو).</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Project</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="5 — 9 Jul">5 — 9 يوليو</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#experience"><h3 class="tl-title" data-en="Training in IT and AI">تدريب في تكنولوجيا المعلومات والذكاء الاصطناعي</h3></a>
-              <p class="xp-desc" data-en="Five days and 45 hours in Muscat, with a certificate of attendance approved by the Ministry of Higher Education, Research and Innovation.">خمسة أيام و45 ساعة في مسقط، وحصلت على شهادة حضور معتمدة من وزارة التعليم العالي والبحث العلمي والابتكار.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Training</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="15 Jul">15 يوليو</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#achievements"><h3 class="tl-title" data-en="Graduated with First Class Honours">التخرج بمرتبة الشرف الأولى</h3></a>
-              <p class="xp-desc" data-en="BSc (Hons) in Computer Science (Artificial Intelligence) from Cardiff Metropolitan University through Gulf College, GPA 3.9.">بكالوريوس العلوم بمرتبة الشرف في علوم الحاسوب (الذكاء الاصطناعي) من جامعة كارديف متروبوليتان عبر كلية الخليج، بمعدل 3.9.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Milestone</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="Jul">يوليو</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#entrepreneurship"><h3 class="tl-title" data-en="Engineer It With AI launch">تدشين مسابقة Engineer It With AI</h3></a>
-              <p class="xp-desc" data-en="Attended the launch and presented Baseera, then the intensive boot camp on Agentic AI, UX design and prototyping with the Ministry of Transport, Communications and IT.">حضرت حفل التدشين وعرضنا مشروع «بصيرة»، ثم المعسكر المكثف في Agentic AI وتصميم تجربة المستخدم والنماذج الأولية مع وزارة النقل والاتصالات وتقنية المعلومات.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Competition</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="Jul">يوليو</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#achievements"><h3 class="tl-title" data-en="IBM cybersecurity and generative AI">أمن المعلومات والذكاء التوليدي من IBM</h3></a>
-              <p class="xp-desc" data-en="Earned Cybersecurity Fundamentals and Generative AI Essentials (29 July) from IBM SkillsBuild.">حصلت على Cybersecurity Fundamentals وGenerative AI Essentials (29 يوليو) من IBM SkillsBuild.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Certificate</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="Sep">سبتمبر</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#experience"><h3 class="tl-title" data-en="Joined Majan Programmers">بداية التدريب في Majan Programmers</h3></a>
-              <p class="xp-desc" data-en="Started as a remote full stack web developer trainee, from Angular fundamentals to building projects.">بدأت التدريب كمطوّرة ويب شاملة عن بُعد، من أساسيات Angular إلى بناء المشاريع.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Experience</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="Sep">سبتمبر</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#achievements"><h3 class="tl-title" data-en="Eight IBM AI credentials">ثماني شهادات IBM في الذكاء الاصطناعي</h3></a>
-              <p class="xp-desc" data-en="Completed the Agentic AI, RAG and generative AI tracks: LangGraph, CrewAI, LangChain, MCP and vector databases.">أكملت مسارات Agentic AI وRAG والذكاء التوليدي: LangGraph وCrewAI وLangChain والـ MCP وقواعد البيانات المتجهة.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Certificate</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="20 — 24 Sep">20 — 24 سبتمبر</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#entrepreneurship"><h3 class="tl-title" data-en="Entrepreneurship Camp for Innovators">معسكر رواد ريادة الأعمال للمبتكرين</h3></a>
-              <p class="xp-desc" data-en="Five days with Riyada, where I began to see Baseera as a venture.">خمسة أيام بالتعاون مع ريادة، بدأت فيها أنظر لبصيرة كمشروع ريادي.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Entrepreneurship</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="2 Oct">2 أكتوبر</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#community"><h3 class="tl-title" data-en="Analytical thinking for programmers">ورشة التفكير التحليلي للمبرمجين</h3></a>
-              <p class="xp-desc" data-en="A Majan Programmers workshop with Khalfan Al-Omari on understanding the problem before building the solution.">ورشة من مجان للمبرمجين مع الأستاذ خلفان العمري عن فهم المشكلة قبل بناء الحل.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Workshop</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="25 — 29 Oct">25 — 29 أكتوبر</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#entrepreneurship"><h3 class="tl-title" data-en="Developing local suppliers for SMEs">تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة</h3></a>
-              <p class="xp-desc" data-en="A 25-hour programme at the Muscat Entrepreneurship Hall under the Ministry of Labour.">برنامج من 25 ساعة في قاعة ريادة الأعمال بمسقط بإشراف وزارة العمل.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Entrepreneurship</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="Nov">نوفمبر</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#experience"><h3 class="tl-title" data-en="Joined Omantel">الانضمام إلى عُمانتل</h3></a>
-              <p class="xp-desc" data-en="Started training in Omantel’s digital IT support unit in Muscat while continuing to build AI projects.">بدأت التدريب في وحدة الدعم التقني الرقمي بعُمانتل في مسقط، مع الاستمرار في بناء مشاريع الذكاء الاصطناعي.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Experience</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <p class="tl-date" data-en="16 Nov">16 نوفمبر</p>
-            <div class="tl-body">
-              <a class="tl-link" href="#community"><h3 class="tl-title" data-en="Claude, your coding partner workshop">ورشة Claude شريكك في البرمجة</h3></a>
-              <p class="xp-desc" data-en="A hands-on Majan Programmers workshop, with a certificate of appreciation.">ورشة تطبيقية من مجان للمبرمجين، وحصلت على شهادة شكر وتقدير.</p>
-              <ul class="tags" lang="en" dir="ltr"><li>Workshop</li></ul>
-            </div>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -771,6 +559,220 @@
         </p>
       </div>
     </section>
+
+    <!-- ================= ENTREPRENEURSHIP ================= -->
+    <section id="entrepreneurship" class="entrepreneurship" data-scene="c" data-veil="high">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="display section-title" data-en="Entrepreneurship &amp; community">ريادة الأعمال والمجتمع</h2>
+          <p class="section-lead" data-en="I am growing Baseera from a project into a viable venture: a real problem, a real user, and a business that can stand on its own.">أطوّر «بصيرة» من مشروع إلى مشروع ريادي قابل للاستمرار: مشكلة حقيقية، ومستخدم حقيقي، وعمل يقدر يقف بنفسه.</p>
+          <p class="ent-cta"><a class="pill pill-ink" href="#projects"><span data-roll data-en="See Baseera">شاهد بصيرة</span><span class="pill-dot" aria-hidden="true">→</span></a></p>
+        </header>
+        <ul class="ent-list">
+          <li class="ent-row">
+            <div class="ent-date" data-en="20 — 24 Sep 2026">20 — 24 سبتمبر 2026</div>
+            <div class="ent-main">
+              <h3 class="ent-title" data-en="Entrepreneurship Camp for Innovators">معسكر رواد ريادة الأعمال للمبتكرين</h3>
+              <p class="xp-role" data-en="University track · with Riyada and the Ministry of Higher Education, Research &amp; Innovation">فئة التعليم الجامعي · بالتعاون مع ريادة ووزارة التعليم العالي والبحث العلمي والابتكار</p>
+              <p class="xp-desc" data-en="Five days that confirmed real innovation does not start with technology alone but with understanding real problems and creating tangible value. This is where I began to see Baseera as a venture.">خمسة أيام أكدت لي إن الابتكار الحقيقي ما يبدأ بالتقنية وحدها، بل بفهم المشكلات الحقيقية وصناعة أثر ملموس. هنا بدأت أنظر لبصيرة كمشروع ريادي.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Entrepreneurship</li><li>Innovation</li><li>Riyada</li></ul>
+            </div>
+            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/camp.jpg" alt="معسكر رواد ريادة الأعمال للمبتكرين" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
+          </li>
+          <li class="ent-row">
+            <div class="ent-date" data-en="25 — 29 Oct 2026">25 — 29 أكتوبر 2026</div>
+            <div class="ent-main">
+              <h3 class="ent-title" data-en="Developing local suppliers for SMEs">تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة</h3>
+              <p class="xp-role" data-en="Al-Ansar Institute · Riyada · Muscat Entrepreneurship Hall">معهد الأنصار للعلوم الإدارية · ريادة · قاعة ريادة الأعمال بمسقط</p>
+              <p class="xp-desc" data-en="A 25-hour training programme under the Ministry of Labour, linking an idea to the supply chain and to working with small and medium enterprises. I received a certificate of attendance.">برنامج تدريبي من 25 ساعة تحت إشراف وزارة العمل، يربط الفكرة بسلسلة التوريد والعمل مع المؤسسات الصغيرة والمتوسطة. حصلت فيه على شهادة حضور.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>SMEs</li><li>Supply chain</li><li>25 hours</li></ul>
+            </div>
+            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/smes-1.jpg" alt="تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/smes-2.jpg" alt="تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
+          </li>
+          <li class="ent-row">
+            <div class="ent-date" data-en="Jul 2026">يوليو 2026</div>
+            <div class="ent-main">
+              <h3 class="ent-title" data-en="Engineer It With AI launch">حفل تدشين مسابقة Engineer It With AI</h3>
+              <p class="xp-role" data-en="Ministry of Transport, Communications &amp; IT · Madaar">وزارة النقل والاتصالات وتقنية المعلومات · Madaar</p>
+              <p class="xp-desc" data-en="I attended the launch ceremony, where we presented Baseera to fellow innovators, the first step in turning it from a technical project into a venture.">حضرت حفل التدشين وعرضنا فيه فكرة مشروع «بصيرة» أمام المبتكرين، وكانت أول خطوة لتحويله من مشروع تقني إلى مشروع ريادي.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Pitch</li><li>Baseera</li><li>Agentic AI</li></ul>
+            </div>
+            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/eia-1.jpg" alt="حفل تدشين مسابقة Engineer It With AI" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/entrepreneurship/eia-2.jpg" alt="حفل تدشين مسابقة Engineer It With AI" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
+          </li>
+        </ul>
+        <h3 id="community" class="ent-sub" data-en="Workshops &amp; community">الورش والمجتمع</h3>
+        <ul class="ent-list">
+          <li class="ent-row">
+            <div class="ent-date" data-en="16 Nov 2026">16 نوفمبر 2026</div>
+            <div class="ent-main">
+              <h3 class="ent-title" data-en="Workshop: Claude, your coding partner">ورشة «Claude شريكك في البرمجة»</h3>
+              <p class="xp-role" data-en="Majan Programmers">مجان للمبرمجين · Majan Programmers</p>
+              <p class="xp-desc" data-en="A hands-on workshop where we built practical projects and tested how AI can be a partner that saves time and supports continuous development. I received a certificate of appreciation.">ورشة تطبيقية بنينا فيها مشاريع عملية واختبرنا كيف يصير الذكاء الاصطناعي شريكًا يختصر الوقت ويساعد في التطوير المستمر. حصلت على شهادة شكر وتقدير.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Claude</li><li>AI-assisted coding</li></ul>
+            </div>
+            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/community/claude-workshop.jpg" alt="ورشة «Claude شريكك في البرمجة»" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
+          </li>
+          <li class="ent-row">
+            <div class="ent-date" data-en="2 Oct 2026">2 أكتوبر 2026</div>
+            <div class="ent-main">
+              <h3 class="ent-title" data-en="Workshop: Analytical thinking for programmers">ورشة «التفكير التحليلي للمبرمجين»</h3>
+              <p class="xp-role" data-en="Majan Programmers with Ramz · led by Khalfan Al-Omari">مجان للمبرمجين بالتعاون مع رمز · مع الأستاذ خلفان العمري</p>
+              <p class="xp-desc" data-en="I learned to start from the root of the problem, try it by hand on a small example, break it down before building, find likely failure points, and think for myself before reaching for ready-made answers.">تعلمت أبدأ بفهم أصل المشكلة، وأجرّبها يدويًا على مثال صغير، وأقسّمها قبل البناء، وأحدد نقاط الخطأ المحتملة، وأعتمد على تفكيري قبل الحلول الجاهزة.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Problem solving</li><li>Analytical thinking</li></ul>
+            </div>
+            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/community/analytical-thinking.jpg" alt="ورشة «التفكير التحليلي للمبرمجين»" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
+          </li>
+          <li class="ent-row">
+            <div class="ent-date" data-en="2026">2026</div>
+            <div class="ent-main">
+              <h3 class="ent-title" data-en="Majan youth empowerment programme · first edition">برنامج مجان لتمكين الشباب · النسخة الأولى</h3>
+              <p class="xp-role" data-en="Majan Programmers">Majan Programmers</p>
+              <p class="xp-desc" data-en="The programme began with Angular fundamentals and building projects with it, then hands-on workshops on CSS frameworks and modern web interfaces.">بدأ البرنامج بأساسيات Angular وبناء المشاريع بها، ثم ورش تطبيقية على أطر CSS وواجهات الويب الحديثة.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Angular</li><li>CSS</li><li>Web</li></ul>
+            </div>
+            <div class="ent-figs"><figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Image">صورة</span><img width="800" height="500" src="img/community/majan-program.jpg" alt="برنامج مجان لتمكين الشباب · النسخة الأولى" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= TIMELINE 2026 ================= -->
+    <section id="timeline" class="timeline" data-scene="c" data-veil="high">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="display section-title" data-en="2026, month by month">٢٠٢٦ شهرًا بشهر</h2>
+          <p class="section-lead" data-en="Everything I finished, joined and built this year.">كل ما أنجزته وانضممت له وبنيته هذه السنة.</p>
+        </header>
+        <ol class="tl">
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="4 — 6 Mar">4 — 6 مارس</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#achievements"><h3 class="tl-title" data-en="Machine learning foundations">أساسيات تعلّم الآلة</h3></a>
+              <p class="xp-desc" data-en="Completed Machine Learning with Python and A Quick Introduction to Machine Learning on Cognitive Class.">أنهيت دورتي Machine Learning with Python وA Quick Introduction to Machine Learning على Cognitive Class.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Certificate</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="14 Apr">14 أبريل</p>
+            <div class="tl-body">
+              <h3 class="tl-title" data-en="ChatGPT Alternatives Workshop">ورشة بدائل ChatGPT</h3>
+              <p class="xp-desc" data-en="An intensive Skillova workshop on bringing specialised AI tools such as Claude into daily workflows.">ورشة مكثفة من Skillova لدمج أدوات ذكاء اصطناعي متخصصة في سير العمل، مثل Claude.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Workshop</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="May">مايو</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#projects"><h3 class="tl-title" data-en="Purchase Prediction Engine and an IBM credential">محرك التنبؤ بالشراء وشهادة IBM</h3></a>
+              <p class="xp-desc" data-en="Built a TensorFlow neural network that predicts purchase intent with up to 89% accuracy, and earned Make Agentic AI Work for You from IBM (16 May).">بنيت نموذج شبكة عصبية بـ TensorFlow يتوقع نية الشراء بدقة حتى 89%، وحصلت على Make Agentic AI Work for You من IBM (16 مايو).</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Project</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="5 — 9 Jul">5 — 9 يوليو</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#experience"><h3 class="tl-title" data-en="Training in IT and AI">تدريب في تكنولوجيا المعلومات والذكاء الاصطناعي</h3></a>
+              <p class="xp-desc" data-en="Five days and 45 hours in Muscat, with a certificate of attendance approved by the Ministry of Higher Education, Research and Innovation.">خمسة أيام و45 ساعة في مسقط، وحصلت على شهادة حضور معتمدة من وزارة التعليم العالي والبحث العلمي والابتكار.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Training</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="15 Jul">15 يوليو</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#achievements"><h3 class="tl-title" data-en="Graduated with First Class Honours">التخرج بمرتبة الشرف الأولى</h3></a>
+              <p class="xp-desc" data-en="BSc (Hons) in Computer Science (Artificial Intelligence) from Cardiff Metropolitan University through Gulf College, GPA 3.9.">بكالوريوس العلوم بمرتبة الشرف في علوم الحاسوب (الذكاء الاصطناعي) من جامعة كارديف متروبوليتان عبر كلية الخليج، بمعدل 3.9.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Milestone</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="Jul">يوليو</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#entrepreneurship"><h3 class="tl-title" data-en="Engineer It With AI launch">تدشين مسابقة Engineer It With AI</h3></a>
+              <p class="xp-desc" data-en="Attended the launch and presented Baseera, then the intensive boot camp on Agentic AI, UX design and prototyping with the Ministry of Transport, Communications and IT.">حضرت حفل التدشين وعرضنا مشروع «بصيرة»، ثم المعسكر المكثف في Agentic AI وتصميم تجربة المستخدم والنماذج الأولية مع وزارة النقل والاتصالات وتقنية المعلومات.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Competition</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="Jul">يوليو</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#achievements"><h3 class="tl-title" data-en="IBM cybersecurity and generative AI">أمن المعلومات والذكاء التوليدي من IBM</h3></a>
+              <p class="xp-desc" data-en="Earned Cybersecurity Fundamentals and Generative AI Essentials (29 July) from IBM SkillsBuild.">حصلت على Cybersecurity Fundamentals وGenerative AI Essentials (29 يوليو) من IBM SkillsBuild.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Certificate</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="Sep">سبتمبر</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#experience"><h3 class="tl-title" data-en="Joined Majan Programmers">بداية التدريب في Majan Programmers</h3></a>
+              <p class="xp-desc" data-en="Started as a remote full stack web developer trainee, from Angular fundamentals to building projects.">بدأت التدريب كمطوّرة ويب شاملة عن بُعد، من أساسيات Angular إلى بناء المشاريع.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Experience</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="Sep">سبتمبر</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#achievements"><h3 class="tl-title" data-en="Eight IBM AI credentials">ثماني شهادات IBM في الذكاء الاصطناعي</h3></a>
+              <p class="xp-desc" data-en="Completed the Agentic AI, RAG and generative AI tracks: LangGraph, CrewAI, LangChain, MCP and vector databases.">أكملت مسارات Agentic AI وRAG والذكاء التوليدي: LangGraph وCrewAI وLangChain والـ MCP وقواعد البيانات المتجهة.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Certificate</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="20 — 24 Sep">20 — 24 سبتمبر</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#entrepreneurship"><h3 class="tl-title" data-en="Entrepreneurship Camp for Innovators">معسكر رواد ريادة الأعمال للمبتكرين</h3></a>
+              <p class="xp-desc" data-en="Five days with Riyada, where I began to see Baseera as a venture.">خمسة أيام بالتعاون مع ريادة، بدأت فيها أنظر لبصيرة كمشروع ريادي.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Entrepreneurship</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="2 Oct">2 أكتوبر</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#community"><h3 class="tl-title" data-en="Analytical thinking for programmers">ورشة التفكير التحليلي للمبرمجين</h3></a>
+              <p class="xp-desc" data-en="A Majan Programmers workshop with Khalfan Al-Omari on understanding the problem before building the solution.">ورشة من مجان للمبرمجين مع الأستاذ خلفان العمري عن فهم المشكلة قبل بناء الحل.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Workshop</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="25 — 29 Oct">25 — 29 أكتوبر</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#entrepreneurship"><h3 class="tl-title" data-en="Developing local suppliers for SMEs">تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة</h3></a>
+              <p class="xp-desc" data-en="A 25-hour programme at the Muscat Entrepreneurship Hall under the Ministry of Labour.">برنامج من 25 ساعة في قاعة ريادة الأعمال بمسقط بإشراف وزارة العمل.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Entrepreneurship</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="Nov">نوفمبر</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#experience"><h3 class="tl-title" data-en="Joined Omantel">الانضمام إلى عُمانتل</h3></a>
+              <p class="xp-desc" data-en="Started training in Omantel’s digital IT support unit in Muscat while continuing to build AI projects.">بدأت التدريب في وحدة الدعم التقني الرقمي بعُمانتل في مسقط، مع الاستمرار في بناء مشاريع الذكاء الاصطناعي.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Experience</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date" data-en="16 Nov">16 نوفمبر</p>
+            <div class="tl-body">
+              <a class="tl-link" href="#community"><h3 class="tl-title" data-en="Claude, your coding partner workshop">ورشة Claude شريكك في البرمجة</h3></a>
+              <p class="xp-desc" data-en="A hands-on Majan Programmers workshop, with a certificate of appreciation.">ورشة تطبيقية من مجان للمبرمجين، وحصلت على شهادة شكر وتقدير.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Workshop</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
   </main>
 
   <!-- ================= CONTACT + FOOTER ================= -->
@@ -825,6 +827,6 @@
   </div>
 
   <script src="js/config.js?v=20261116"></script>
-  <script src="js/main.js?v=20261206f"></script>
+  <script src="js/main.js?v=20261206h"></script>
 </body>
 </html>

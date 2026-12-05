@@ -1139,3 +1139,12 @@ html[dir="rtl"] .drag-hint .arrow-prev { transform: none; }
 html[dir="rtl"] .drag-hint .arrow-next { transform: scaleX(-1); }
 .drag-hint .hint-n { margin-inline-start: auto; font-weight: var(--w-label); }
 .drag-hint i { display: none; }
+
+.all-wrap { margin-top: 20px; }
+.all-wrap .pill[hidden] { display: none; }
+
+/* Chat lives in a floating panel so it no longer sits between the hero and the work */
+.intro-grid { grid-template-columns: minmax(0, 1fr); }
+.chat-fab { position: fixed; z-index: 1000; inset-block-end: 20px; inset-inline-end: 20px; min-height: 48px; }
+.intro-chat { position: fixed; z-index: 1001; inset-block-end: 80px; inset-inline-end: 20px; width: min(400px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 110px)); overflow: auto; display: none; }
+.intro-chat.is-open { display: block; }
