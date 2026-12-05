@@ -1082,6 +1082,33 @@ html[dir="rtl"] .tl-date, html[dir="rtl"] .tl-title, html[dir="rtl"] .tl-body .x
   .tl-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 
+/* ---------- Audit pass: calmer rhythm, touch targets, drag cue ---------- */
+.ent-sub { margin-top: clamp(48px, 6vw, 88px); font-family: "Inter", sans-serif; font-weight: var(--w-heading); font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -0.01em; }
+html[lang="ar"] .ent-sub { font-family: var(--display); }
+.ent-sub + .ent-list { margin-top: 20px; }
+.ent-row { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 300px); padding-block: clamp(20px, 2.4vw, 28px); }
+.ent-figs { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.ent-fig .cert-frame { aspect-ratio: 4 / 3; }
+.ent-row .xp-desc { margin-top: 10px; }
+.ent-main .tags { margin-top: 12px; }
+@media (max-width: 860px) { .ent-row { grid-template-columns: minmax(0, 1fr); } .ent-figs { max-width: 420px; } }
+.drag-hint { margin-top: 14px; display: flex; gap: 10px; align-items: center; font-size: var(--fs-small); color: var(--muted); }
+.drag-hint i { font-style: normal; letter-spacing: 0.2em; }
+@media (hover: none) and (pointer: coarse) { .drag-hint i { display: none; } }
+.chip, .site-end a, .nav-pill { min-height: 44px; display: inline-flex; align-items: center; }
+.site-nav .nav-pill { min-height: 44px; }
+
+/* Timeline in two columns on wide screens: half the height */
+@media (min-width: 900px) {
+  .tl { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); column-gap: clamp(32px, 5vw, 72px); border: 0; }
+  .tl-item, html[dir="rtl"] .tl-item { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 0 clamp(20px, 2.4vw, 32px) 28px; border-inline-start: 1px solid var(--line-strong); }
+  .tl-item:last-child { padding-bottom: 28px; }
+  .tl-body .tags { display: none; }
+}
+.timeline .tl-body .xp-desc { font-size: var(--fs-small); }
+.tl-body .tags { display: none; }
+@media (max-width: 899px) { .tl-item { padding-bottom: 22px; } }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
