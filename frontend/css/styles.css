@@ -904,6 +904,8 @@ html[dir="rtl"] .step .tags { justify-content: flex-end; }
 .degree-fig .cert-frame { aspect-ratio: 975 / 1440; border-color: var(--on-invert-muted); }
 .ent-figs { display: grid; gap: var(--gap); }
 .ent-fig .cert-frame { aspect-ratio: 16 / 10; }
+.degree-list .ent-fig .cert-frame { aspect-ratio: 4 / 5; max-height: 420px; margin-inline: auto; }
+.degree-list { margin-top: clamp(24px, 3vw, 40px); }
 .ent-fig .cert-frame img { object-fit: contain; background: var(--surface); }
 .degree-honor {
   grid-column: 2;
