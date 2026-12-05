@@ -38,9 +38,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Inter:wght@400;500;600;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261116c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261205p" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
@@ -66,7 +66,10 @@
       </a>
 
       <nav id="site-nav" class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="#top" class="nav-pill nav-home roll-trigger" data-roll data-en="Home">الرئيسية</a>
         <a href="#projects" class="nav-pill roll-trigger" data-roll data-en="Works">الأعمال</a>
+        <a href="#experience" class="nav-pill roll-trigger" data-roll data-en="Experience">الخبرات</a>
+        <a href="#entrepreneurship" class="nav-pill roll-trigger" data-roll data-en="Entrepreneurship">ريادة الأعمال</a>
         <a href="#achievements" class="nav-pill roll-trigger" data-roll data-en="Credentials">الإنجازات</a>
         <a href="#contact" class="nav-pill roll-trigger" data-roll data-en="Contact">التواصل</a>
         <a href="#ask" class="nav-pill nav-cta roll-trigger" data-roll data-en="Ask Sara">اسأل سارة</a>
@@ -78,7 +81,6 @@
           <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
         </button>
         <button class="lang-toggle roll-trigger" id="lang-toggle" type="button" aria-label="Switch language to English">EN</button>
-        <button class="nav-toggle roll-trigger" type="button" aria-expanded="false" aria-controls="site-nav">القائمة</button>
       </div>
     </div>
   </header>
@@ -112,8 +114,8 @@
             أبني تطبيقات ويب وواجهات REST API، وأدمج الذكاء الاصطناعي في منصات B2B جاهزة للإنتاج.
           </p>
           <div class="intro-actions">
-            <a class="pill pill-ink" href="#projects"><span data-en="View my work — 2026">شاهد أعمالي — 2026</span><span class="pill-dot" aria-hidden="true">→</span></a>
-            <a class="pill pill-ghost" href="#contact" data-en="Contact me">تواصل معي</a>
+            <a class="pill pill-ink" href="#projects"><span data-roll data-en="View my work — 2026">شاهد أعمالي — 2026</span><span class="pill-dot" aria-hidden="true">→</span></a>
+            <a class="pill pill-ghost" href="#contact" data-roll data-en="Contact me">تواصل معي</a>
           </div>
         </div>
 
@@ -142,7 +144,7 @@
           <form class="chat-form" id="chat-form" autocomplete="off">
             <label for="chat-input" class="visually-hidden">اكتب سؤالك</label>
             <input id="chat-input" name="question" type="text" maxlength="600" placeholder="اكتب سؤالك هنا…" data-en-ph="Type your question…" required />
-            <button type="submit" class="pill pill-accent" id="chat-send" data-en="Send">إرسال</button>
+            <button type="submit" class="pill pill-accent" id="chat-send" data-roll data-en="Send">إرسال</button>
           </form>
         </div>
         </div>
@@ -152,33 +154,26 @@
     <!-- ================= WORKS ================= -->
     <section id="projects" class="works" data-scene="b" data-veil="high">
       <header class="container works-head">
-        <span class="tag-label" lang="en" dir="ltr">01 — Selected Work</span>
         <h2 class="display works-title"><span data-en="Works">الأعمال</span><sup class="works-count" id="works-count" lang="en" dir="ltr"></sup></h2>
-        <p class="works-lead" data-en="Selected work in AI and software engineering. Scroll to move through the stack.">مختارات من أعمالي في الذكاء الاصطناعي وهندسة البرمجيات. مرّر للتنقل بين المشاريع.</p>
+        <p class="works-lead" data-en="Selected work in AI and software engineering. Select a project to see the details.">مختارات من أعمالي في الذكاء الاصطناعي وهندسة البرمجيات. اختر مشروعاً لعرض تفاصيله.</p>
       </header>
 
-      <!-- Diagonal gallery: the stage is sticky, scrolling the section steps through the projects -->
-      <div class="gallery" id="gallery">
-        <div class="stage">
-          <div class="stage-glow" aria-hidden="true"><i></i><i></i></div>
-          <ul class="stack" id="stack" dir="ltr" aria-label="Projects"></ul>
-          <div class="stage-panel" id="stage-panel" aria-live="polite"></div>
-          <div class="stage-rail" id="stage-rail" dir="ltr"></div>
+      <div class="container">
+        <div class="showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Projects">
+          <ul class="track" id="track" tabindex="0"></ul>
         </div>
       </div>
 
-      <div class="container works-list" id="works-list" hidden>
-        <ul class="rows" id="rows"></ul>
+      <div class="works-bar glass" id="works-bar">
+        <button type="button" class="bar-btn" id="slide-prev"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <div class="bar-dots" id="bar-dots"></div>
+        <button type="button" class="bar-btn" id="slide-next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        <span class="bar-count" id="bar-count" lang="en" dir="ltr">01 / 01</span>
+        <button type="button" class="bar-index" id="index-open" aria-expanded="false" aria-controls="index-panel"><span id="index-label" data-roll>الفهرس</span></button>
       </div>
 
-      <div class="view-switch" id="view-switch" role="group" aria-label="Choose view">
-        <span class="view-thumb" aria-hidden="true"></span>
-        <button type="button" data-view="gallery" aria-label="Gallery view" aria-pressed="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>
-        </button>
-        <button type="button" data-view="list" aria-label="List view" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="14" height="2"/><rect x="1" y="7" width="14" height="2"/><rect x="1" y="12" width="14" height="2"/></svg>
-        </button>
+      <div class="index-panel" id="index-panel" role="dialog" aria-modal="false" hidden>
+        <ol class="index-list" id="index-list"></ol>
       </div>
     </section>
 
@@ -186,16 +181,15 @@
     <section class="profile" aria-label="أرقام" data-scene="c" data-veil="high">
       <div class="container">
         <header class="section-head">
-          <span class="tag-label" lang="en" dir="ltr">02 — Profile</span>
           <h2 class="display section-title" data-en="Think clear. Build better.">أفكّر بوضوح، وأبني بإتقان.</h2>
         </header>
 
-        <div class="stats">
-          <p class="stat"><strong lang="en" dir="ltr" data-count="3.9" data-decimals="1">3.9</strong><span data-en="GPA · First Class Honors">المعدل · مرتبة الشرف الأولى</span></p>
-          <p class="stat"><strong lang="en" dir="ltr" data-count="94.5" data-decimals="1" data-suffix="%">94.5%</strong><span data-en="Dropout prediction accuracy">دقة التنبؤ بتسرّب الطلاب</span></p>
-          <p class="stat"><strong lang="en" dir="ltr" data-count="15" data-suffix="+">15+</strong><span data-en="Projects built">مشروعاً منجزاً</span></p>
-          <p class="stat"><strong lang="en" dir="ltr" data-count="30" data-suffix="+">30+</strong><span data-en="Professional certificates">شهادة احترافية</span></p>
-        </div>
+    <div class="stats">
+      <p class="stat"><strong lang="en" dir="ltr" data-count="3.9" data-decimals="1">3.9</strong><span data-en="GPA · First Class Honors">المعدل · مرتبة الشرف الأولى</span></p>
+      <p class="stat"><strong lang="en" dir="ltr" data-count="94.5" data-decimals="1" data-suffix="%">94.5%</strong><span data-en="Dropout prediction accuracy">دقة التنبؤ بتسرّب الطلاب</span></p>
+      <p class="stat"><strong lang="en" dir="ltr" data-count="15" data-suffix="+">15+</strong><span data-en="Projects built">مشروعاً منجزاً</span></p>
+      <p class="stat"><strong lang="en" dir="ltr" data-count="30" data-suffix="+">30+</strong><span data-en="Professional certificates">شهادة احترافية</span></p>
+    </div>
 
         <h3 class="sub-head" data-en="What I build, and with what">ما أبنيه، وبماذا</h3>
         <ol class="steps">
@@ -235,11 +229,85 @@
       </div>
     </section>
 
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience" class="experience" data-scene="c" data-veil="high">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="display section-title" data-en="Experience">الخبرات</h2>
+          <p class="section-lead" data-en="Where I train and build, in Oman.">أماكن تدريبي وعملي في عُمان.</p>
+        </header>
+        <ul class="xp-list">
+          <li class="xp-row">
+            <img class="xp-logo" src="img/experience/omantel.jpg" alt="" width="56" height="56" data-fb="O" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'xp-logo xp-fb',textContent:this.dataset.fb}))" />
+            <div class="xp-main">
+              <h3 class="xp-org" lang="en" dir="ltr">Omantel</h3>
+              <p class="xp-role"><span data-en="Trainee · Digital unit">متدرّبة · Digital unit</span> · <span data-en="Muscat · On-site">مسقط · من مقر الشركة</span></p>
+              <p class="xp-desc" data-en="I assist employees with day-to-day technical requests, accounts, and device and software issues in Omantel’s IT support environment, while continuing to build practical projects in AI, Machine Learning, RAG and Agentic AI.">أساعد الموظفين في الطلبات التقنية اليومية والحسابات ومشاكل الأجهزة والبرامج ضمن بيئة الدعم التقني في عُمانتل، مع مواصلة بناء مشاريع عملية في الذكاء الاصطناعي وتعلّم الآلة وRAG والـ Agentic AI.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>IT Support</li><li>Agentic AI</li><li>RAG</li></ul>
+            </div>
+            <div class="xp-date"><span data-en="Nov 2026 — Present">نوفمبر 2026 — حتى الآن</span><span class="xp-now"><i aria-hidden="true"></i><span data-en="Current">حاليًا</span></span></div>
+          </li>
+          <li class="xp-row">
+            <img class="xp-logo" src="img/experience/majan.jpg" alt="" width="56" height="56" data-fb="M" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'xp-logo xp-fb',textContent:this.dataset.fb}))" />
+            <div class="xp-main">
+              <h3 class="xp-org" lang="en" dir="ltr">Majan Programmers</h3>
+              <p class="xp-role"><span data-en="Full Stack Web Developer (internship)">مطوّرة ويب شاملة (تدريب)</span> · <span data-en="Remote">عمل عن بُعد</span></p>
+              
+              <ul class="tags" lang="en" dir="ltr"><li>Web Technologies</li><li>Front-End</li></ul>
+            </div>
+            <div class="xp-date"><span data-en="Sep 2026 — Present">سبتمبر 2026 — حتى الآن</span><span class="xp-now"><i aria-hidden="true"></i><span data-en="Current">حاليًا</span></span></div>
+          </li>
+          <li class="xp-row">
+            <img class="xp-logo" src="img/experience/mtcit.jpg" alt="" width="56" height="56" data-fb="M" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'xp-logo xp-fb',textContent:this.dataset.fb}))" />
+            <div class="xp-main">
+              <h3 class="xp-org" lang="en" dir="ltr">Ministry of Transport, Communications &amp; IT</h3>
+              <p class="xp-role"><span data-en="Training in IT &amp; AI">تدريب في تكنولوجيا المعلومات والذكاء الاصطناعي</span> · <span data-en="Oman">عُمان</span></p>
+              <p class="xp-desc" data-en="Took part in the intensive boot camp for the “Engineer It with AI” competition, focused on Agentic AI fundamentals, UI/UX design principles, and prototyping intelligent solutions.">شاركت في المعسكر التدريبي المكثّف لمسابقة “Engineer It with AI”، وركّز على أساسيات الـ Agentic AI ومبادئ تصميم تجربة المستخدم وبناء نماذج أولية لحلول ذكية.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Agentic AI</li><li>UI/UX</li><li>Prototyping</li></ul>
+            </div>
+            <div class="xp-date"><span data-en="Jul 2026 — Sep 2026">يوليو 2026 — سبتمبر 2026</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= ENTREPRENEURSHIP ================= -->
+    <section id="entrepreneurship" class="entrepreneurship" data-scene="c" data-veil="high">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="display section-title" data-en="Entrepreneurship">ريادة الأعمال</h2>
+          <p class="section-lead" data-en="I am growing Baseera from a project into a viable venture: a real problem, a real user, and a business that can stand on its own.">أطوّر «بصيرة» من مشروع إلى مشروع ريادي قابل للاستمرار: مشكلة حقيقية، ومستخدم حقيقي، وعمل يقدر يقف بنفسه.</p>
+          <p class="ent-cta"><a class="pill pill-ink" href="#projects"><span data-roll data-en="See Baseera">شاهد بصيرة</span><span class="pill-dot" aria-hidden="true">→</span></a></p>
+        </header>
+        <ul class="ent-list">
+          <li class="ent-row">
+            <div class="ent-date" data-en="Oct 2026">أكتوبر 2026</div>
+            <div class="ent-main">
+              <h3 class="ent-title" data-en="Entrepreneurship Camp for Innovators">معسكر ريادة الأعمال للمبتكرين</h3>
+              <p class="xp-role" data-en="University track · five days">فئة التعليم الجامعي · خمسة أيام</p>
+              <p class="xp-desc" data-en="Five days on understanding real problems and creating tangible value before reaching for the technology, the way I am building Baseera.">خمسة أيام ركّزت على فهم المشكلات الحقيقية وصناعة أثر ملموس قبل التفكير في التقنية، وهي الطريقة اللي أبني فيها بصيرة.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Entrepreneurship</li><li>Innovation</li><li>Problem-solution fit</li></ul>
+            </div>
+            <figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/entrepreneurship/1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure>
+          </li>
+          <li class="ent-row">
+            <div class="ent-date" data-en="Jul 2026">يوليو 2026</div>
+            <div class="ent-main">
+              <h3 class="ent-title" data-en="Engineer It With AI launch">حفل تدشين مسابقة Engineer It With AI</h3>
+              <p class="xp-role" data-en="Ministry of Transport, Communications &amp; IT · Madaar">وزارة النقل والاتصالات وتقنية المعلومات · Madaar</p>
+              <p class="xp-desc" data-en="We presented Baseera to innovators and decision makers, the first step in turning it from a technical project into a venture.">عرضنا فكرة مشروع «بصيرة» أمام المبتكرين وأصحاب القرار، وكانت أول خطوة لتحويلها من مشروع تقني إلى مشروع ريادي.</p>
+              <ul class="tags" lang="en" dir="ltr"><li>Pitch</li><li>Baseera</li><li>Agentic AI</li></ul>
+            </div>
+            <figure class="ent-fig"><div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/entrepreneurship/2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div></figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= CREDENTIALS ================= -->
     <section id="achievements" class="credentials" data-scene="c" data-veil="high">
       <div class="container">
         <header class="section-head">
-          <span class="tag-label" lang="en" dir="ltr">03 — Credentials</span>
           <h2 class="display section-title" data-en="Education &amp; Certificates">التعليم والشهادات</h2>
           <p class="section-lead" data-en="Academic foundation and continuous learning.">الأساس الأكاديمي والتعلّم المستمر.</p>
         </header>
@@ -251,29 +319,283 @@
           <p class="degree-honor"><span lang="en" dir="ltr">First Class Honors</span><small data-en="GPA 3.9">المعدل 3.9</small></p>
         </div>
 
-        <h3 class="cert-group-title"><span data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</span><span class="muted" lang="en">[21]</span></h3>
-        <ul class="certs">
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">IBM · Agentic AI</h4><p class="cert-items" lang="en" dir="ltr">Build AI Agents using MCP · Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI · Agentic AI with LangChain and LangGraph</p><span class="cert-count" data-en="3 certificates">3 شهادات</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">IBM · AI Agents</h4><p class="cert-items" lang="en" dir="ltr">Fundamentals of Building AI Agents · Make Agentic AI Work for You</p><span class="cert-count" data-en="2 certificates">شهادتان</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">IBM · RAG</h4><p class="cert-items" lang="en" dir="ltr">Advanced RAG with Vector Databases and Retrievers · Build RAG Applications: Get Started · Develop Generative AI Applications: Get Started</p><span class="cert-count" data-en="3 certificates">3 شهادات</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">IBM · Generative AI</h4><p class="cert-items" lang="en" dir="ltr">Build Multimodal Generative AI Applications · Generative AI Essentials: Using LLMs to Work with Data · Getting Started with Generative AI</p><span class="cert-count" data-en="3 certificates">3 شهادات</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">IBM · Machine Learning</h4><p class="cert-items" lang="en" dir="ltr">Machine Learning with Python – Level 1 · A Quick Introduction to Machine Learning</p><span class="cert-count" data-en="2 certificates">شهادتان</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">Google</h4><p class="cert-items" lang="en" dir="ltr">Google AI Essentials · Google AI Essentials V1 (Coursera) · Discover the Art of Prompting · Stay Ahead of the AI Curve</p><span class="cert-count" data-en="4 certificates">4 شهادات</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">Cognitive Class &amp; Kaggle</h4><p class="cert-items" lang="en" dir="ltr">Machine Learning with Python · Intro to Machine Learning</p><span class="cert-count" data-en="2 certificates">شهادتان</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">Skillova</h4><p class="cert-items" lang="en" dir="ltr">ChatGPT Alternatives Workshop</p><span class="cert-count" data-en="1 certificate">شهادة واحدة</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">Oman Ministry of Transport, Communications &amp; IT</h4><p class="cert-items" lang="en" dir="ltr">تكنولوجيا المعلومات والذكاء الاصطناعي</p><span class="cert-count" data-en="1 certificate">شهادة واحدة</span></li>
-        </ul>
-
-        <h3 class="cert-group-title"><span data-en="Data, Programming &amp; Security">تحليل البيانات والبرمجة والأمن</span><span class="muted" lang="en">[12]</span></h3>
-        <ul class="certs">
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">IBM · Data &amp; Software</h4><p class="cert-items" lang="en" dir="ltr">Data Analysis with Python · Python for Data Science · Back-End APIs · Cybersecurity Fundamentals</p><span class="cert-count" data-en="4 certificates">4 شهادات</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">University of Michigan</h4><p class="cert-items" lang="en" dir="ltr">Python Data Structures · Programming for Everybody (Getting Started with Python)</p><span class="cert-count" data-en="2 certificates">شهادتان</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">Kaggle</h4><p class="cert-items" lang="en" dir="ltr">Pandas · Python · Intro to Programming</p><span class="cert-count" data-en="3 certificates">3 شهادات</span></li>
-            <li class="cert-row"><h4 class="cert-issuer" lang="en">Coursera &amp; Google</h4><p class="cert-items" lang="en" dir="ltr">Data Analysis Foundations using Google Sheets · Introduction to AI · Maximize Productivity With AI Tools</p><span class="cert-count" data-en="3 certificates">3 شهادات</span></li>
-        </ul>
+        <div class="cert-showcase">
+          <div class="showcase" id="cert-showcase" role="region" aria-roledescription="carousel" aria-label="Certificates">
+            <ul class="track" id="cert-track" tabindex="0">
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">01 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">IBM · Agentic AI</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="3 certificates">3 شهادات</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="3">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/01-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Build AI Agents using MCP</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/01-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/01-3.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Agentic AI with LangChain and LangGraph</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">02 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">IBM · AI Agents</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="2 certificates">شهادتان</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="2">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/02-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Fundamentals of Building AI Agents</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/02-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Make Agentic AI Work for You</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">03 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">IBM · RAG</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="3 certificates">3 شهادات</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="3">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/03-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Advanced RAG with Vector Databases and Retrievers</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/03-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Build RAG Applications: Get Started</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/03-3.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Develop Generative AI Applications: Get Started</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">04 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">IBM · Generative AI</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="3 certificates">3 شهادات</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="3">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/04-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Build Multimodal Generative AI Applications</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/04-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Generative AI Essentials: Using LLMs to Work with Data</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/04-3.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Getting Started with Generative AI</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">05 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">IBM · Machine Learning</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="2 certificates">شهادتان</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="2">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/05-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Machine Learning with Python – Level 1</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/05-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">A Quick Introduction to Machine Learning</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">06 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">Google</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="4 certificates">4 شهادات</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="4">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/06-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Google AI Essentials</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/06-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Google AI Essentials V1 (Coursera)</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/06-3.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Discover the Art of Prompting</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/06-4.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Stay Ahead of the AI Curve</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">07 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">Cognitive Class &amp; Kaggle</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="2 certificates">شهادتان</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="2">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/07-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Machine Learning with Python</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/07-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Intro to Machine Learning</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">08 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">Skillova</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="1 certificate">شهادة واحدة</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="1">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/08-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">ChatGPT Alternatives Workshop</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">09 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">Oman Ministry of Transport, Communications &amp; IT</h3>
+                <p class="slide-kind" data-en="Artificial Intelligence &amp; Machine Learning">الذكاء الاصطناعي وتعلّم الآلة</p>
+                <p class="slide-problem cert-count" data-en="1 certificate">شهادة واحدة</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="1">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/09-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">تكنولوجيا المعلومات والذكاء الاصطناعي</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">10 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">IBM · Data &amp; Software</h3>
+                <p class="slide-kind" data-en="Data, Programming &amp; Security">تحليل البيانات والبرمجة والأمن</p>
+                <p class="slide-problem cert-count" data-en="4 certificates">4 شهادات</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="4">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/10-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Data Analysis with Python</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/10-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Python for Data Science</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/10-3.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Back-End APIs</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/10-4.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Cybersecurity Fundamentals</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">11 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">University of Michigan</h3>
+                <p class="slide-kind" data-en="Data, Programming &amp; Security">تحليل البيانات والبرمجة والأمن</p>
+                <p class="slide-problem cert-count" data-en="2 certificates">شهادتان</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="2">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/11-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Python Data Structures</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/11-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Programming for Everybody (Getting Started with Python)</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">12 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">Kaggle</h3>
+                <p class="slide-kind" data-en="Data, Programming &amp; Security">تحليل البيانات والبرمجة والأمن</p>
+                <p class="slide-problem cert-count" data-en="3 certificates">3 شهادات</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="3">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/12-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Pandas</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/12-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Python</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/12-3.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Intro to Programming</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            <li class="slide cert-slide" aria-roledescription="slide">
+              <div class="slide-text">
+                <p class="slide-n" lang="en" dir="ltr">13 / 13</p>
+                <h3 class="slide-title" lang="en" dir="ltr">Coursera &amp; Google</h3>
+                <p class="slide-kind" data-en="Data, Programming &amp; Security">تحليل البيانات والبرمجة والأمن</p>
+                <p class="slide-problem cert-count" data-en="3 certificates">3 شهادات</p>
+              </div>
+              <div class="slide-side"><div class="cert-grid" data-n="3">
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/13-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Data Analysis Foundations using Google Sheets</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/13-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Introduction to AI</figcaption>
+                </figure>
+                <figure class="cert-fig">
+                  <div class="cert-frame"><span class="cert-ph" data-en="Certificate image">صورة الشهادة</span><img src="img/certs/13-3.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></div>
+                  <figcaption lang="en" dir="ltr">Maximize Productivity With AI Tools</figcaption>
+                </figure>
+              </div></div>
+            </li>
+            </ul>
+          </div>
+          <div class="works-bar glass" id="cert-bar">
+            <button type="button" class="bar-btn" id="cert-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <div class="bar-dots" id="cert-dots"></div>
+            <button type="button" class="bar-btn" id="cert-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+            <span class="bar-count" id="cert-count" lang="en" dir="ltr">01 / 13</span>
+          </div>
+        </div>
 
         <p class="cta-row">
-          <a class="pill" href="https://www.linkedin.com/in/sara-alharbi-1b53263a2" target="_blank" rel="noopener"><span data-en="See my full career and experience on LinkedIn">اطّلع على مسيرتي المهنية وتجاربي كاملة على LinkedIn</span> <span aria-hidden="true">↗</span></a>
+          <a class="pill" href="https://www.linkedin.com/in/sara-alharbi-1b53263a2" target="_blank" rel="noopener"><span data-roll data-en="See my full career and experience on LinkedIn">اطّلع على مسيرتي المهنية وتجاربي كاملة على LinkedIn</span> <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </section>
@@ -283,9 +605,8 @@
   <footer id="contact" class="site-end" data-scene="d" data-veil="mid">
     <div class="container">
       <div class="end-cta">
-        <span class="tag-label" lang="en" dir="ltr">04 — Contact</span>
         <h2 class="display end-title" data-en="Good things start with a question.">الأشياء الجميلة تبدأ بسؤال.</h2>
-        <a class="pill pill-accent" href="mailto:Saraalharbi0031@gmail.com"><span data-en="Email me">راسلني</span> <span aria-hidden="true">↗</span></a>
+        <a class="pill pill-accent" href="mailto:Saraalharbi0031@gmail.com"><span data-roll data-en="Email me">راسلني</span> <span aria-hidden="true">↗</span></a>
       </div>
 
       <div class="end-grid glass">
@@ -303,9 +624,9 @@
         </nav>
         <div class="end-col">
           <h3 class="meta muted" data-en="Contact">تواصل</h3>
-          <a lang="en" dir="ltr" href="mailto:Saraalharbi0031@gmail.com">Email</a>
-          <a lang="en" dir="ltr" href="https://www.linkedin.com/in/sara-alharbi-1b53263a2" target="_blank" rel="noopener">LinkedIn</a>
-          <a lang="en" dir="ltr" href="https://github.com/nooneinz" target="_blank" rel="noopener">GitHub</a>
+          <a lang="en" dir="ltr" href="mailto:Saraalharbi0031@gmail.com"><svg class="brand-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="#EA4335"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg><span>Email</span></a>
+          <a lang="en" dir="ltr" href="https://www.linkedin.com/in/sara-alharbi-1b53263a2" target="_blank" rel="noopener"><svg class="brand-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+          <a lang="en" dir="ltr" href="https://github.com/nooneinz" target="_blank" rel="noopener"><svg class="brand-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
         </div>
         <div class="end-col">
           <h3 class="meta muted" data-en="Based in">الموقع</h3>
@@ -331,6 +652,6 @@
   </div>
 
   <script src="js/config.js?v=20261116"></script>
-  <script src="js/main.js?v=20261116c"></script>
+  <script src="js/main.js?v=20261205p"></script>
 </body>
 </html>

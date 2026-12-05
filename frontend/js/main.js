@@ -21,14 +21,14 @@
       thinking: "جارٍ الكتابة", link: "رابط", sw: "التبديل إلى الإنجليزية",
       open: "افتح المشروع", show: "اعرض المشروع", view: "عرض المشروع", discipline: "المجال", stack: "التقنيات",
       cover: "الغلاف", poster: "ملصق المشروع", ui: "الواجهة", screen: "الشاشة الرئيسية", arch: "المعمارية", flow: "تدفق البيانات",
-      next: "المشروع التالي", priv: "المستودع غير منشور", home: "سارة الحربي — الصفحة الرئيسية" },
+      next: "المشروع التالي", prev: "المشروع السابق", index: "الفهرس", indexTitle: "فهرس المشاريع", priv: "المستودع غير منشور", home: "سارة الحربي — الصفحة الرئيسية" },
     en: { menu: "Menu", close: "Close", you: "You", bot: "Assistant", typing: "Typing…", online: "Online", offline: "Offline",
       noAnswer: "Couldn't get an answer right now.", none: "No answer received.", timeout: "The request timed out. Please try again.",
       conn: "Couldn't reach the assistant right now. You can contact Sara directly at Saraalharbi0031@gmail.com",
       thinking: "Typing", link: "Link", sw: "Switch to Arabic",
       open: "Open project", show: "Show project", view: "View project", discipline: "Discipline", stack: "Stack",
       cover: "Cover", poster: "Project poster", ui: "Interface", screen: "Main screen", arch: "Architecture", flow: "Data flow",
-      next: "Next project", priv: "Private repository", home: "Sara Alharbi — home" },
+      next: "Next project", prev: "Previous project", index: "Index", indexTitle: "Project index", priv: "Private repository", home: "Sara Alharbi — home" },
   };
   let lang = store.get("sa-lang") === "en" ? "en" : "ar";
   const t = (k) => STR[lang][k];
@@ -50,7 +50,7 @@
       return `<span class="roll-char"><span class="roll-stack" style="--i:${i}"><span>${ch}</span><span>${ch}</span></span></span>`;
     }).join("")}</span>`;
   }
-  const buildRolls = () => document.querySelectorAll("[data-roll]").forEach((el) => setRoll(el, el.textContent.trim()));
+  const buildRolls = () => document.querySelectorAll("[data-roll]").forEach((el) => setRoll(el, el.querySelector(".roll") ? el.getAttribute("aria-label") : el.textContent.trim()));
 
   function applyLang(l) {
     lang = l;
@@ -61,7 +61,7 @@
     buildRolls();
     if (langBtn) { setRoll(langBtn, l === "en" ? "عربي" : "EN"); langBtn.setAttribute("aria-label", t("sw")); }
     document.querySelector(".logo")?.setAttribute("aria-label", t("home"));
-    if (toggle) setRoll(toggle, nav.classList.contains("is-open") ? t("close") : t("menu"));
+    if (toggle) toggle.setAttribute("aria-label", isMobileNav() ? (nav.classList.contains("is-open") ? t("close") : t("menu")) : t("home"));
     document.querySelectorAll(".msg-user .msg-who").forEach((el) => (el.textContent = t("you")));
     if (!busy) status.textContent = status.classList.contains("is-error") ? t("offline") : t("online");
     document.title = l === "en" ? "Sara Alharbi — AI Engineer" : arTitle;
@@ -137,7 +137,8 @@
 
   /* ---------------- Header & mobile nav ---------------- */
   const header = document.querySelector(".site-header");
-  const toggle = document.querySelector(".nav-toggle");
+  const toggle = document.querySelector(".site-header .logo"); // on small screens the logo is the menu button
+  const isMobileNav = () => window.matchMedia("(max-width: 900px)").matches;
   const nav = document.getElementById("site-nav");
   // Frosted once scrolled past the hero's top.
   const syncHeader = () => header.classList.toggle("is-solid", window.scrollY > 40);
@@ -153,18 +154,31 @@
   const headerLogo = document.querySelector(".site-header .logo");
   if (heroEl && mark && headerLogo && !reduceMotion) {
     let from = null;
+    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
     const measure = () => {
       mark.style.transform = "";
       const r = mark.getBoundingClientRect();
       from = { x: r.left, y: r.top + window.scrollY, w: r.width };
       flyLogo();
     };
-    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
-    function flyLogo() {
+      /* The flight follows a smoothed copy of the scroll progress, so wheel notches and
+       momentum jitter become one continuous glide instead of stepping with the scrollbar. */
+    let smooth = null, last = 0, loop = 0;
+    const target = () => clamp(window.scrollY / Math.max(1, heroEl.offsetHeight * 0.62));
+    function tick(now) {
+      loop = 0;
+      const goal = target();
+      if (smooth === null) smooth = goal;
+      const dt = Math.min(64, now - (last || now)); last = now;
+      smooth += (goal - smooth) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(goal - smooth) < 0.0005) smooth = goal;
+      flyLogo(smooth);
+      if (smooth !== goal) loop = requestAnimationFrame(tick); else last = 0;
+    }
+    const kick = () => { if (!loop) loop = requestAnimationFrame(tick); };
+    function flyLogo(k = smooth ?? target()) {
       if (!from) return;
       const to = [...headerLogo.querySelectorAll(".logo-img")].map((el) => el.getBoundingClientRect()).find((r) => r.width) || headerLogo.getBoundingClientRect();
-      const span = Math.max(1, heroEl.offsetHeight * 0.62);
-      const k = clamp(window.scrollY / span);
       const e = ease(k);
       const s = 1 + (to.width / from.w - 1) * (1 - Math.pow(1 - k, 3)); // shrinks a little ahead of the travel
       const x = from.x + (to.left - from.x) * e;
@@ -176,8 +190,7 @@
       const f = clamp(1 - k * 2.2);
       heroFade.forEach((el) => { el.style.opacity = String(f); el.style.transform = `translateY(${(1 - f) * -16}px)`; });
     }
-    let raf = 0;
-    window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; flyLogo(); }); }, { passive: true });
+    window.addEventListener("scroll", kick, { passive: true });
     window.addEventListener("resize", measure);
     // Measure right away so an early scroll already flies, then again once the entrance
     // animation (which moves the mark) and the web fonts (which move the lockup) settle.
@@ -191,10 +204,17 @@
   const setMenu = (open) => {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    setRoll(toggle, open ? t("close") : t("menu"));
+    toggle.setAttribute("aria-label", open ? t("close") : t("menu"));
     root.style.overflow = open ? "hidden" : "";
   };
-  toggle?.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  toggle?.setAttribute("aria-controls", "site-nav");
+  // While the big hero mark is still in the hero it stands in for the logo, so it opens the menu too.
+  document.getElementById("hero-mark")?.addEventListener("click", () => { if (isMobileNav()) setMenu(!nav.classList.contains("is-open")); });
+  toggle?.addEventListener("click", (e) => {
+    if (!isMobileNav()) return;
+    e.preventDefault();
+    setMenu(!nav.classList.contains("is-open"));
+  });
   nav?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => nav.classList.contains("is-open") && setMenu(false)));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) setMenu(false); });
 
@@ -218,7 +238,7 @@
     { rootMargin: "0px 0px -8% 0px" }
   );
   const observeReveals = (scope = document) => scope.querySelectorAll(".reveal:not(.is-in)").forEach((el) => revealIO.observe(el));
-  document.querySelectorAll(".intro-copy, .intro-chat, .works-head, .section-head, .stat, .step, .degree, .cert-row, .cert-group-title, .end-cta, .end-grid").forEach((el) => {
+  document.querySelectorAll(".intro-copy, .intro-chat, .works-head, .section-head, .xp-row, .ent-row, .stat, .step, .degree, .cert-row, .cert-group-title, .end-cta, .end-grid").forEach((el) => {
     el.classList.add("reveal");
     const sibs = [...el.parentElement.children];
     el.style.setProperty("--d", `${Math.min(sibs.indexOf(el), 4) * 70}ms`);
@@ -386,208 +406,188 @@
   const safeUrl = (u) => (/^https?:\/\//.test(u) ? escHtml(u) : "#");
   const pick = (p, k) => escHtml(lang === "en" ? p[k + "_en"] : p[k + "_ar"]);
   const pad = (n, len = 2) => String(n).padStart(len, "0");
-  // Poster colourways from the brand palette: background, text, accent shape.
-  // Desert tones: sand white, charcoal, dune grey, night, haze, stone.
-  const THEMES = [
-    ["#f2f0ec", "#121212", "#dcd7cf"],
-    ["#161616", "#ece9e4", "#2a2928"],
-    ["#c9c3b9", "#121212", "#b3ac9f"],
-    ["#2b2a28", "#ece9e4", "#3d3b38"],
-    ["#e6e2db", "#121212", "#f7f5f1"],
-    ["#77726a", "#ffffff", "#8a857c"],
-  ];
-  const theme = (i) => THEMES[i % THEMES.length];
-
   let items = [];
-  let active = 0;
 
-  /* Portrait cover in a brand colourway: number, title and the project's strongest visual. */
-  function poster(p, i, lazy = true) {
-    let foot;
-    const [bg, fg, shape] = theme(i);
-    if (p.image) {
-      foot = `<div class="poster-win"><b><i></i><i></i><i></i></b><img src="${escHtml(p.image)}" alt="" ${lazy ? 'loading="lazy"' : ""} decoding="async" /></div>`;
-    } else if (p.metric) {
-      foot = `<p class="poster-num" lang="en" dir="ltr">${escHtml(p.metric)}</p><p class="poster-cap">${pick(p, "metric")}</p>`;
-    } else if (p.flow) {
-      foot = `<ol class="poster-flow" lang="en" dir="ltr">${p.flow.map((f, k) => `<li><span>${pad(k + 1)}</span>${escHtml(f)}</li>`).join("")}</ol>`;
-    } else {
-      foot = `<ul class="poster-tags" lang="en" dir="ltr">${(p.tags || []).map((x) => `<li>${escHtml(x)}</li>`).join("")}</ul>`;
-    }
-    return `<div class="poster" style="--p-bg:${bg};--p-fg:${fg};--p-shape:${shape}">
-      <div class="poster-in">
-        <div class="poster-top"><span lang="en" dir="ltr">${pad(i + 1)}</span><span>${pick(p, "kind")}</span></div>
-        <p class="poster-title" lang="en" dir="ltr">${escHtml(p.title)}</p>
-        <div class="poster-foot">${foot}</div>
-      </div>
-    </div>`;
+  /* ---------- Showcase: projects side by side, one at a time ----------
+     A horizontal track with snap points. A bar under it (dots, arrows, counter) and an
+     index of every project let a visitor reach any project without long scrolling. */
+  const track = document.getElementById("track");
+  const showcase = document.getElementById("showcase");
+  const dotsEl = document.getElementById("bar-dots");
+  const countEl = document.getElementById("bar-count");
+  const prevBtn = document.getElementById("slide-prev");
+  const nextBtn = document.getElementById("slide-next");
+  const indexBtn = document.getElementById("index-open");
+  const indexPanel = document.getElementById("index-panel");
+  const indexList = document.getElementById("index-list");
+  let slide = 0;
+  let slideIO = null;
+
+  /* Eased glide: native smooth scrolling is short and abrupt, so a track is animated by hand
+     (snap is switched off while gliding and the user can interrupt with a touch or wheel).
+     Shared by the projects showcase and the certificates showcase. */
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const glides = new WeakMap();
+  function glideStop(tr) { const g = glides.get(tr); if (g?.raf) cancelAnimationFrame(g.raf); glides.delete(tr); tr.classList.remove("is-gliding"); }
+  function glideTo(tr, el, smooth = true) {
+    if (!el) return;
+    glideStop(tr);
+    ["pointerdown", "wheel", "touchstart"].forEach((ev) => tr.addEventListener(ev, () => glideStop(tr), { passive: true, once: true }));
+    const tb = tr.getBoundingClientRect(), eb = el.getBoundingClientRect();
+    const delta = root.dir === "rtl" ? eb.right - tb.right : eb.left - tb.left;
+    const from = tr.scrollLeft, to = from + delta;
+    if (!smooth || reduceMotion || Math.abs(delta) < 2) { tr.scrollLeft = to; return; }
+    const dur = clamp(650 + Math.abs(delta) / 4, 750, 1500);
+    const t0 = performance.now();
+    const g = { raf: 0 };
+    glides.set(tr, g);
+    tr.classList.add("is-gliding");
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      tr.scrollLeft = from + (to - from) * ease(k);
+      if (k < 1) g.raf = requestAnimationFrame(step); else glideStop(tr);
+    };
+    g.raf = requestAnimationFrame(step);
+  }
+  const goTo = (i, smooth = true) => glideTo(track, track.children[clamp(i, 0, items.length - 1)], smooth);
+  function markSlide(i) {
+    slide = i;
+    [...track.children].forEach((s, k) => s.classList.toggle("is-current", k === i));
+    [...dotsEl.children].forEach((d, k) => d.toggleAttribute("aria-current", k === i));
+    countEl.textContent = `${pad(i + 1)} / ${pad(items.length)}`;
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === items.length - 1;
   }
 
-  /* ---------- Diagonal gallery ----------
-     Front card sits lower-left; each card behind is 88% the size and steps up-right.
-     Geometry is in multiples of the front card's width (--card-w). */
-  const SCALE = 0.88, STEP_X = 0.6, STEP_Y = 0.26, SKEW = 14;
-  const gallery = document.getElementById("gallery");
-  const stack = document.getElementById("stack");
-  const panel = document.getElementById("stage-panel");
-  const rail = document.getElementById("stage-rail");
-  const glows = [...document.querySelectorAll(".stage-glow i")];
-  let glowAt = 0;
-  const visibleCount = () => (window.matchMedia("(max-width: 639px)").matches ? 6 : 9);
+  function renderShowcase() {
+    track.setAttribute("aria-label", lang === "en" ? "Projects" : "المشاريع");
+    showcase.setAttribute("aria-label", lang === "en" ? "Projects" : "المشاريع");
+    track.innerHTML = items.map((p, i) => {
+      let side = "";
+      if (p.image) {
+        side = `<a class="slide-shot" href="#work/${escHtml(p.id)}" tabindex="-1" aria-hidden="true"><img src="${escHtml(p.image)}" alt="" ${i > 1 ? 'loading="lazy"' : ""} decoding="async" /></a>`;
+      } else if (p.metric) {
+        side = `<div class="slide-metric"><strong lang="en" dir="ltr">${escHtml(p.metric)}</strong><span>${pick(p, "metric")}</span></div>`;
+      } else {
+        side = `<p class="slide-solution">${pick(p, "solution")}</p>`;
+      }
+      return `<li class="slide" aria-roledescription="slide" aria-label="${pad(i + 1)} / ${pad(items.length)}">
+        <div class="slide-text">
+          <p class="slide-n" lang="en" dir="ltr">${pad(i + 1)} / ${pad(items.length)}</p>
+          <h3 class="slide-title" lang="en" dir="ltr">${escHtml(p.title)}</h3>
+          <p class="slide-kind">${pick(p, "kind")}</p>
+          <p class="slide-problem">${pick(p, "problem")}</p>
+          <ul class="tags" lang="en" dir="ltr">${(p.tags || []).map((x) => `<li>${escHtml(x)}</li>`).join("")}</ul>
+          <a class="pill pill-ink slide-cta" href="#work/${escHtml(p.id)}" aria-label="${t("open")}: ${escHtml(p.title)}"><span data-roll>${t("view")}</span><span class="pill-dot" aria-hidden="true">→</span></a>
+        </div>
+        <div class="slide-side">${side}</div>
+      </li>`;
+    }).join("");
 
-  function place(d) {
-    if (d < 0) return { x: -1.15, y: -0.55, s: 1 };
-    let x = 0, y = 0;
-    for (let k = 0; k < d; k++) { x += STEP_X * SCALE ** k; y += STEP_Y * SCALE ** k; }
-    return { x, y, s: SCALE ** d };
+    dotsEl.innerHTML = items.map((p, i) => `<button type="button" class="bar-dot" data-i="${i}" aria-label="${pad(i + 1)} — ${escHtml(p.title)}"></button>`).join("");
+    indexList.innerHTML = items.map((p, i) => `<li><button type="button" class="index-item" data-i="${i}">
+        <span class="index-n" lang="en" dir="ltr">${pad(i + 1)}</span>
+        <span class="index-t" lang="en" dir="ltr">${escHtml(p.title)}</span>
+        <span class="index-k">${pick(p, "kind")}</span>
+      </button></li>`).join("");
+    prevBtn.setAttribute("aria-label", t("prev"));
+    nextBtn.setAttribute("aria-label", t("next"));
+    document.getElementById("index-label").textContent = t("index");
+    indexPanel.setAttribute("aria-label", t("indexTitle"));
+
+    slideIO?.disconnect();
+    slideIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) markSlide([...track.children].indexOf(e.target)); });
+    }, { root: track, threshold: 0.6 });
+    [...track.children].forEach((s) => slideIO.observe(s));
+    markSlide(clamp(slide, 0, items.length - 1));
+    goTo(slide, false);
+    labelCerts();
+    buildRolls();
   }
 
-  function layoutStack() {
-    const vis = visibleCount();
-    [...stack.children].forEach((li, i) => {
-      const d = i - active;
-      const shown = d >= 0 && d < vis;
-      const { x, y, s } = place(d);
-      li.style.transform = `translate(calc(${x} * var(--card-w)), calc(${-y} * var(--card-w))) skewY(${SKEW}deg) scale(${s})`;
-      li.style.opacity = shown ? "1" : "0";
-      li.style.zIndex = String(items.length - Math.abs(d));
-      li.style.transitionDelay = `${Math.abs(d) * 20}ms`;
-      li.classList.toggle("is-hidden", !shown);
-      li.classList.toggle("is-active", d === 0);
-      const a = li.firstElementChild;
-      a.tabIndex = shown ? 0 : -1;
-      a.toggleAttribute("aria-hidden", !shown);
-      a.setAttribute("aria-label", `${d === 0 ? t("open") : t("show")}: ${items[i].title}`);
-    });
-    [...rail.children].forEach((b, i) => b.toggleAttribute("aria-current", i === active));
-  }
-
-  /* The active project's story beside the stack, and its colours glowing behind it. */
-  function showActive(dir = 0) {
-    const p = items[active];
-    panel.style.setProperty("--from", `${dir * 18}px`);
-    panel.classList.toggle("is-static", dir === 0);
-    const metric = p.metric
-      ? `<p class="panel-metric" style="--k:4"><strong lang="en" dir="ltr">${escHtml(p.metric)}</strong><span>${pick(p, "metric")}</span></p>` : "";
-    panel.innerHTML = `<p class="panel-num" lang="en" dir="ltr"><span>${pad(active + 1)}</span><small>/ ${pad(items.length)}</small></p>
-      <div style="--k:1"><span class="meta kind">${pick(p, "kind")}</span></div>
-      <h3 class="display panel-title" style="--k:2" lang="en" dir="ltr">${escHtml(p.title)}</h3>
-      <p class="panel-problem" style="--k:3">${pick(p, "problem")}</p>
-      ${metric}
-      <ul class="tags" style="--k:4" lang="en" dir="ltr">${(p.tags || []).map((x) => `<li>${escHtml(x)}</li>`).join("")}</ul>
-      <a class="pill pill-accent panel-cta" style="--k:5" href="#work/${escHtml(p.id)}">${t("open")} <span aria-hidden="true">↗</span></a>`;
-
-    // Glow from the screenshot when there is one, otherwise from the poster's colour.
-    const src = p.image || theme(active)[0];
-    if (glows[glowAt].dataset.src === src) return;
-    const next = glows[1 - glowAt];
-    next.dataset.src = src;
-    next.style.background = p.image ? `center / cover no-repeat url("${src}")` : src;
-    next.classList.add("on");
-    glows[glowAt].classList.remove("on");
-    glowAt = 1 - glowAt;
-  }
-
-  // Scrolling the (tall) gallery section moves through the projects.
-  const scrollRange = () => gallery.offsetHeight - window.innerHeight;
-  function syncFromScroll() {
-    if (!items.length || gallery.hidden) return;
-    const r = gallery.getBoundingClientRect();
-    const idx = Math.round(clamp(-r.top / scrollRange()) * (items.length - 1));
-    if (idx === active) return;
-    const dir = idx > active ? 1 : -1;
-    active = idx;
-    layoutStack();
-    showActive(dir);
-  }
-  function scrollToCard(i) {
-    const top = gallery.getBoundingClientRect().top + window.scrollY + (i / (items.length - 1)) * scrollRange();
-    window.scrollTo({ top: Math.round(top), behavior: reduceMotion ? "auto" : "smooth" });
-  }
-  let ticking = false;
-  window.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { ticking = false; syncFromScroll(); });
-  }, { passive: true });
-  window.addEventListener("resize", () => { layoutStack(); syncFromScroll(); });
-
-  stack.addEventListener("click", (e) => {
-    const a = e.target.closest(".card-link");
-    if (!a) return;
-    const i = Number(a.dataset.i);
-    if (i === active) return; // follows the #work/<id> link
-    e.preventDefault();
-    scrollToCard(i);
-  });
-  stack.addEventListener("keydown", (e) => {
-    const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (!dir) return;
-    e.preventDefault();
-    const i = clamp(active + dir, 0, items.length - 1);
-    scrollToCard(i);
-    stack.children[i]?.firstElementChild.focus({ preventScroll: true });
-  });
-
-  function renderGallery() {
-    gallery.style.height = `calc(100vh + ${items.length - 1} * 20vh)`;
-    stack.innerHTML = items.map((p, i) => `<li class="card">
-        <a class="card-link" href="#work/${escHtml(p.id)}" data-i="${i}">
-          <span class="card-lift">${poster(p, i, i > 3)}</span>
-          <span class="card-label" aria-hidden="true" lang="en" dir="ltr">${pad(i + 1)} — ${escHtml(p.title)}</span>
-        </a>
-      </li>`).join("");
-    rail.innerHTML = items.map((p, i) => `<button type="button" data-i="${i}" aria-label="${pad(i + 1)} — ${escHtml(p.title)}"></button>`).join("");
-    layoutStack();
-    showActive();
-    syncFromScroll();
-  }
-  rail.addEventListener("click", (e) => {
+  prevBtn.addEventListener("click", () => goTo(slide - 1));
+  nextBtn.addEventListener("click", () => goTo(slide + 1));
+  dotsEl.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-i]");
-    if (b) scrollToCard(Number(b.dataset.i));
+    if (b) goTo(Number(b.dataset.i));
+  });
+  track.addEventListener("keydown", (e) => {
+    if (e.target !== track) return;
+    const rtl = root.dir === "rtl";
+    const dir = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, Home: -Infinity, End: Infinity }[e.key];
+    if (dir === undefined) return;
+    e.preventDefault();
+    goTo(Number.isFinite(dir) ? slide + dir : dir < 0 ? 0 : items.length - 1);
   });
 
-  /* ---------- List view ---------- */
-  const list = document.getElementById("works-list");
-  function renderList() {
-    document.getElementById("rows").innerHTML = items.map((p, i) => `<li class="row reveal" style="--d:${Math.min(i, 4) * 60}ms">
-        <a class="row-link" href="#work/${escHtml(p.id)}" aria-label="${t("open")}: ${escHtml(p.title)}">
-          <div class="row-text">
-            <p class="row-title" lang="en" dir="ltr">${escHtml(p.title)}</p>
-            <p class="row-kind">${pick(p, "kind")}</p>
-            <div class="row-foot meta"><span class="muted" lang="en" dir="ltr">${pad(i + 1, 3)}</span><span>${t("view")} <span aria-hidden="true">↗</span></span></div>
-          </div>
-          <div class="row-media">
-            <div class="poster-wrap">${poster(p, i)}</div>
-            ${p.image ? `<div class="shot"><img src="${escHtml(p.image)}" alt="" loading="lazy" decoding="async" /></div>` : ""}
-          </div>
-        </a>
-      </li>`).join("");
-    observeReveals(list);
-  }
-
-  /* ---------- View switch (remembered) ---------- */
-  const switcher = document.getElementById("view-switch");
-  let view = store.get("folio:view") === "list" ? "list" : "gallery";
-  function setView(v, remember = true) {
-    view = v;
-    gallery.hidden = v !== "gallery";
-    list.hidden = v !== "list";
-    switcher.dataset.view = v;
-    switcher.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
-    if (remember) store.set("folio:view", v);
-    if (v === "gallery") syncFromScroll();
-  }
-  switcher.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-view]");
-    if (!b || b.dataset.view === view) return;
-    setView(b.dataset.view);
-    const works = document.getElementById("projects");
-    if (works.getBoundingClientRect().top < 0) works.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  /* Quick index: every project in one panel, one click to jump */
+  let indexReturn = null;
+  const setIndex = (open) => {
+    indexPanel.hidden = !open;
+    indexBtn.setAttribute("aria-expanded", String(open));
+    if (open) { indexReturn = indexBtn; indexList.querySelector(`[data-i="${slide}"]`)?.focus({ preventScroll: true }); }
+    else if (indexReturn) { indexReturn.focus({ preventScroll: true }); indexReturn = null; }
+  };
+  indexBtn.addEventListener("click", () => setIndex(indexPanel.hidden));
+  indexList.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]");
+    if (!b) return;
+    setIndex(false);
+    goTo(Number(b.dataset.i));
   });
-  // Only float the switch while the works section is on screen.
-  new IntersectionObserver(([e]) => switcher.classList.toggle("is-shown", e.isIntersecting), { rootMargin: "-30% 0px -30% 0px" })
+  document.addEventListener("click", (e) => {
+    if (!indexPanel.hidden && !e.target.closest("#index-panel, #index-open")) setIndex(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !indexPanel.hidden) { e.stopPropagation(); setIndex(false); }
+  }, true);
+  // The panel belongs to the works section: close it when the section leaves the screen.
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !indexPanel.hidden) { indexPanel.hidden = true; indexBtn.setAttribute("aria-expanded", "false"); } })
     .observe(document.getElementById("projects"));
+
+  /* ---------- Certificates showcase: same behaviour as the projects, one issuer per slide ---------- */
+  const certTrack = document.getElementById("cert-track");
+  const certPrev = document.getElementById("cert-prev");
+  const certNext = document.getElementById("cert-next");
+  const certDots = document.getElementById("cert-dots");
+  const certCount = document.getElementById("cert-count");
+  let certIdx = 0;
+  function labelCerts() {
+    if (!certTrack) return;
+    certPrev.setAttribute("aria-label", t("prev"));
+    certNext.setAttribute("aria-label", t("next"));
+    document.getElementById("cert-showcase").setAttribute("aria-label", lang === "en" ? "Certificates" : "الشهادات");
+  }
+  if (certTrack) {
+    const slides = [...certTrack.children];
+    const goCert = (i, smooth = true) => glideTo(certTrack, slides[clamp(i, 0, slides.length - 1)], smooth);
+    const markCert = (i) => {
+      certIdx = i;
+      slides.forEach((s, k) => s.classList.toggle("is-current", k === i));
+      [...certDots.children].forEach((d, k) => d.toggleAttribute("aria-current", k === i));
+      certCount.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+      certPrev.disabled = i === 0;
+      certNext.disabled = i === slides.length - 1;
+    };
+    certDots.innerHTML = slides.map((s, i) => `<button type="button" class="bar-dot" data-i="${i}" aria-label="${pad(i + 1)} — ${escHtml(s.querySelector(".slide-title").textContent)}"></button>`).join("");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) markCert(slides.indexOf(e.target)); });
+    }, { root: certTrack, threshold: 0.6 });
+    slides.forEach((s) => io.observe(s));
+    markCert(0);
+    certPrev.addEventListener("click", () => goCert(certIdx - 1));
+    certNext.addEventListener("click", () => goCert(certIdx + 1));
+    certDots.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) goCert(Number(b.dataset.i)); });
+    certTrack.addEventListener("keydown", (e) => {
+      if (e.target !== certTrack) return;
+      const rtl = root.dir === "rtl";
+      const dir = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, Home: -Infinity, End: Infinity }[e.key];
+      if (dir === undefined) return;
+      e.preventDefault();
+      goCert(Number.isFinite(dir) ? certIdx + dir : dir < 0 ? 0 : slides.length - 1);
+    });
+  }
 
   /* ---------- Project page (#work/<id>) ---------- */
   const page = document.getElementById("work-page");
@@ -604,7 +604,6 @@
     if (i < 0) return false;
     const p = items[i];
     const next = items[(i + 1) % items.length];
-    const ni = (i + 1) % items.length;
     let n = 0;
     const metric = p.metric
       ? `<div><dt class="meta muted">${pick(p, "metric")}</dt><dd class="num" lang="en" dir="ltr">${escHtml(p.metric)}</dd></div>` : "";
@@ -626,7 +625,6 @@
           <div class="work-links">${linksHtml}</div>
         </header>
         <div class="work-media">
-          ${figure(++n, t("cover"), t("poster"), `<div class="poster-wrap">${poster(p, i, false)}</div>`)}
           ${p.image ? figure(++n, t("ui"), t("screen"), `<img src="${escHtml(p.image)}" alt="${escHtml(p.title)}" />`) : ""}
           ${p.flow ? figure(++n, t("arch"), t("flow"), `<ol class="work-flow">${p.flow.map((f, k) => `<li><span class="meta muted">${pad(k + 1)}</span><p>${escHtml(f)}</p></li>`).join("")}</ol>`) : ""}
         </div>
@@ -634,7 +632,6 @@
       <section class="next-work">
         <p class="meta muted">${t("next")}</p>
         <a class="next-link" href="#work/${escHtml(next.id)}" aria-label="${t("next")}: ${escHtml(next.title)}">
-          <div class="poster-wrap">${poster(next, ni)}</div>
           <div>
             <p class="meta muted">${pick(next, "kind")}</p>
             <p class="display next-title"><span lang="en" dir="ltr">${escHtml(next.title)}</span><span class="arrow" aria-hidden="true">→</span></p>
@@ -652,22 +649,13 @@
     root.style.overflow = "hidden";
     observeReveals(page);
     body.focus({ preventScroll: true });
-    // Keep the gallery on this project for when the visitor comes back.
-    const i = items.findIndex((p) => p.id === id);
-    if (view === "gallery" && i >= 0 && i !== active) {
-      active = i;
-      const top = gallery.getBoundingClientRect().top + window.scrollY + (i / (items.length - 1)) * scrollRange();
-      window.scrollTo({ top: Math.round(top), behavior: "auto" });
-      layoutStack();
-      showActive();
-    }
   }
   function closeWork() {
     if (page.hidden) return;
     page.hidden = true;
     root.style.overflow = "";
-    const target = view === "gallery" ? stack.children[active]?.firstElementChild : list.querySelectorAll(".row-link")[0];
-    target?.focus({ preventScroll: true });
+    const row = items.findIndex((p) => location.hash === "#work/" + p.id);
+    track.querySelectorAll(".slide-cta")[Math.max(row, 0)]?.focus({ preventScroll: true });
   }
   const route = () => {
     const m = location.hash.match(/^#work\/(.+)$/);
@@ -689,8 +677,7 @@
   function renderWorks() {
     if (!items.length) return;
     document.getElementById("works-count").textContent = `[${items.length}]`;
-    renderGallery();
-    renderList();
+    renderShowcase();
     if (!page.hidden) route();
   }
 
@@ -700,7 +687,6 @@
       if (!res.ok) return;
       items = await res.json();
       renderWorks();
-      setView(view, false);
       route();
     } catch { /* keep the section empty */ }
   })();
@@ -727,7 +713,7 @@
   }
 
   if (lang === "en") applyLang("en");
-  else { buildRolls(); if (langBtn) setRoll(langBtn, "EN"); if (toggle) setRoll(toggle, t("menu")); }
+  else { buildRolls(); if (langBtn) setRoll(langBtn, "EN");  }
 })();
 
 /* ---------- Drifting sand: wind to the side, gusting on scroll, blown away by the cursor ---------- */
