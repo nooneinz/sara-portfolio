@@ -350,7 +350,8 @@
     ],
     "metric": "88–89%",
     "metric_ar": "دقة النموذج",
-    "metric_en": "Model accuracy"
+    "metric_en": "Model accuracy",
+    "image": "img/projects/online-shoppers.jpg"
   },
   {
     "id": "nyc-taxi",
@@ -374,7 +375,8 @@
         "label_en": "Repository",
         "url": "https://github.com/nooneinz/NYC-Taxi-Tip-Prediction."
       }
-    ]
+    ],
+    "image": "img/projects/nyc-taxi.jpg"
   },
   {
     "id": "car-eda",

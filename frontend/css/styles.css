@@ -900,6 +900,11 @@ html[dir="rtl"] .step .tags { justify-content: flex-end; }
 .degree .meta { grid-column: 1 / -1; color: var(--on-invert-muted); }
 .degree-title { font-size: clamp(24px, 3vw, 40px); }
 .degree-school { grid-column: 1; color: var(--on-invert-muted); }
+.degree-fig { grid-column: 1 / -1; width: min(100%, 260px); margin-top: 16px; }
+.degree-fig .cert-frame { aspect-ratio: 975 / 1440; border-color: var(--on-invert-muted); }
+.ent-figs { display: grid; gap: var(--gap); }
+.ent-fig .cert-frame { aspect-ratio: 16 / 10; }
+.ent-fig .cert-frame img { object-fit: contain; background: var(--surface); }
 .degree-honor {
   grid-column: 2;
   grid-row: 2 / span 2;
