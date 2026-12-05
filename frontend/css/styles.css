@@ -1064,6 +1064,24 @@ html[lang="ar"] .ent-title { font-family: var(--display); }
   .ent-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 
+/* ---------- Timeline 2026: a hairline with a square marker per entry ---------- */
+.timeline { position: relative; padding-block: var(--section-y); }
+.tl { position: relative; margin-top: clamp(32px, 4vw, 56px); border-inline-start: 1px solid var(--line-strong); }
+.tl-item { position: relative; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); padding: 0 0 clamp(28px, 3.4vw, 44px) clamp(24px, 3vw, 40px); }
+html[dir="rtl"] .tl-item { padding: 0 clamp(24px, 3vw, 40px) clamp(28px, 3.4vw, 44px) 0; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; top: 6px; inset-inline-start: -5px; width: 9px; height: 9px; background: var(--text); }
+.tl-date { font-size: var(--fs-small); font-weight: var(--w-label); color: var(--muted); white-space: nowrap; }
+.tl-title { font-family: "Inter", sans-serif; font-weight: var(--w-heading); font-size: clamp(18px, 2vw, 26px); line-height: 1.25; letter-spacing: -0.01em; }
+html[lang="ar"] .tl-title { font-family: var(--display); }
+.tl-body .xp-desc { margin-top: 10px; }
+.tl-body .tags { margin-top: 14px; }
+html[dir="rtl"] .tl-body .tags { justify-content: flex-end; }
+html[dir="rtl"] .tl-date, html[dir="rtl"] .tl-title, html[dir="rtl"] .tl-body .xp-desc { text-align: right; }
+@media (max-width: 760px) {
+  .tl-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

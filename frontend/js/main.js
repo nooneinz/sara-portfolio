@@ -238,7 +238,7 @@
     { rootMargin: "0px 0px -8% 0px" }
   );
   const observeReveals = (scope = document) => scope.querySelectorAll(".reveal:not(.is-in)").forEach((el) => revealIO.observe(el));
-  document.querySelectorAll(".intro-copy, .intro-chat, .works-head, .section-head, .xp-row, .ent-row, .stat, .step, .degree, .cert-row, .cert-group-title, .end-cta, .end-grid").forEach((el) => {
+  document.querySelectorAll(".intro-copy, .intro-chat, .works-head, .section-head, .xp-row, .ent-row, .tl-item, .stat, .step, .degree, .cert-row, .cert-group-title, .end-cta, .end-grid").forEach((el) => {
     el.classList.add("reveal");
     const sibs = [...el.parentElement.children];
     el.style.setProperty("--d", `${Math.min(sibs.indexOf(el), 4) * 70}ms`);
