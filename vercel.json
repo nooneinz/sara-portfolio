@@ -1,6 +1,7 @@
 {
+  "framework": null,
+  "outputDirectory": "frontend",
   "functions": {
-    "api/index.py": { "includeFiles": "{backend,frontend}/**" }
-  },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+    "api/*.py": { "includeFiles": "{backend,frontend/data}/**" }
+  }
 }

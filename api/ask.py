@@ -1,4 +1,4 @@
-"""Vercel entrypoint: exposes the FastAPI app (API + static frontend)."""
+"""Vercel function: exposes the FastAPI app (routes /api/ask and /api/health)."""
 import sys
 from pathlib import Path
 
