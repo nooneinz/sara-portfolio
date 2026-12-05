@@ -229,6 +229,7 @@
     { rootMargin: "-45% 0px -50% 0px" }
   );
   links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean).forEach((s) => spy.observe(s));
+  document.querySelectorAll("#timeline, #profile, #intro").forEach((s) => spy.observe(s)); // sections with no nav link clear the highlight
 
   /* ---------------- Reveal on scroll ---------------- */
   const revealIO = new IntersectionObserver(
@@ -528,6 +529,10 @@
     }, { root: certTrack, threshold: 0.6 });
     slides.forEach((s) => io.observe(s));
     slides[0]?.classList.add("is-current");
+    slides.forEach((s) => {
+      const name = s.querySelector(".slide-title")?.textContent.trim() || "Certificate";
+      s.querySelectorAll("img").forEach((im, k) => { if (!im.alt) im.alt = `${name} certificate ${k + 1}`; });
+    });
     slidesKeys(certTrack, () => certIdx, () => slides.length, goCert);
     enableDrag(certTrack);
   }
