@@ -1214,21 +1214,3 @@ html[dir="rtl"] .rag-chat .a u { transform-origin: right; }
 .end-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 .end-col a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
 @media (max-width: 760px) { .end-grid { grid-template-columns: 1fr; } }
-
-/* ---------- Pages: one group of sections at a time, each with its own entrance ---------- */
-body.paged [data-page]:not(.is-page) { display: none !important; }
-body.paged .is-page { animation: pageRise 0.8s var(--ease) both; }
-body[data-page="home"] .is-page { animation-name: pageFade; }
-body[data-page="works"] .is-page { animation-name: pageSide; }
-body[data-page="credentials"] .is-page { animation-name: pageZoom; }
-body[data-page="ventures"] .is-page { animation-name: pageBlur; }
-body[data-page="contact"] .is-page { animation-name: pageFade; }
-@keyframes pageFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pageRise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
-@keyframes pageSide { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
-@keyframes pageZoom { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
-@keyframes pageBlur { from { opacity: 0; filter: blur(10px); transform: translateY(20px); } to { opacity: 1; filter: none; transform: none; } }
-html[dir="rtl"] body[data-page="works"] .is-page { animation-name: pageSideRtl; }
-@keyframes pageSideRtl { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
-body.paged .site-end.is-page { min-height: calc(100vh - 0px); display: flex; flex-direction: column; justify-content: center; }
-body.paged [data-page="experience"].is-page, body.paged [data-page="credentials"].is-page { min-height: 100vh; }

@@ -187,7 +187,7 @@
       const y = from.y + (to.top - from.y) * e;
       mark.style.transform = `translate(${x - from.x}px, ${y - (from.y - window.scrollY)}px) scale(${s})`;
       mark.style.visibility = k >= 1 ? "hidden" : "";
-      root.classList.toggle("flying", k < 1 && !document.body.classList.contains("off-home"));
+      root.classList.toggle("flying", k < 1);
       const f = clamp(1 - k * 2.2);
       heroFade.forEach((el) => { el.style.opacity = String(f); el.style.transform = `translateY(${(1 - f) * -16}px)`; });
     }
@@ -712,61 +712,6 @@
   chatFab?.addEventListener("click", () => setChat(!chatPanel.classList.contains("is-open")));
   document.querySelectorAll('a[href="#ask"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); setChat(true); }));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && chatPanel?.classList.contains("is-open")) { setChat(false); chatFab?.focus(); } });
-
-
-  /* ---------------- Pages: one section group on screen at a time ----------------
-     Menu links switch pages instead of scrolling a long document. A page taller than the
-     screen still scrolls inside itself; everything else is hidden until asked for. */
-  const PAGE_IDS = { home: ["top", "intro"], works: ["projects", "*projects"], experience: ["experience"], credentials: ["achievements"], ventures: ["entrepreneurship", "timeline"], contact: ["contact"] };
-  const pageOf = {};
-  Object.entries(PAGE_IDS).forEach(([name, ids]) => ids.forEach((id) => {
-    const el = id.startsWith("*") ? document.getElementById(id.slice(1))?.nextElementSibling : document.getElementById(id);
-    if (el) { el.dataset.page = name; pageOf[name] = true; }
-  }));
-  let currentPage = null;
-  const pageForHash = (hash) => {
-    if (!hash || hash === "#" || hash === "#top") return "home";
-    let target = null;
-    try { target = document.querySelector(hash); } catch (_) { return null; }
-    return target?.closest("[data-page]")?.dataset.page || null;
-  };
-  function showPage(name, hash) {
-    const first = currentPage === null;
-    document.body.classList.add("paged");
-    document.body.dataset.page = name;
-    document.body.classList.toggle("off-home", name !== "home");
-    document.querySelectorAll("[data-page]").forEach((el) => {
-      const on = el.dataset.page === name;
-      el.classList.remove("is-page");
-      if (on) { void el.offsetWidth; el.classList.add("is-page"); }
-    });
-    if (name !== "home") root.classList.remove("flying");
-    window.scrollTo({ top: 0, behavior: "instant" });
-    const target = hash && hash !== "#top" ? document.querySelector(hash) : null;
-    if (target && target.dataset.page !== name) target.scrollIntoView({ behavior: "instant" });
-    links.forEach((a) => { const p = pageForHash(a.getAttribute("href")); a.classList.toggle("is-active", p === name && p !== "home"); });
-    if (name === "home" || first) window.dispatchEvent(new Event("resize"));
-    currentPage = name;
-  }
-  function pageRoute() {
-    const h = location.hash;
-    if (h.startsWith("#work/")) return;
-    showPage(pageForHash(h) || "home", h);
-  }
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented) return;
-    const h = a.getAttribute("href");
-    if (h === "#ask" || h.startsWith("#work/") || h === "#") return;
-    const name = pageForHash(h);
-    if (!name) return;
-    e.preventDefault();
-    history.pushState(null, "", h);
-    showPage(name, h);
-  });
-  window.addEventListener("popstate", pageRoute);
-  window.addEventListener("hashchange", pageRoute);
-  pageRoute();
 
   if (lang === "en") applyLang("en");
   else { buildRolls(); if (langBtn) setRoll(langBtn, "EN");  }
