@@ -1209,3 +1209,8 @@ html[dir="rtl"] .rag-chat .a u { transform-origin: right; }
 .ret-rows .flag i { background: var(--text); }
 .ret-badge { justify-self: start; font-size: 12px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--text); animation: artPop 9s infinite var(--ease-io); }
 @media (prefers-reduced-motion: reduce) { .art * { animation: none !important; opacity: 1 !important; transform: none !important; width: auto; } .ret-rows i { width: var(--w) !important; } .rag-chat .q span { width: 100% !important; } }
+
+/* Footer: with the navigate column gone, brand and the two remaining columns share the row */
+.end-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+.end-col a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+@media (max-width: 760px) { .end-grid { grid-template-columns: 1fr; } }
