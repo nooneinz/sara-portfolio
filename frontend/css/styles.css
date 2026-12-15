@@ -1107,3 +1107,10 @@ html[dir="rtl"] .drag-hint .arrow-next { transform: scaleX(-1); }
   .js .reveal { transform: none; }
   .pane { animation: none; }
 }
+
+@media (max-width: 520px) {
+  html[lang="en"] .pill { letter-spacing: 0.04em; padding-inline: 1.1em; }
+  .cta-row .pill { max-width: 100%; }
+}
+.section-title { overflow-wrap: anywhere; }
+@media (max-width: 520px) { html[lang="en"] .section-title { font-size: clamp(30px, 9vw, 44px); } }
