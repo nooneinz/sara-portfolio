@@ -1214,3 +1214,7 @@ html[dir="rtl"] .rag-chat .a u { transform-origin: right; }
 .end-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 .end-col a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
 @media (max-width: 760px) { .end-grid { grid-template-columns: 1fr; } }
+
+/* The headline is its own screen, separate from the hero mark, with the same full-height presence */
+.intro { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding-block: calc(var(--header-h) + 24px) 96px; border-top: 1px solid var(--line); scroll-margin-top: 0; }
+.intro .container { width: 100%; }
