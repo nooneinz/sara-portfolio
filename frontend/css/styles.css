@@ -1160,3 +1160,7 @@ html[dir="rtl"] .drag-hint .arrow-next { transform: scaleX(-1); }
 .chat-fab { width: 54px; height: 54px; border-radius: 50%; background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
 .chat-fab:hover { background: var(--bg); border-color: var(--text); transform: translateY(-2px); }
 .chat-fab svg { width: 22px; height: 22px; stroke-width: 1.5; }
+
+.intro-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--fs-small); font-weight: var(--w-label); }
+.intro-links a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid transparent; transition: color var(--t) var(--ease), border-color var(--t) var(--ease); }
+.intro-links a:hover { color: var(--text); border-color: var(--text); }
