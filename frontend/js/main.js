@@ -414,21 +414,6 @@
   const shown = () => (showAll ? items : items.slice(0, TOP));
 
 
-  /* Illustrative, code-drawn interface sketches for the three lead projects (not screenshots). */
-  const bar = '<div class="art-bar"><i></i><i></i><i></i></div>';
-  const ART = {
-    "document-rag": `<div class="art art-rag" aria-hidden="true">${bar}<div class="art-body">
-      <div class="rag-doc"><b></b><s></s><s></s><s class="hl"></s><s></s><s></s><s></s></div>
-      <div class="rag-chat"><p class="q"><span></span></p><div class="a"><u></u><u></u><u></u></div><em lang="en" dir="ltr">PDF · p. 12</em></div></div></div>`,
-    baseera: `<div class="art art-bas" aria-hidden="true">${bar}<div class="art-body">
-      <div class="bas-chart"><i style="--h:46%"></i><i style="--h:70%"></i><i style="--h:38%"></i><i style="--h:84%"></i><i style="--h:58%"></i></div>
-      <div class="bas-card"><em lang="en" dir="ltr">Sales · Finance · Inventory</em><u></u><u></u><b lang="en" dir="ltr">Recommendation</b></div></div></div>`,
-    retentionai: `<div class="art art-ret" aria-hidden="true">${bar}<div class="art-body">
-      <div class="ret-rows"><p><i style="--w:22%"></i></p><p><i style="--w:38%"></i></p><p class="flag"><i style="--w:91%"></i></p><p><i style="--w:30%"></i></p></div>
-      <div class="ret-badge" lang="en" dir="ltr">CNN-LSTM · 94.5%</div></div></div>`
-  };
-  const artNote = () => `<span class="art-note">${lang === "en" ? "Illustration" : "رسم توضيحي"}</span>`;
-
   /* ---------- Showcase: projects side by side, one at a time ----------
      A horizontal track with snap points: swipe, drag, scroll sideways or use the arrow keys. */
   const track = document.getElementById("track");
@@ -513,7 +498,7 @@
           <ul class="tags" lang="en" dir="ltr">${(p.tags || []).map((x) => `<li>${escHtml(x)}</li>`).join("")}</ul>
           <a class="pill pill-ink slide-cta" href="#work/${escHtml(p.id)}" aria-label="${t("open")}: ${escHtml(p.title)}"><span data-roll>${t("view")}</span><span class="pill-dot" aria-hidden="true">→</span></a>
         </div>
-        <div class="slide-side">${ART[p.id] ? ART[p.id] + artNote() : ""}${side}</div>
+        <div class="slide-side">${side}</div>
       </li>`;
     }).join("");
 

@@ -1165,50 +1165,6 @@ html[dir="rtl"] .drag-hint .arrow-next { transform: scaleX(-1); }
 .intro-links a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid transparent; transition: color var(--t) var(--ease), border-color var(--t) var(--ease); }
 .intro-links a:hover { color: var(--text); border-color: var(--text); }
 
-/* ---------- Illustrative interface sketches (code-drawn, looping) ---------- */
-.art { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line-strong); background: var(--surface-2); overflow: hidden; margin-bottom: 8px; }
-.art-bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-.art-bar i { width: 8px; height: 8px; background: var(--line-strong); }
-.art-body { position: absolute; inset: 34px 0 0; padding: 14px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 14px; }
-.art-note { display: block; font-size: 12px; color: var(--muted); margin-bottom: var(--pad); }
-.art s, .art u { display: block; height: 7px; background: var(--line-strong); text-decoration: none; }
-.art b, .art em { display: block; font-style: normal; }
-@keyframes artHl { 0%, 30% { background: var(--line-strong); } 45%, 80% { background: var(--text); } 100% { background: var(--line-strong); } }
-@keyframes artType { 0% { width: 0; } 30%, 100% { width: 100%; } }
-@keyframes artIn { 0%, 32% { transform: scaleX(0); opacity: 0; } 46%, 90% { transform: scaleX(1); opacity: 1; } 100% { opacity: 0; } }
-@keyframes artPop { 0%, 55% { opacity: 0; transform: translateY(6px); } 66%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-/* RAG: a question types, the answer streams in, the source page lights up */
-.rag-doc { display: grid; gap: 8px; align-content: start; padding: 10px; border: 1px solid var(--line); }
-.rag-doc b { height: 9px; width: 55%; background: var(--text); }
-.rag-doc .hl { animation: artHl 9s infinite var(--ease-io); }
-.rag-chat { display: grid; gap: 10px; align-content: start; }
-.rag-chat .q { height: 22px; border: 1px solid var(--line-strong); padding: 6px; }
-.rag-chat .q span { display: block; height: 100%; background: var(--text); width: 0; animation: artType 9s infinite steps(14); }
-.rag-chat .a { display: grid; gap: 7px; }
-.rag-chat .a u { transform-origin: left; animation: artIn 9s infinite var(--ease-io); }
-.rag-chat .a u:nth-child(2) { width: 85%; animation-delay: .25s; }
-.rag-chat .a u:nth-child(3) { width: 60%; animation-delay: .5s; }
-html[dir="rtl"] .rag-chat .a u { transform-origin: right; }
-.rag-chat em { justify-self: start; font-size: 11px; padding: 3px 8px; border: 1px solid var(--text); animation: artPop 9s infinite var(--ease-io); }
-/* Baseera: bars breathe, a recommendation card lands */
-@keyframes artBar { 0%, 100% { height: calc(var(--h) * .55); } 50% { height: var(--h); } }
-.bas-chart { display: flex; align-items: flex-end; gap: 8px; padding: 0 6px 6px; border-bottom: 1px solid var(--line-strong); }
-.bas-chart i { flex: 1; background: var(--text); height: var(--h); animation: artBar 4.5s infinite var(--ease-io); }
-.bas-chart i:nth-child(even) { animation-delay: -1.5s; background: var(--line-strong); }
-.bas-card { display: grid; gap: 9px; align-content: start; padding: 12px; border: 1px solid var(--line-strong); animation: artPop 9s infinite var(--ease-io); }
-.bas-card em { font-size: 10.5px; color: var(--muted); }
-.bas-card u:nth-of-type(2) { width: 70%; }
-.bas-card b { font-size: 12px; font-weight: 600; margin-top: 4px; }
-/* RetentionAI: risk bars fill, one student is flagged */
-@keyframes artFill { 0% { width: 0; } 35%, 90% { width: var(--w); } 100% { width: 0; } }
-.art-ret .art-body { grid-template-columns: 1fr; align-content: start; }
-.ret-rows { display: grid; gap: 12px; }
-.ret-rows p { height: 14px; border: 1px solid var(--line); }
-.ret-rows i { display: block; height: 100%; background: var(--line-strong); animation: artFill 9s infinite var(--ease-io); }
-.ret-rows .flag { border-color: var(--text); }
-.ret-rows .flag i { background: var(--text); }
-.ret-badge { justify-self: start; font-size: 12px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--text); animation: artPop 9s infinite var(--ease-io); }
-@media (prefers-reduced-motion: reduce) { .art * { animation: none !important; opacity: 1 !important; transform: none !important; width: auto; } .ret-rows i { width: var(--w) !important; } .rag-chat .q span { width: 100% !important; } }
 
 /* Footer: with the navigate column gone, brand and the two remaining columns share the row */
 .end-grid { grid-template-columns: 1.4fr 1fr 1fr; }
