@@ -107,7 +107,7 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.2, 1);
   --t-fast: calc(0.2s * var(--motion-speed));
-  --t: calc(0.4s * var(--motion-speed));
+  --t: calc(0.22s * var(--motion-speed));
   --t-slow: calc(0.8s * var(--motion-speed));
   --dur: var(--t);
 }
@@ -724,13 +724,13 @@ html[dir="rtl"] .nav-pill::after { transform-origin: right; }
   border-top: 1px solid var(--line-strong);
   transition: opacity var(--t) var(--ease);
 }
-.slide { transition: opacity 0.9s var(--ease); }
+.slide { transition: opacity 0.4s var(--ease); }
 .slide:not(.is-current) { opacity: 0.3; }
 .track.is-gliding { scroll-snap-type: none; }
 
 /* Entrance: when a project becomes current its text rises in a stagger, the picture settles. */
 .slide-text > *, .slide-side > * {
-  transition: transform 1s var(--ease), opacity 0.8s var(--ease);
+  transition: transform 0.6s var(--ease), opacity 0.45s var(--ease);
 }
 .slide:not(.is-current) .slide-text > * { transform: translateY(26px); opacity: 0; }
 .slide:not(.is-current) .slide-side > * { transform: translateY(40px) scale(0.97); opacity: 0; }
@@ -1034,31 +1034,6 @@ html[lang="ar"] .ent-title { font-family: var(--display); }
   .ent-figs { max-width: 420px; }
 }
 
-/* ---------- Timeline 2026: an index; each title links to the section holding the details ---------- */
-.timeline { position: relative; padding-block: var(--section-y); }
-.tl { position: relative; margin-top: clamp(32px, 4vw, 56px); border-inline-start: 1px solid var(--line-strong); }
-.tl-item { position: relative; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); padding: 0 0 clamp(22px, 3.4vw, 44px) clamp(24px, 3vw, 40px); }
-html[dir="rtl"] .tl-item { padding: 0 clamp(24px, 3vw, 40px) clamp(22px, 3.4vw, 44px) 0; }
-.tl-item:last-child { padding-bottom: 0; }
-.tl-dot { position: absolute; top: 6px; inset-inline-start: -5px; width: 9px; height: 9px; background: var(--text); }
-.tl-date { font-size: var(--fs-small); font-weight: var(--w-label); color: var(--muted); white-space: nowrap; }
-.tl-title { font-family: "Inter", sans-serif; font-weight: var(--w-heading); font-size: clamp(18px, 2vw, 26px); line-height: 1.25; letter-spacing: -0.01em; }
-html[lang="ar"] .tl-title { font-family: var(--display); }
-.tl-body .xp-desc, .tl-body .tags { display: none; } /* details live in the linked sections */
-html[dir="rtl"] .tl-date, html[dir="rtl"] .tl-title { text-align: right; }
-.tl-link { display: block; padding-block: 8px; color: inherit; }
-.tl-link:hover .tl-title { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.tl-title::after { content: " \2197"; color: var(--muted); font-size: 0.7em; }
-.tl-item:not(:has(.tl-link)) .tl-title::after { content: none; }
-@media (max-width: 760px) {
-  .tl-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-}
-@media (min-width: 900px) { /* two columns: half the height */
-  .tl { display: grid; grid-auto-flow: column; grid-template-rows: repeat(8, auto); column-gap: clamp(32px, 5vw, 72px); border: 0; }
-  .tl-item, html[dir="rtl"] .tl-item { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 0 clamp(20px, 2.4vw, 32px) 28px; border-inline-start: 1px solid var(--line-strong); }
-  .tl-item:last-child { padding-bottom: 28px; }
-}
-
 /* ---------- Carousel controls: arrows and position, so nobody has to guess it scrolls ---------- */
 .drag-hint { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: var(--fs-small); color: var(--muted); }
 .drag-hint .arrow { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-size: 18px; cursor: pointer; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
@@ -1082,7 +1057,8 @@ html[dir="rtl"] .drag-hint .arrow-next { transform: scaleX(-1); }
 
 /* ---------- Floating chat: a dark circle opens an opaque panel ---------- */
 .chat-fab { position: fixed; z-index: 1000; inset-block-end: 20px; inset-inline-end: 20px; width: 54px; height: 54px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); cursor: pointer; transition: border-color var(--t) var(--ease), transform var(--t) var(--ease); }
-.chat-fab:hover { border-color: var(--text); transform: translateY(-2px); }
+.chat-fab:hover { border-color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .chat-fab:hover { transform: translateY(-2px); } }
 .chat-fab svg { width: 22px; height: 22px; stroke-width: 1.5; }
 .intro-chat { position: fixed; z-index: 1001; inset-block-end: 80px; inset-inline-end: 20px; width: min(400px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 110px)); overflow: auto; display: none; }
 .intro-chat.is-open { display: block; }
@@ -1092,6 +1068,13 @@ html[dir="rtl"] .drag-hint .arrow-next { transform: scaleX(-1); }
 .end-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 .end-col a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
 @media (max-width: 760px) { .end-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Press feedback and text balance ---------- */
+.pill, .chip, .drag-hint .arrow, .chat-fab, .theme-toggle, .lang-toggle { transition-property: background-color, color, border-color, opacity, transform; transition-duration: 160ms; transition-timing-function: var(--ease); }
+:is(.pill, .chip, .chat-fab, .theme-toggle, .lang-toggle):not(:disabled):active { transform: scale(0.97); }
+.drag-hint .arrow:active { opacity: 0.7; } /* its transform already mirrors the glyph */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
