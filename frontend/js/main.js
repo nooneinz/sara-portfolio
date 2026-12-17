@@ -232,21 +232,6 @@
   links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean).forEach((s) => spy.observe(s));
   document.querySelectorAll("#profile, #intro").forEach((s) => spy.observe(s)); // sections with no nav link clear the highlight
 
-  /* ---------------- Reveal on scroll ---------------- */
-  const revealIO = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); revealIO.unobserve(e.target); }
-    }),
-    { rootMargin: "0px 0px -8% 0px" }
-  );
-  const observeReveals = (scope = document) => scope.querySelectorAll(".reveal:not(.is-in)").forEach((el) => revealIO.observe(el));
-  document.querySelectorAll(".intro-copy, .intro-chat, .works-head, .section-head, .xp-row, .ent-row, .stat, .step, .degree, .cert-row, .cert-group-title, .end-cta, .end-grid").forEach((el) => {
-    el.classList.add("reveal");
-    const sibs = [...el.parentElement.children];
-    el.style.setProperty("--d", `${Math.min(sibs.indexOf(el), 4) * 70}ms`);
-  });
-  observeReveals();
-
   /* ---------------- Chat ---------------- */
   const log = document.getElementById("chat-log");
   const form = document.getElementById("chat-form");
@@ -557,7 +542,7 @@
   let openedHere = false;
 
   function figure(n, label, text, inner, extra = "") {
-    return `<figure class="reveal reveal-lg ${extra}">${inner}
+    return `<figure class="${extra}">${inner}
       <figcaption class="meta"><span>${pad(n)} / ${label}</span><span class="muted">· ${text}</span></figcaption></figure>`;
   }
 
@@ -609,7 +594,6 @@
     page.hidden = false;
     page.scrollTop = 0;
     root.style.overflow = "hidden";
-    observeReveals(page);
     body.focus({ preventScroll: true });
   }
   function closeWork() {

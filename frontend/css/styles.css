@@ -9,7 +9,7 @@
                three weights (display / heading / body).
    · Space     one section rhythm, one card padding, one list gap.
    · Motion    three durations, one easing. Hovers change colour only;
-               scroll reveals fade and rise (no blur).
+               no per-section scroll fades; motion is the hero entrance and the number count-up.
    Arabic (RTL) + English.
    ========================================================= */
 
@@ -951,14 +951,6 @@ html[dir="rtl"] .next-link:hover .next-title .arrow { transform: scaleX(-1) tran
 /* =========================================================
    Reveal on scroll: fade and rise, nothing else
    ========================================================= */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
-  transition-delay: var(--d, 0ms);
-}
-.js .reveal-lg { transform: translateY(36px); }
-.js .reveal.is-in { opacity: 1; transform: none; }
 /* The big hero mark sits above the header while it flies; keep it under an open phone menu. */
 
 .site-header:has(.site-nav.is-open) ~ main .mark { opacity: 0; transition: opacity var(--t-fast); }
@@ -1090,7 +1082,6 @@ p { text-wrap: pretty; }
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
-  .js .reveal { transform: none; }
   .pane { animation: none; }
 }
 
