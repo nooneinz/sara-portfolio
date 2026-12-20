@@ -24,11 +24,6 @@ TOPICS = [
         "answer": "Baseera (يونيو 2026 – الآن): منصة B2B SaaS تعتمد على Agentic AI لتحويل بيانات المالية والمبيعات والمخزون إلى توصيات استراتيجية فورية. مبنية بـ Django (MVC) مع غلاف هجين للجوال، وREST APIs آمنة للتواصل بين الوكلاء، ونشر عبر GitHub وRender وCloudflare. شاركت بها في مسابقة \"Engineer It with AI\" التابعة لمؤسسة مدار.",
     },
     {
-        "name": "retention",
-        "keys": ["retention", "ريتنشن", "تسرب", "تسرّب", "طلاب", "cnn", "lstm", "94"],
-        "answer": "RetentionAI: نظام تنبؤ بخطر تسرّب الطلاب بدقة 94.5% باستخدام نموذج CNN-LSTM هجين (TensorFlow)، مع Flask backend يدعم 3 أدوار (مدير، محاضر، طالب)، وقاعدة MySQL، ولوحات تحليل لحظية عبر API غير متزامن، ونشر آلي CI/CD على Render مع Gunicorn.",
-    },
-    {
         "name": "crm",
         "keys": ["crm", "ticketing", "تذاكر", "تذكره", "rbac", "فهارس", "indexing"],
         "answer": "Multi-Tier Ticketing & CRM Architecture: نظام خلفي لإدارة علاقات العملاء والتذاكر مع صلاحيات RBAC، حسّن زمن الاستعلامات بنسبة 25% عبر تحسين الفهارس، وعالج أكثر من 1,000 طلب دعم دون أخطاء توجيه.",
@@ -41,7 +36,7 @@ TOPICS = [
     {
         "name": "projects",
         "keys": ["مشروع", "مشاريع", "اعمال", "project", "projects", "portfolio", "work", "بنت", "طورت", "taxi", "gold", "shoppers", "task manager"],
-        "answer": "أبرز مشاريع سارة:\n- Baseera: منصة B2B SaaS بـ Agentic AI (Django).\n- RetentionAI: تنبؤ بتسرّب الطلاب بدقة 94.5% (CNN-LSTM).\n- Multi-Tier Ticketing & CRM: نظام تذاكر مع RBAC وتحسين استعلامات 25%.\n- مشاريع GitHub: NYC Taxi Tip Prediction, Predictive Car Features EDA, Online Shoppers Purchase Prediction, Gold Price Tracker Oman, Mini SaaS Task Manager.\nاسأليني عن أي مشروع بالتفصيل.",
+        "answer": "أبرز مشاريع سارة:\n- Baseera: منصة B2B SaaS بـ Agentic AI (Django).\n- Multi-Tier Ticketing & CRM: نظام تذاكر مع RBAC وتحسين استعلامات 25%.\n- مشاريع GitHub: NYC Taxi Tip Prediction, Predictive Car Features EDA, Online Shoppers Purchase Prediction, Gold Price Tracker Oman, Mini SaaS Task Manager.\nاسأليني عن أي مشروع بالتفصيل.",
     },
     {
         "name": "skills",
@@ -71,7 +66,7 @@ TOPICS = [
     {
         "name": "ai",
         "keys": ["ذكاء", "agentic", "وكلاء", "machine learning", "deep learning", "تعلم الة", "تعلم عميق", "tensorflow", "ai"],
-        "answer": "سارة متخصصة في الذكاء الاصطناعي: Agentic AI (مشروع Baseera)، وMachine Learning وDeep Learning باستخدام TensorFlow (مشروع RetentionAI بنموذج CNN-LSTM بدقة 94.5%)، إضافة إلى شهادات من IBM وGoogle في المجال.",
+        "answer": "سارة متخصصة في الذكاء الاصطناعي: Agentic AI (مشروع Baseera)، وMachine Learning وDeep Learning باستخدام TensorFlow، إضافة إلى شهادات من IBM وGoogle في المجال.",
     },
     {
         "name": "location",
@@ -81,12 +76,12 @@ TOPICS = [
     {
         "name": "experience",
         "keys": ["خبره", "خبرة", "وظيف", "تعمل", "عمل", "شغل", "منصب", "experience", "job", "role", "position", "مهندسه", "مهندسة"],
-        "answer": "تدرّبت سارة (Internship) في وزارة النقل والاتصالات وتقنية المعلومات (يوليو–سبتمبر 2026). وتعمل حالياً على مشروع Baseera (منذ يونيو 2026)، وهي منصة B2B SaaS تعتمد على Agentic AI. كما بنت RetentionAI ونظام Multi-Tier Ticketing & CRM.",
+        "answer": "تدرّبت سارة (Internship) في وزارة النقل والاتصالات وتقنية المعلومات (يوليو–سبتمبر 2026). وتعمل حالياً على مشروع Baseera (منذ يونيو 2026)، وهي منصة B2B SaaS تعتمد على Agentic AI. كما أكملت تدريبًا في عمانتل (وحدة عمليات الخدمات الرقمية، نوفمبر–ديسمبر 2026) وحصلت على شهادة إتمام، وبنت نظام Multi-Tier Ticketing & CRM.",
     },
     {
         "name": "who",
         "keys": ["من هي", "من هى", "مين", "عرفني", "نبذه", "نبذة", "عنها", "about", "who", "introduce", "سارة", "sara", "سارا"],
-        "answer": "سارة صالح الحربي، متخصصة في تقنية المعلومات مع تركيز على الذكاء الاصطناعي وتعلّم الآلة وتحليل البيانات بـ Python، وشغوفة بتحويل البيانات إلى حلول ذكية واستكشاف مستقبل الذكاء الاصطناعي. أبرز مهاراتها: Data Analysis, Machine Learning, AI, Data Visualization, Pandas & NumPy. وتخصصها الذكاء الاصطناعي، ومقيمة في مسقط – عُمان. خريجة علوم الحاسوب والذكاء الاصطناعي بمرتبة الشرف الأولى، وتعمل على Baseera منصة B2B SaaS بـ Agentic AI. اسأليني عن مشاريعها أو مهاراتها أو شهاداتها.",
+        "answer": "سارة صالح الحربي، متخصصة في تقنية المعلومات مع تركيز على الذكاء الاصطناعي وتعلّم الآلة وتحليل البيانات بـ Python، وشغوفة بتحويل البيانات إلى حلول ذكية واستكشاف مستقبل الذكاء الاصطناعي. أبرز مهاراتها: Data Analysis, Machine Learning, AI, Data Visualization, Pandas & NumPy. وتخصصها الذكاء الاصطناعي، ومقيمة في مسقط – عُمان. حاصلة على بكالوريوس علوم الحاسوب والذكاء الاصطناعي بمرتبة الشرف الأولى، وتعمل على Baseera منصة B2B SaaS بـ Agentic AI. اسأليني عن مشاريعها أو مهاراتها أو شهاداتها.",
     },
 ]
 
@@ -127,19 +122,18 @@ def answer(question: str) -> str:
 ANSWERS_EN = {
     "contact": f"You can reach Sara at:\n- Email: {EMAIL}\n- Phone: {PHONE}\n- LinkedIn: {LINKEDIN}\n- GitHub: {GITHUB}",
     "baseera": "Baseera (June 2026 – present): a B2B SaaS platform powered by Agentic AI that turns finance, sales and inventory data into instant strategic recommendations. Built with Django (MVC) with a hybrid mobile wrapper, secure REST APIs for multi-agent communication, and deployed via GitHub, Render and Cloudflare. Entered in Madaar's \"Engineer It with AI\" competition.",
-    "retention": "RetentionAI: a student-dropout risk prediction system with 94.5% accuracy using a hybrid CNN-LSTM model (TensorFlow), a Flask backend with 3 roles (admin, lecturer, student), a MySQL database, real-time analytics dashboards via an async API, and automated CI/CD on Render with Gunicorn.",
     "crm": "Multi-Tier Ticketing & CRM Architecture: a backend system for customer relationship management and ticketing with RBAC permissions. SQL index optimization cut query time by 25%, and it handled 1,000+ support requests with no routing errors.",
     "rag": "Document RAG Assistant: upload PDFs and ask in Arabic or English; the model answers only from retrieved passages with a source (file, page, passage) for each answer, and says so when the documents lack the information. Built with FastAPI, ChromaDB, multilingual embeddings and React. Repo: github.com/nooneinz/document-rag-assistant",
-    "projects": "Sara's main projects:\n- Baseera: B2B SaaS platform with Agentic AI (Django).\n- RetentionAI: student dropout prediction, 94.5% accuracy (CNN-LSTM).\n- Multi-Tier Ticketing & CRM: ticketing system with RBAC and 25% faster queries.\n- GitHub projects: NYC Taxi Tip Prediction, Predictive Car Features EDA, Online Shoppers Purchase Prediction, Gold Price Tracker Oman, Mini SaaS Task Manager.\nAsk me about any project in detail.",
+    "projects": "Sara's main projects:\n- Baseera: B2B SaaS platform with Agentic AI (Django).\n- Multi-Tier Ticketing & CRM: ticketing system with RBAC and 25% faster queries.\n- GitHub projects: NYC Taxi Tip Prediction, Predictive Car Features EDA, Online Shoppers Purchase Prediction, Gold Price Tracker Oman, Mini SaaS Task Manager.\nAsk me about any project in detail.",
     "skills": "Sara's technical skills:\n- Web & APIs: Python, Django, ASP.NET Core, PHP, JavaScript, REST APIs, HTML5/CSS3.\n- Databases: PostgreSQL, MySQL, relational schema design, index optimization.\n- DevOps: Git, Docker, CI/CD, Render, Cloudflare, Nginx.\n- AI: Agentic AI, Machine Learning, Deep Learning (TensorFlow, CNN-LSTM).\n- Software engineering: MVC, C4 Models, RBAC.\n- Top skills: Data Analysis, Machine Learning, AI, Data Visualization, Pandas & NumPy.",
     "soft": "Soft skills: analytical and critical thinking, complex problem solving, fast learning, working in multidisciplinary teams, technical report writing, and bilingual (Arabic and English).",
     "education": "Sara holds a B.Sc. in Computer Science and Artificial Intelligence from Gulf College (Cardiff Metropolitan University), 2021–2026, with First Class Honors.",
     "certs": "Sara's certifications:\n- IBM: Make Agentic AI Work for You, Getting Started with Generative AI, Machine Learning with Python, Data Analysis with Python, Python for Data Science, Develop Generative AI Applications: Get Started, Cybersecurity Fundamentals, Build AI Agents using MCP, Agentic AI with LangGraph/CrewAI/AutoGen/BeeAI, Agentic AI with LangChain and LangGraph, Fundamentals of Building AI Agents, Advanced RAG with Vector Databases and Retrievers, Build RAG Applications: Get Started.\n- Google: Google AI Essentials, 5-Day AI Agents Intensive, Discover the Art of Prompting, Introduction to AI, Stay Ahead of the AI Curve, Maximize Productivity With AI Tools.\n- Kaggle: Machine Learning, Pandas, Python, Intro to Programming.\n- University of Michigan: Python Data Structures, Programming for Everybody.\n- Al Nadher Institute: Artificial Intelligence certificate (AI Agents, AI Prompting).\n- Coursera: Google AI Essentials, Google Sheets data analysis fundamentals.",
     "programs": "Sara took part in: Madaar's \"Engineer It with Agentic AI 2026\" competition (intensive Agentic AI bootcamp), the Entrepreneurship Camp for Innovators (University Track, 5 days), and the Majan Programmers program (Angular fundamentals). She also interned at the Ministry of Transport, Communications and Information Technology (Jul–Sep 2026) in IT and AI.",
-    "ai": "Sara specializes in AI: Agentic AI (Baseera), and Machine Learning / Deep Learning with TensorFlow (RetentionAI, a CNN-LSTM model with 94.5% accuracy), plus IBM and Google certifications in the field.",
+    "ai": "Sara specializes in AI: Agentic AI (Baseera), and Machine Learning / Deep Learning with TensorFlow, plus IBM and Google certifications in the field.",
     "location": "Sara is based in Muscat, Sultanate of Oman.",
-    "experience": "Sara interned at the Ministry of Transport, Communications and Information Technology (Jul–Sep 2026). She currently works on Baseera (since June 2026), a B2B SaaS platform powered by Agentic AI, and has also built RetentionAI and a Multi-Tier Ticketing & CRM system.",
-    "who": "Sara Saleh Alharbi is based in Muscat, Oman, and her specialty is artificial intelligence, focused on AI, machine learning and data analysis with Python. She graduated in Computer Science & AI with First Class Honors and works on Baseera, a B2B SaaS platform with Agentic AI. Ask me about her projects, skills or certifications.",
+    "experience": "Sara interned at the Ministry of Transport, Communications and Information Technology (Jul–Sep 2026). She currently works on Baseera (since June 2026), a B2B SaaS platform powered by Agentic AI, completed an internship at Omantel (Digital Service Operation Unit, Nov–Dec 2026) with a certificate of completion, and built a Multi-Tier Ticketing & CRM system.",
+    "who": "Sara Saleh Alharbi is based in Muscat, Oman, and her specialty is artificial intelligence, focused on AI, machine learning and data analysis with Python. She holds a BSc in Computer Science & AI (First Class Honors, July 2026) and co-founded Baseera, a B2B SaaS platform with Agentic AI. Ask me about her projects, skills or certifications.",
 }
 GREETING_EN = "Hello! I'm Sara Alharbi's assistant. Ask me about her projects, skills, certifications, or how to contact her."
 FALLBACK_EN = "Sorry, I only answer questions about Sara — her projects, skills and achievements. Try: \"What are Sara's projects?\" or \"How can I contact her?\""
