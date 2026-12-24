@@ -333,7 +333,7 @@ html[lang="en"] :is(.meta, .msg-who, .chat-status, .cert-count, .chip),
   background-color: rgba(var(--veil-rgb), 0.12);
 }
 :root[data-veil="mid"] .veil { background-color: rgba(var(--veil-rgb), 0.5); }
-:root[data-veil="high"] .veil { background-color: rgba(var(--veil-rgb), 0.9); }
+:root[data-veil="high"] .veil { background-color: rgba(var(--veil-rgb), 0.78); }
 
 /* Film grain keeps the photographs and flat panels in the same texture. */
 .grain {

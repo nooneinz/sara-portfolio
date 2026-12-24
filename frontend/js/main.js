@@ -628,7 +628,7 @@
     try {
       const res = await fetch("data/projects.json", { cache: "no-cache" });
       if (!res.ok) return;
-      items = await res.json();
+      items = (await res.json()).map((p) => ({ ...p, image: null })); // no project screenshots
       renderWorks();
       route();
     } catch { /* keep the section empty */ }
