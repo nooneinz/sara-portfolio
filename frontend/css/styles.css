@@ -333,7 +333,7 @@ html[lang="en"] :is(.meta, .msg-who, .chat-status, .cert-count, .chip),
   background-color: rgba(var(--veil-rgb), 0.12);
 }
 :root[data-veil="mid"] .veil { background-color: rgba(var(--veil-rgb), 0.5); }
-:root[data-veil="high"] .veil { background-color: rgba(var(--veil-rgb), 0.78); }
+:root[data-veil="high"] .veil { background-color: rgba(var(--veil-rgb), 0.9); }
 
 /* Film grain keeps the photographs and flat panels in the same texture. */
 .grain {
@@ -760,7 +760,7 @@ html[dir="rtl"] .slide-text .tags { justify-content: flex-start; }
 .slide-solution { color: var(--muted); font-size: var(--fs-lead); max-width: 40ch; padding: var(--pad) 0; border-top: 1px solid var(--line); }
 @media (max-width: 860px) {
   .slide { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 0; }
-  .slide-side { order: -1; }
+  .slide-side.has-shot { order: -1; }
 }
 
 .track { cursor: grab; }
@@ -1091,3 +1091,50 @@ p { text-wrap: pretty; }
 }
 .section-title { overflow-wrap: anywhere; }
 @media (max-width: 520px) { html[lang="en"] .section-title { font-size: clamp(30px, 9vw, 44px); } }
+
+/* ---------- Small-screen menu button ---------- */
+.menu-toggle { display: none; place-items: center; width: var(--control-h); height: var(--control-h); border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; }
+.menu-toggle .ico-close, .menu-toggle[aria-expanded="true"] .ico-open { display: none; }
+.menu-toggle[aria-expanded="true"] .ico-close { display: inline; }
+@media (max-width: 900px) { .menu-toggle { display: grid; } }
+
+/* ---------- Carousels ---------- */
+.track { align-items: flex-start; transition: height 0.25s var(--ease); }
+.slide-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); }
+.slide-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+/* ---------- Certificates: names, image on request ---------- */
+.cert-list { display: grid; }
+.cert-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.cert-name { flex: 1 1 14em; font-weight: var(--w-label); }
+html[dir="rtl"] .cert-name[dir="ltr"] { text-align: right; }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cert-view { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-small); font-weight: var(--w-ui); cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color var(--t) var(--ease), color var(--t) var(--ease); }
+.cert-view:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .cert-view:hover { background: var(--primary); color: var(--on-primary); } }
+
+.cert-dialog { width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1px solid var(--line-strong); background: var(--bg-solid); color: var(--text); opacity: 0; transform: scale(0.96); transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1), overlay 200ms allow-discrete, display 200ms allow-discrete; }
+.cert-dialog[open] { opacity: 1; transform: scale(1); }
+@starting-style { .cert-dialog[open] { opacity: 0; transform: scale(0.96); } }
+.cert-dialog::backdrop { background: rgba(0, 0, 0, 0.78); }
+.cert-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); }
+.cert-close { flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; }
+.cert-dialog img { display: block; width: 100%; max-height: calc(100dvh - 100px); object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .cert-dialog, .cert-dialog[open], .track { transform: none; transition: none; } }
+
+/* Experience logos: one white tile, one size */
+img.xp-logo { background: #fff; object-fit: contain; border: 1px solid var(--line); }
+
+/* Certificate slides hug their content */
+.cert-slide { min-height: 0; align-items: start; }
+.cert-showcase { margin-top: clamp(24px, 4vw, 48px); }
+/* Only the slide on screen draws its top rule, so no stray segment shows beside it */
+.slide:not(.is-current) { border-top-color: transparent; }
+.works-head + .container { margin-top: clamp(24px, 4vw, 40px); }
+/* Latin tags follow the Arabic text's edge */
+html[dir="rtl"] :is(.ent-main, .xp-main) .tags { justify-content: flex-end; }
+
+/* Pipeline steps on a project card: a compact numbered list */
+.slide-side .work-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; direction: ltr; }
+.slide-side .work-flow li { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; min-height: 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--text); text-align: left; }
+.slide-side .work-flow li * { margin: 0; color: inherit; }

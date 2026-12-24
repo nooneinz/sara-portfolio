@@ -62,7 +62,7 @@
     buildRolls();
     if (langBtn) { setRoll(langBtn, l === "en" ? "عربي" : "EN"); langBtn.setAttribute("aria-label", t("sw")); }
     document.querySelector(".logo")?.setAttribute("aria-label", t("home"));
-    if (toggle) toggle.setAttribute("aria-label", isMobileNav() ? (nav.classList.contains("is-open") ? t("close") : t("menu")) : t("home"));
+    if (toggle) toggle.setAttribute("aria-label", nav.classList.contains("is-open") ? t("close") : t("menu"));
     document.querySelectorAll(".msg-user .msg-who").forEach((el) => (el.textContent = t("you")));
     if (!busy) status.textContent = status.classList.contains("is-error") ? t("offline") : t("online");
     document.title = l === "en" ? "Sara Alharbi — AI Engineer" : arTitle;
@@ -138,7 +138,7 @@
 
   /* ---------------- Header & mobile nav ---------------- */
   const header = document.querySelector(".site-header");
-  const toggle = document.querySelector(".site-header .logo"); // on small screens the logo is the menu button
+  const toggle = document.getElementById("menu-toggle"); // shown on small screens only
   const isMobileNav = () => window.matchMedia("(max-width: 900px)").matches;
   const nav = document.getElementById("site-nav");
   // Frosted once scrolled past the hero's top.
@@ -208,14 +208,7 @@
     toggle.setAttribute("aria-label", open ? t("close") : t("menu"));
     root.style.overflow = open ? "hidden" : "";
   };
-  toggle?.setAttribute("aria-controls", "site-nav");
-  // While the big hero mark is still in the hero it stands in for the logo, so it opens the menu too.
-  document.getElementById("hero-mark")?.addEventListener("click", () => { if (isMobileNav()) setMenu(!nav.classList.contains("is-open")); });
-  toggle?.addEventListener("click", (e) => {
-    if (!isMobileNav()) return;
-    e.preventDefault();
-    setMenu(!nav.classList.contains("is-open"));
-  });
+  toggle?.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
   nav?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => nav.classList.contains("is-open") && setMenu(false)));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) setMenu(false); });
 
@@ -469,7 +462,11 @@
     const list = shown();
     track.innerHTML = list.map((p, i) => {
       let side = "";
-      if (p.metric) {
+      if (p.image) {
+        side = `<a class="slide-shot" href="#work/${escHtml(p.id)}" tabindex="-1" aria-hidden="true"><img src="${escHtml(p.image)}" alt="" loading="lazy" decoding="async" /></a>`;
+      } else if (p.flow) {
+        side = `<ol class="work-flow">${p.flow.map((f, k) => `<li><span class="meta muted">${pad(k + 1)}</span><p dir="auto">${escHtml(f)}</p></li>`).join("")}</ol>`;
+      } else if (p.metric) {
         side = `<div class="slide-metric"><strong lang="en" dir="ltr">${escHtml(p.metric)}</strong><span>${pick(p, "metric")}</span></div>`;
       } else {
         side = `<p class="slide-solution">${pick(p, "solution")}</p>`;
@@ -483,7 +480,7 @@
           <ul class="tags" lang="en" dir="ltr">${(p.tags || []).map((x) => `<li>${escHtml(x)}</li>`).join("")}</ul>
           <a class="pill pill-ink slide-cta" href="#work/${escHtml(p.id)}" aria-label="${t("open")}: ${escHtml(p.title)}"><span data-roll>${t("view")}</span><span class="pill-dot" aria-hidden="true">→</span></a>
         </div>
-        <div class="slide-side">${side}</div>
+        <div class="slide-side${p.image ? " has-shot" : ""}">${side}</div>
       </li>`;
     }).join("");
 
@@ -631,7 +628,7 @@
     try {
       const res = await fetch("data/projects.json", { cache: "no-cache" });
       if (!res.ok) return;
-      items = (await res.json()).map((p) => ({ ...p, image: null })); // no project screenshots
+      items = await res.json();
       renderWorks();
       route();
     } catch { /* keep the section empty */ }
@@ -658,6 +655,34 @@
     document.querySelectorAll("[data-count]").forEach((el) => co.observe(el));
   }
 
+
+  /* ---------------- Certificate viewer ---------------- */
+  const certDialog = document.getElementById("cert-dialog");
+  const certImg = document.getElementById("cert-dialog-img");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".cert-view");
+    if (!b || !certDialog?.showModal) return;
+    certImg.src = b.dataset.cert;
+    certImg.alt = b.dataset.title;
+    document.getElementById("cert-dialog-title").textContent = b.dataset.title;
+    certDialog.showModal();
+    root.style.overflow = "hidden";
+  });
+  certDialog?.addEventListener("click", (e) => { if (e.target === certDialog || e.target.closest(".cert-close")) certDialog.close(); });
+  certDialog?.addEventListener("close", () => { root.style.overflow = ""; });
+
+  /* A carousel is only as tall as the slide on screen, so short slides leave no blank space. */
+  document.querySelectorAll(".track").forEach((tr) => {
+    const fit = () => {
+      const s = tr.querySelector(":scope > .is-current");
+      if (s && s.offsetHeight) tr.style.height = `${s.offsetHeight}px`;
+    };
+    const ro = new ResizeObserver(fit);
+    const watch = () => { ro.disconnect(); [...tr.children].forEach((s) => ro.observe(s)); fit(); };
+    new MutationObserver(fit).observe(tr, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(watch).observe(tr, { childList: true });
+    watch();
+  });
 
   /* ---------------- Carousel arrows + position ---------------- */
   document.querySelectorAll(".drag-hint").forEach((hint) => {
