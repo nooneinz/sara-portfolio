@@ -570,6 +570,7 @@
         </header>
         <div class="work-media">
           ${p.image ? figure(++n, t("ui"), t("screen"), `<img src="${escHtml(p.image)}" alt="${escHtml(p.title)}" />`) : ""}
+          ${(p.showImages && p.gallery ? p.gallery : []).map((g) => figure(++n, t("ui"), escHtml(lang === "en" ? g.en : g.ar), `<img src="${escHtml(g.src)}" alt="${escHtml(p.title + " · " + (lang === "en" ? g.en : g.ar))}" loading="lazy" decoding="async" />`)).join("")}
           ${p.flow ? figure(++n, t("arch"), t("flow"), `<ol class="work-flow">${p.flow.map((f, k) => `<li><span class="meta muted">${pad(k + 1)}</span><p>${escHtml(f)}</p></li>`).join("")}</ol>`) : ""}
         </div>
       </div>
@@ -628,7 +629,7 @@
     try {
       const res = await fetch("data/projects.json", { cache: "no-cache" });
       if (!res.ok) return;
-      items = (await res.json()).map((p) => ({ ...p, image: null })); // no project screenshots
+      items = (await res.json()).map((p) => (p.showImages ? p : { ...p, image: null })); // screenshots only where opted in
       renderWorks();
       route();
     } catch { /* keep the section empty */ }

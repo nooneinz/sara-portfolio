@@ -27,6 +27,56 @@
     "image": "img/projects/baseera.webp"
   },
   {
+    "id": "gold-tracker",
+    "title": "GoldOMR",
+    "repo": "oman-gold-tracker",
+    "featured": true,
+    "kind_ar": "تطبيق ويب",
+    "kind_en": "Web application",
+    "problem_ar": "من الصعب معرفة سعر الذهب وقيمة القطعة بالريال العُماني بسرعة وبواجهة يقدر يستخدمها الجميع.",
+    "problem_en": "It is hard to check the gold price and what a piece is worth in Omani rial quickly, in an interface everyone can use.",
+    "solution_ar": "موقع عربي وإنجليزي يعرض سعر الجرام لعيارات 18 و21 و22 و24 من مزوّد أسعار (مع أسعار احتياطية عند تعذّره)، وفيه حاسبة ورسم وسجل لـ 30 يوماً (بيانات السجل تجريبية). يضم صفحة إمكانية وصول كاملة: قراءة صوتية باللمس، وتكبير النص، وفلاتر عمى الألوان، واختصارات لوحة المفاتيح، ومعه إضافة متصفح لـ Chrome وEdge. بُني بـ Angular 16 مع API بـ ASP.NET Core، وتخدم النسخة المنشورة دوال Vercel. مشاركة في مسابقة «مجان للمبرمجين».",
+    "solution_en": "An Arabic and English site showing the per-gram price for 18K, 21K, 22K and 24K from a price provider (with fallback prices if it is unavailable), plus a calculator, a chart and a 30-day history (the history is sample data). It has a full accessibility area: tap-to-read voice, text sizing, colour-blind filters and keyboard shortcuts, and a companion Chrome/Edge extension. Built with Angular 16 and an ASP.NET Core API; the deployed version is served by Vercel functions. An entry in the Majan Programmers contest.",
+    "tags": [
+      "Angular",
+      "TypeScript",
+      "ASP.NET Core",
+      "Accessibility",
+      "Vercel"
+    ],
+    "links": [
+      {
+        "label_ar": "الموقع المباشر",
+        "label_en": "Live site",
+        "url": "https://oman-gold-tracker.vercel.app"
+      },
+      {
+        "label_ar": "المستودع",
+        "label_en": "Repository",
+        "url": "https://github.com/nooneinz/oman-gold-tracker"
+      }
+    ],
+    "showImages": true,
+    "image": "img/projects/goldomr.webp",
+    "gallery": [
+      {
+        "src": "img/projects/goldomr-calculator.webp",
+        "ar": "الحاسبة والرسم البياني",
+        "en": "Calculator and chart"
+      },
+      {
+        "src": "img/projects/goldomr-history.webp",
+        "ar": "سجل الأسعار",
+        "en": "Price history"
+      },
+      {
+        "src": "img/projects/goldomr-settings.webp",
+        "ar": "الإعدادات وإمكانية الوصول",
+        "en": "Settings and accessibility"
+      }
+    ]
+  },
+  {
     "id": "document-rag",
     "title": "Document RAG Assistant",
     "repo": "document-rag-assistant",
@@ -268,30 +318,6 @@
         "label_ar": "المستودع",
         "label_en": "Repository",
         "url": "https://github.com/nooneinz/mini-saas-task-manager"
-      }
-    ]
-  },
-  {
-    "id": "gold-tracker",
-    "title": "Gold Price Tracker Oman",
-    "repo": "gold-price-tracker-omam",
-    "featured": false,
-    "kind_ar": "تطبيق ويب",
-    "kind_en": "Web application",
-    "problem_ar": "من الصعب تقدير قيمة الذهب بحسب العيار والوزن بسرعة في عُمان.",
-    "problem_en": "It is hard to quickly estimate the value of gold by karat and weight in Oman.",
-    "solution_ar": "تطبيق يعرض سعر الجرام لعيارات 18 و21 و22 و24، ويقدّر قيمة القطعة، ويعرض مخططاً وسجلاً لـ 30 يوماً. الأسعار بيانات تجريبية ثابتة وليست أسعار سوق مباشرة.",
-    "solution_en": "An app that shows the per-gram price for 18K, 21K, 22K and 24K, estimates an item's value, and shows a 30-day chart and history. Prices are static sample data, not live market prices.",
-    "tags": [
-      "Angular",
-      "TypeScript",
-      "Tailwind CSS"
-    ],
-    "links": [
-      {
-        "label_ar": "المستودع",
-        "label_en": "Repository",
-        "url": "https://github.com/nooneinz/gold-price-tracker-omam"
       }
     ]
   },
