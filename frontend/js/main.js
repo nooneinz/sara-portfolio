@@ -68,6 +68,7 @@
     document.title = l === "en" ? "Sara Alharbi — AI Engineer" : arTitle;
     syncThemeBtn();
     store.set("sa-lang", l);
+    fitWords();
     renderWorks();
   }
   langBtn?.addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
@@ -115,23 +116,6 @@
   });
   syncThemeBtn();
 
-  /* ---------------- Desert scenes ----------------
-     Each section names a scene (which photographs) and a veil (how much they recede).
-     The section crossing the middle of the screen decides. */
-  const scenes = { a: 0, b: 1, c: 2, d: 3 };
-  const sceneEls = [...document.querySelectorAll(".desert .scene")];
-  const setScene = (sec) => {
-    const s = scenes[sec.dataset.scene] ?? 0;
-    sceneEls.forEach((el, i) => el.classList.toggle("is-on", i === s));
-    root.dataset.veil = sec.dataset.veil || "high";
-  };
-  const sceneIO = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && setScene(e.target)),
-    { rootMargin: "-50% 0px -50% 0px" }
-  );
-  document.querySelectorAll("[data-scene]").forEach((sec) => sceneIO.observe(sec));
-  root.dataset.veil = "low";
-
   /* ---------------- Footer year ---------------- */
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -146,11 +130,46 @@
   const heroEl = document.getElementById("top");
   const word = document.getElementById("hero-word");
   const syncHero = () => {
-    const h = heroEl.offsetHeight;
-    root.classList.toggle("on-hero", window.scrollY < h - 60);
-    if (!reduceMotion && window.scrollY <= h) word.style.setProperty("--sink", `${Math.round(window.scrollY * 0.55)}px`);
+    const vh = window.innerHeight;
+    if (!reduceMotion && window.scrollY <= heroEl.offsetHeight) word.style.setProperty("--sink", `${Math.round(window.scrollY * 0.55)}px`);
+    let top = false, bottom = false; // is a dark photograph behind the header / the assistant button?
+    [heroEl, ...document.querySelectorAll("main .band, .site-end")].forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < 48 && r.bottom > 48 && !el.classList.contains("light")) top = true;
+      if (r.top < vh - 50 && r.bottom > vh - 50) bottom = true;
+      if (!reduceMotion && el.classList.contains("band") && r.bottom > 0 && r.top < vh) liftWord(el, r, vh);
+    });
+    document.querySelectorAll(".site-end .band").forEach((el) => { const r = el.getBoundingClientRect(); if (!reduceMotion && r.top < vh && r.bottom > 0) liftWord(el, r, vh); });
+    root.classList.toggle("on-hero", top);
+    root.classList.toggle("fab-dark", bottom && document.getElementById("work-page").hidden);
   };
+  // Each section's word rises from behind its dune as the photograph arrives, and sinks back as it leaves.
+  function liftWord(el, r, vh) {
+    const arrive = clamp(r.top / (vh * 0.8)), leave = clamp(-r.top / r.height);
+    el.querySelector(".band-word").style.setProperty("--sink", `${Math.round((arrive * 0.28 + leave * 0.45) * r.height)}px`);
+  }
   window.addEventListener("scroll", syncHero, { passive: true });
+
+  /* One word, as large as its frame allows. Long titles wrap on small screens instead of shrinking. */
+  const ruler = document.createElement("canvas").getContext("2d");
+  function fitWords() {
+    ruler.font = '600 100px "Alexandria", "IBM Plex Sans Arabic", sans-serif';
+    const em = (s) => (ruler.measureText(s).width / 100) * (lang === "en" ? 0.95 : 1);
+    document.querySelectorAll(".band-word").forEach((el) => {
+      const w = root.clientWidth, h = el.closest(".band").offsetHeight, text = el.textContent.trim();
+      let size = Math.min((w * (w <= 900 ? 0.92 : Number(el.closest(".band").dataset.fit || 0.86))) / em(text), h * 0.44);
+      const by = parseFloat(getComputedStyle(el.closest(".band")).getPropertyValue("--by"));
+      if (w > 900) size = Math.min(size, (h - 96 - by * el.closest(".band-stage").offsetHeight) / 0.95); // stay clear of the header
+      const wrap = size < 52 && /\s/.test(text);
+      if (wrap) size = Math.min((w * 0.86) / Math.max(...text.split(/\s+/).map(em)), w * 0.145);
+      el.style.fontSize = `${size.toFixed(1)}px`;
+      el.style.whiteSpace = wrap ? "normal" : "";
+      el.style.lineHeight = wrap ? "1.2" : "";
+    });
+  }
+  window.addEventListener("resize", () => { fitWords(); syncHero(); });
+  document.fonts?.load('600 100px "Alexandria"', "سارةSara").then(fitWords);
+  fitWords();
   syncHero();
 
   const setMenu = (open) => {
@@ -174,7 +193,7 @@
     { rootMargin: "-45% 0px -50% 0px" }
   );
   links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean).forEach((s) => spy.observe(s));
-  document.querySelectorAll("#profile, #intro").forEach((s) => spy.observe(s)); // sections with no nav link clear the highlight
+  document.querySelectorAll(".profile").forEach((s) => spy.observe(s)); // no nav link: clears the highlight
 
   /* ---------------- Chat ---------------- */
   const log = document.getElementById("chat-log");
@@ -411,12 +430,12 @@
   const spots = [...document.querySelectorAll(".spot")];
   const spotCard = document.getElementById("spot-card");
   const spotPath = document.querySelector("#spot-line path");
-  const isWide = () => window.matchMedia("(min-width: 761px)").matches;
+  const isWide = () => window.matchMedia("(min-width: 901px)").matches;
   let spotOn = isWide() ? "baseera" : null;
   function drawSpotLine() {
     const btn = spots.find((s) => s.dataset.id === spotOn);
     if (!btn || spotCard.hidden) return spotPath.setAttribute("d", "");
-    const o = heroEl.getBoundingClientRect(), a = btn.querySelector("i").getBoundingClientRect(), b = spotCard.getBoundingClientRect();
+    const o = spotCard.parentElement.getBoundingClientRect(), a = btn.querySelector("i").getBoundingClientRect(), b = spotCard.getBoundingClientRect();
     const ax = a.left + a.width / 2 - o.left, ay = a.top + a.height / 2 - o.top;
     // Level with the card: one straight line to its side. Above it: a soft elbow down to its top.
     if (a.bottom > b.top - 8) return spotPath.setAttribute("d", a.left > b.right ? `M${ax - 16} ${ay}H${b.right - o.left}` : a.right < b.left ? `M${ax + 16} ${ay}H${b.left - o.left}` : "");
@@ -540,11 +559,20 @@
       ? (p.links || []).map((l) => `<a class="pill" href="${safeUrl(l.url)}" target="_blank" rel="noopener">${escHtml((lang === "en" ? l.label_en : l.label_ar) || t("link"))} <span aria-hidden="true">↗</span></a>`).join("")
       : `<p class="meta muted">${t("priv")}</p>`;
 
+    document.getElementById("work-band").innerHTML = `<header class="band band-page" style="--by:.50;--fx:.5;--r:.52">
+        <div class="band-stage">
+          <img class="band-img" src="img/hero/wide-sky.webp" alt="" />
+          <h1 class="band-name" id="work-title" lang="en" dir="ltr"><span class="band-word">${escHtml(p.title)}</span></h1>
+          <img class="band-img" src="img/hero/wide-front.webp" alt="" />
+        </div>
+        <div class="band-shade" aria-hidden="true"></div>
+        <div class="band-front"><div class="band-copy">
+          <p class="meta" lang="en" dir="ltr">${pad(i + 1)} / ${pad(items.length)}</p>
+          <p class="band-lead">${pick(p, "problem")}</p>
+        </div></div>
+      </header>`;
     body.innerHTML = `<div class="work-grid">
         <header class="work-info">
-          <p class="meta muted" lang="en" dir="ltr">${pad(i + 1)} / ${pad(items.length)}</p>
-          <h1 class="display work-title" id="work-title" lang="en" dir="ltr">${escHtml(p.title)}</h1>
-          <p class="work-summary">${pick(p, "problem")}</p>
           <dl class="work-meta">
             <div><dt class="meta muted">${t("discipline")}</dt><dd>${pick(p, "kind")}</dd></div>
             <div><dt class="meta muted">${t("stack")}</dt><dd lang="en" dir="ltr">${(p.tags || []).map(escHtml).join(", ")}</dd></div>
@@ -575,6 +603,8 @@
   function openWork(id) {
     if (!renderWork(id)) return closeWork();
     page.hidden = false;
+    fitWords();
+    syncHero();
     page.scrollTop = 0;
     root.style.overflow = "hidden";
     body.focus({ preventScroll: true });
@@ -582,6 +612,7 @@
   function closeWork() {
     if (page.hidden) return;
     page.hidden = true;
+    syncHero();
     root.style.overflow = "";
     const row = items.findIndex((p) => location.hash === "#work/" + p.id);
     track.querySelectorAll(".slide-cta")[Math.max(row, 0)]?.focus({ preventScroll: true });
@@ -605,7 +636,6 @@
   /* ---------- Load + render ---------- */
   function renderWorks() {
     if (!items.length) return;
-    document.getElementById("works-count").textContent = `[${items.length}]`;
     renderShowcase();
     if (!page.hidden) route();
   }
@@ -687,7 +717,6 @@
 
   /* ---------------- Floating chat ---------------- */
   const chatFab = document.getElementById("chat-fab"), chatPanel = document.getElementById("chat-panel");
-  if (chatFab && chatPanel) document.body.append(chatFab, chatPanel); // top level, so no section stacking context can paint over it
   const setChat = (open) => { chatPanel?.classList.toggle("is-open", open); chatFab?.setAttribute("aria-expanded", String(open)); if (open) document.getElementById("chat-input")?.focus({ preventScroll: true }); };
   chatFab?.addEventListener("click", () => setChat(!chatPanel.classList.contains("is-open")));
   document.querySelectorAll('a[href="#ask"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); setChat(true); }));
