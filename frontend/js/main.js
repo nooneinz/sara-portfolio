@@ -71,7 +71,13 @@
     fitWords();
     renderWorks();
   }
-  langBtn?.addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
+  langBtn?.addEventListener("click", () => {
+    // Text lengths differ between languages: keep the block being read where it is on screen.
+    const here = [...document.querySelectorAll(".hero, main .band, main section > *, .site-end")].filter((el) => { const r = el.getBoundingClientRect(); return r.top <= 100 && r.bottom > 100; }).at(-1);
+    const was = here?.getBoundingClientRect().top;
+    applyLang(lang === "en" ? "ar" : "en");
+    if (here?.isConnected) window.scrollBy({ top: here.getBoundingClientRect().top - was, behavior: "instant" });
+  });
 
   /* ---------------- Day / night ----------------
      The head script already applied the saved choice or the device setting.
@@ -125,52 +131,145 @@
   const isMobileNav = () => window.matchMedia("(max-width: 900px)").matches;
   const nav = document.getElementById("site-nav");
 
-  /* ---------------- Hero: one thing moves ----------------
-     The name rises from behind the dune on load (CSS) and sinks back as the visitor scrolls. */
+  /* ---------------- Photographs: header colours ---------------- */
   const heroEl = document.getElementById("top");
-  const word = document.getElementById("hero-word");
-  const syncHero = () => {
+  const shots = [heroEl, ...document.querySelectorAll("main .band, .site-end")];
+  let shotState = "";
+  const syncHeader = () => {
     const vh = window.innerHeight;
-    if (!reduceMotion && window.scrollY <= heroEl.offsetHeight) word.style.setProperty("--sink", `${Math.round(window.scrollY * 0.55)}px`);
     let top = false, bottom = false; // is a dark photograph behind the header / the assistant button?
-    [heroEl, ...document.querySelectorAll("main .band, .site-end")].forEach((el) => {
+    for (const el of shots) {
       const r = el.getBoundingClientRect();
       if (r.top < 48 && r.bottom > 48 && !el.classList.contains("light")) top = true;
       if (r.top < vh - 50 && r.bottom > vh - 50) bottom = true;
-      if (!reduceMotion && el.classList.contains("band") && r.bottom > 0 && r.top < vh) liftWord(el, r, vh);
-    });
-    document.querySelectorAll(".site-end .band").forEach((el) => { const r = el.getBoundingClientRect(); if (!reduceMotion && r.top < vh && r.bottom > 0) liftWord(el, r, vh); });
+    }
+    bottom = bottom && document.getElementById("work-page").hidden;
+    if (shotState === `${top}${bottom}`) return;
+    shotState = `${top}${bottom}`;
     root.classList.toggle("on-hero", top);
-    root.classList.toggle("fab-dark", bottom && document.getElementById("work-page").hidden);
+    root.classList.toggle("fab-dark", bottom);
   };
-  // Each section's word rises from behind its dune as the photograph arrives, and sinks back as it leaves.
-  function liftWord(el, r, vh) {
-    const arrive = clamp(r.top / (vh * 0.8)), leave = clamp(-r.top / r.height);
-    el.querySelector(".band-word").style.setProperty("--sink", `${Math.round((arrive * 0.28 + leave * 0.45) * r.height)}px`);
-  }
-  window.addEventListener("scroll", syncHero, { passive: true });
+  window.addEventListener("scroll", syncHeader, { passive: true });
 
-  /* One word, as large as its frame allows. Long titles wrap on small screens instead of shrinking. */
-  const ruler = document.createElement("canvas").getContext("2d");
-  function fitWords() {
-    ruler.font = '600 100px "Alexandria", "IBM Plex Sans Arabic", sans-serif';
-    const em = (s) => (ruler.measureText(s).width / 100) * (lang === "en" ? 0.95 : 1);
-    document.querySelectorAll(".band-word").forEach((el) => {
-      const w = root.clientWidth, h = el.closest(".band").offsetHeight, text = el.textContent.trim();
-      let size = Math.min((w * (w <= 900 ? 0.92 : Number(el.closest(".band").dataset.fit || 0.86))) / em(text), h * 0.44);
-      const by = parseFloat(getComputedStyle(el.closest(".band")).getPropertyValue("--by"));
-      if (w > 900) size = Math.min(size, (h - 96 - by * el.closest(".band-stage").offsetHeight) / 0.95); // stay clear of the header
-      const wrap = size < 52 && /\s/.test(text);
-      if (wrap) size = Math.min((w * 0.86) / Math.max(...text.split(/\s+/).map(em)), w * 0.145);
-      el.style.fontSize = `${size.toFixed(1)}px`;
-      el.style.whiteSpace = wrap ? "normal" : "";
-      el.style.lineHeight = wrap ? "1.2" : "";
-    });
+  /* ---------------- Names behind the dunes ----------------
+     RIDGES holds the skyline of each cut-out: 61 heights, left to right, in thousandths of the frame.
+     Every name is placed as low as it can sit while the sand only grazes its foot, so it always reads. */
+  const RIDGES = {
+    "works": [883,883,883,883,884,883,884,885,884,878,870,861,845,828,817,805,794,782,769,757,745,734,722,711,700,689,677,667,656,644,632,621,609,597,584,572,559,546,533,524,510,506,510,517,527,536,546,556,566,578,588,599,608,617,625,633,641,649,656,663,670],
+    "experience": [609,611,608,601,595,592,590,588,585,582,579,576,573,570,568,565,562,559,557,555,553,551,550,549,545,542,549,555,561,568,575,585,595,602,610,618,625,626,616,619,629,638,646,650,651,651,648,644,641,632,621,619,620,621,622,627,638,642,642,647,654],
+    "achievements": [630,640,638,632,627,611,599,589,581,577,577,577,583,591,595,599,602,604,600,594,590,587,586,583,580,578,571,564,557,549,541,535,529,529,530,530,529,531,532,528,524,517,515,521,528,535,540,544,544,542,541,541,540,538,533,537,543,552,560,568,574],
+    "ventures": [253,248,242,236,234,236,239,246,258,271,284,298,314,329,342,355,367,379,393,406,419,433,446,459,473,487,502,517,531,545,560,573,584,594,604,612,620,629,639,648,659,668,679,693,706,720,733,746,758,769,779,787,795,803,812,822,833,843,853,863,873],
+    "community": [896,893,889,886,882,876,866,855,847,842,837,830,824,819,817,814,811,809,806,801,795,790,783,778,771,763,756,749,740,733,724,714,706,699,693,684,673,668,662,651,636,621,606,591,573,557,551,546,538,528,518,509,501,493,486,481,476,472,469,466,463],
+    "contact": [744,737,725,720,713,704,699,693,689,682,677,675,675,672,669,668,666,664,662,659,658,654,640,630,620,608,597,585,575,565,556,549,541,539,547,552,558,566,582,591,601,612,619,627,633,642,648,655,669,676,684,693,703,712,720,729,736,745,753,761,768],
+    "hero-wide": [447,457,467,469,471,475,482,487,490,498,507,519,526,526,525,524,522,520,517,515,513,512,512,514,516,521,527,534,541,549,558,565,572,579,586,593,597,596,591,589,586,585,585,586,589,592,596,599,603,606,608,609,611,613,616,620,624,629,634,640,646],
+    "hero-tall": [391,391,391,391,390,391,391,391,391,389,387,384,381,376,372,368,365,362,359,356,352,349,346,343,341,338,335,332,329,326,322,320,317,313,310,307,303,299,295,294,290,289,290,292,295,297,300,303,305,309,312,314,317,319,321,324,325,328,329,331,333]
+  };
+  const FONT = '"Alexandria", "IBM Plex Sans Arabic", sans-serif';
+  const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const PX = 64; // the name is measured at this size, then scaled
+
+  function inkOf(lines, en) {
+    pen.font = `600 ${PX}px ${FONT}`;
+    const spacing = en ? -0.04 * PX : 0;
+    if ("letterSpacing" in pen) pen.letterSpacing = `${spacing}px`;
+    const widths = lines.map((l) => pen.measureText(l).width), m = pen.measureText(lines[0]);
+    const lh = lines.length > 1 ? 1.2 : 1, W = Math.ceil(Math.max(...widths)) + 4, pad0 = PX, H = Math.ceil(PX * (lh * lines.length + 2));
+    const asc = m.fontBoundingBoxAscent ?? PX, desc = m.fontBoundingBoxDescent ?? PX * 0.25;
+    const base = (PX * lh - (asc + desc)) / 2 + asc; // first baseline inside the line box
+    pen.canvas.width = W; pen.canvas.height = H;
+    pen.font = `600 ${PX}px ${FONT}`;
+    if ("letterSpacing" in pen) pen.letterSpacing = `${spacing}px`;
+    pen.textAlign = "center"; pen.direction = en ? "ltr" : "rtl";
+    lines.forEach((l, i) => pen.fillText(l, W / 2, pad0 + base + i * lh * PX));
+    const d = pen.getImageData(0, 0, W, H).data, last = base + (lines.length - 1) * lh * PX, cols = [];
+    let top = H, bottom = 0;
+    for (let x = 0; x < W; x += 2) {
+      const ys = [];
+      for (let y = 0; y < H; y += 2) if (d[(y * W + x) * 4 + 3] > 100) { ys.push(y - pad0); top = Math.min(top, y - pad0); bottom = Math.max(bottom, y - pad0); }
+      cols.push(ys);
+    }
+    return { W, cols, top, bottom, last };
   }
-  window.addEventListener("resize", () => { fitWords(); syncHero(); });
-  document.fonts?.load('600 100px "Alexandria"', "سارةSara").then(fitWords);
+
+  /* How much of the name the sand hides with its box at `top`: too much of any letter, dot or tail is a no. */
+  function reads(ink, k, left, top, ridgeAt) {
+    const N = 14, seen = new Array(N).fill(0), lost = new Array(N).fill(0);
+    let tail = 0, tailLost = 0;
+    ink.cols.forEach((ys, i) => {
+      const r = ridgeAt(left + i * 2 * k), g = Math.min(N - 1, Math.floor((i / ink.cols.length) * N));
+      for (const y of ys) {
+        const hid = top + y * k > r, low = y > ink.last + 3;
+        seen[g]++; if (hid) lost[g]++;
+        if (low) { tail++; if (hid) tailLost++; }
+      }
+    });
+    return lost.every((l, g) => l <= seen[g] * 0.17) && tailLost <= tail * 0.12;
+  }
+
+  function placeName(el) {
+    const frame = el.closest(".hero, .band"), stage = el.closest(".hero-stage, .band-stage"), hero = frame === heroEl;
+    const w = frame.clientWidth, h = frame.offsetHeight, en = /^[\x00-\x7F]+$/.test(el.textContent.trim());
+    if (!w || !h) return;
+    const tall = hero && !window.matchMedia("(min-aspect-ratio: 5/8)").matches, ltr = root.dir === "ltr";
+    const flip = hero ? (tall ? !ltr : ltr) : getComputedStyle(frame).getPropertyValue("--flip").trim() === "-1";
+    const ridge = RIDGES[hero ? (tall ? "hero-tall" : "hero-wide") : frame.dataset.ridge];
+    const f = frame.getBoundingClientRect(), s = stage.getBoundingClientRect(), sx = s.left - f.left, sy = s.top - f.top;
+    const ridgeAt = (x) => {
+      let u = clamp((x - sx) / s.width); if (flip) u = 1 - u;
+      const i = u * 60, a = Math.floor(i), b = Math.min(60, a + 1);
+      return sy + ((ridge[a] + (ridge[b] - ridge[a]) * (i - a)) / 1000) * s.height;
+    };
+    const small = w <= 900, room = w * (small ? 0.9 : 0.86), words = el.textContent.trim().split(/\s+/);
+    let lines = [words.join(" ")], ink = inkOf(lines, en);
+    if (words.length > 1 && (room / ink.W) * PX < 52) { // long titles wrap on phones instead of shrinking
+      const max = Math.max(...words.map((x) => inkOf([x], en).W), (room / (w * 0.14)) * PX);
+      lines = [];
+      for (const x of words) { const l = lines.at(-1); if (l !== undefined && inkOf([`${l} ${x}`], en).W <= max) lines[lines.length - 1] = `${l} ${x}`; else lines.push(x); }
+      ink = inkOf(lines, en);
+    }
+    const ceiling = frame.classList.contains("band-page") ? 36 : 104; // clear of the header
+    const below = [...frame.querySelectorAll(".hero-copy, .band-copy, .stats")].filter((x) => x.offsetHeight).map((x) => x.getBoundingClientRect().top - f.top);
+    const floor = Math.min(h, ...below) - 18; // and of the text under it
+    let size = Math.min((room / ink.W) * PX, h * (hero ? 0.52 : 0.44)), best = null;
+    for (let n = 0; n < 16 && !best; n++, size *= 0.94) {
+      const k = size / PX, wide = ink.W * k, slack = Math.max(0, (w - wide) / 2 - w * 0.05);
+      for (const t of [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1]) { // centred if it can be, else toward the open sky
+        const left = (w - wide) / 2 + t * slack, lo = ceiling - ink.top * k;
+        if (lo + ink.bottom * k > floor || !reads(ink, k, left, lo, ridgeAt)) continue;
+        let a = lo, b = Math.max(lo, floor - ink.bottom * k);
+        if (reads(ink, k, left, b, ridgeAt)) a = b;
+        for (let q = 0; q < 9; q++) { const mid = (a + b) / 2; if (reads(ink, k, left, mid, ridgeAt)) a = mid; else b = mid; }
+        best = { size, top: a, cx: left + wide / 2 };
+        break;
+      }
+    }
+    best ??= { size, top: ceiling, cx: w / 2 };
+    el.textContent = lines.join("\n");
+    Object.assign(el.style, { fontSize: `${best.size.toFixed(1)}px`, lineHeight: lines.length > 1 ? "1.2" : "1", left: `${(best.cx - sx).toFixed(1)}px`, top: `${(best.top - sy).toFixed(1)}px`, bottom: "auto" });
+  }
+  const fitWords = () => document.querySelectorAll(".hero-word, .band-word").forEach(placeName);
+
+  /* Each name rises once, when a good part of its photograph is on screen. */
+  const rise = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("is-in");
+    rise.unobserve(e.target);
+  }), { threshold: 0.4 });
+  const fontReady = Promise.race([
+    document.fonts?.load(`600 100px "Alexandria"`, "سارةSara") ?? Promise.resolve(),
+    new Promise((r) => setTimeout(r, 1500)),
+  ]).catch(() => {});
+  fontReady.then(() => { fitWords(); requestAnimationFrame(() => document.querySelectorAll(".hero, .band").forEach((el) => rise.observe(el))); });
+  document.fonts?.ready.then(fitWords);
+  let fitW = window.innerWidth, fitH = window.innerHeight;
+  window.addEventListener("resize", () => {
+    // Phone browsers resize when their bars slide away; that alone must not move anything.
+    if (window.innerWidth === fitW && Math.abs(window.innerHeight - fitH) < 130) return;
+    fitW = window.innerWidth; fitH = window.innerHeight;
+    fitWords(); syncHeader();
+  });
   fitWords();
-  syncHero();
+  syncHeader();
 
   const setMenu = (open) => {
     nav.classList.toggle("is-open", open);
@@ -431,7 +530,7 @@
   const spotCard = document.getElementById("spot-card");
   const spotPath = document.querySelector("#spot-line path");
   const isWide = () => window.matchMedia("(min-width: 901px)").matches;
-  let spotOn = isWide() ? "baseera" : null;
+  let spotOn = "baseera";
   function drawSpotLine() {
     const btn = spots.find((s) => s.dataset.id === spotOn);
     if (!btn || spotCard.hidden) return spotPath.setAttribute("d", "");
@@ -455,7 +554,10 @@
     }
     drawSpotLine();
   }
-  spots.forEach((s) => s.addEventListener("click", () => { spotOn = spotOn === s.dataset.id ? null : s.dataset.id; renderSpot(); }));
+  spots.forEach((s) => s.addEventListener("click", () => {
+    if (!isWide()) { openedHere = true; location.hash = `#work/${s.dataset.id}`; return; }
+    spotOn = spotOn === s.dataset.id ? null : s.dataset.id; renderSpot();
+  }));
   window.addEventListener("resize", drawSpotLine);
   document.fonts?.ready.then(drawSpotLine);
 
@@ -540,7 +642,7 @@
   /* ---------- Project page (#work/<id>) ---------- */
   const page = document.getElementById("work-page");
   const body = document.getElementById("work-body");
-  let openedHere = false;
+  let openedHere = false, closing = 0;
 
   function figure(n, label, text, inner, extra = "") {
     return `<figure class="${extra}">${inner}
@@ -559,7 +661,7 @@
       ? (p.links || []).map((l) => `<a class="pill" href="${safeUrl(l.url)}" target="_blank" rel="noopener">${escHtml((lang === "en" ? l.label_en : l.label_ar) || t("link"))} <span aria-hidden="true">↗</span></a>`).join("")
       : `<p class="meta muted">${t("priv")}</p>`;
 
-    document.getElementById("work-band").innerHTML = `<header class="band band-page" style="--by:.50;--fx:.5;--r:.52">
+    document.getElementById("work-band").innerHTML = `<header class="band band-page" style="--fx:.5" data-ridge="hero-wide">
         <div class="band-stage">
           <img class="band-img" src="img/hero/wide-sky.webp" alt="" />
           <h1 class="band-name" id="work-title" lang="en" dir="ltr"><span class="band-word">${escHtml(p.title)}</span></h1>
@@ -602,17 +704,21 @@
 
   function openWork(id) {
     if (!renderWork(id)) return closeWork();
+    clearTimeout(closing);
+    page.classList.remove("is-closing");
     page.hidden = false;
     fitWords();
-    syncHero();
+    syncHeader();
     page.scrollTop = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => page.querySelector(".band").classList.add("is-in")));
     root.style.overflow = "hidden";
     body.focus({ preventScroll: true });
   }
   function closeWork() {
     if (page.hidden) return;
-    page.hidden = true;
-    syncHero();
+    page.classList.add("is-closing");
+    clearTimeout(closing);
+    closing = setTimeout(() => { page.hidden = true; page.classList.remove("is-closing"); syncHeader(); }, reduceMotion ? 0 : 200);
     root.style.overflow = "";
     const row = items.findIndex((p) => location.hash === "#work/" + p.id);
     track.querySelectorAll(".slide-cta")[Math.max(row, 0)]?.focus({ preventScroll: true });
@@ -649,28 +755,6 @@
       route();
     } catch { /* keep the section empty */ }
   })();
-
-  /* ---------------- Count-up numbers ---------------- */
-  const fmt = (el, v) => `${v.toFixed(Number(el.dataset.decimals || 0))}${el.dataset.suffix || ""}`;
-  function countUp(el) {
-    const target = parseFloat(el.dataset.count);
-    if (reduceMotion || !isFinite(target)) return;
-    const start = performance.now();
-    const tick = (now) => {
-      const k = Math.min(1, (now - start) / 1400);
-      el.textContent = fmt(el, target * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    el.textContent = fmt(el, 0);
-    requestAnimationFrame(tick);
-  }
-  if (!reduceMotion) {
-    const co = new IntersectionObserver((entries, obs) => entries.forEach((e) => {
-      if (e.isIntersecting) { countUp(e.target); obs.unobserve(e.target); }
-    }), { threshold: 0.6 });
-    document.querySelectorAll("[data-count]").forEach((el) => co.observe(el));
-  }
-
 
   /* ---------------- Certificate viewer ---------------- */
   const certDialog = document.getElementById("cert-dialog");
