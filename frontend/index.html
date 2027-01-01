@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سارة الحربي | Sara Alharbi — AI Engineer</title>
   <meta name="description" content="سارة الحربي — مهندسة ذكاء اصطناعي ومطوّرة باك إند، حاصلة على بكالوريوس علوم الحاسوب والذكاء الاصطناعي بمرتبة الشرف الأولى. Django وFastAPI وواجهات REST ووكلاء الذكاء الاصطناعي، ومؤسِّسة مشاركة لبصيرة." />
-  <meta name="theme-color" content="#E9E6E1" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#111117" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111117" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
   <script>
     /* Day or night before first paint: the visitor's saved choice, else the device setting. */
@@ -38,9 +38,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261231a" />
+  <link rel="preload" as="image" href="img/hero/wide-front.webp" media="(min-aspect-ratio: 5/8)" />
+  <link rel="preload" as="image" href="img/hero/tall-front.webp" media="not all and (min-aspect-ratio: 5/8)" />
+  <link rel="stylesheet" href="css/styles.css?v=20270101a" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
@@ -63,6 +65,7 @@
       <a href="#top" class="logo" aria-label="سارة الحربي — الصفحة الرئيسية">
         <img class="logo-img only-light" src="img/logo-block-black.png" alt="" width="37" height="44" />
         <img class="logo-img only-dark" src="img/logo-block-white.png" alt="" width="37" height="44" />
+        <span class="logo-name" data-en="Sara Alharbi">سارة الحربي</span>
       </a>
 
       <nav id="site-nav" class="site-nav" aria-label="التنقل الرئيسي" data-ar-label="التنقل الرئيسي" data-en-label="Main navigation">
@@ -89,21 +92,36 @@
   </header>
 
   <main id="main">
-    <!-- ================= HERO: the logo over the dunes ================= -->
-    <section id="top" class="hero" data-scene="a" data-veil="low">
-      <div class="hero-meta" lang="en" dir="ltr" aria-hidden="true">
-        <span>Portfolio<br />Edition 2026</span>
-        <span>AI Engineer<br />Backend &amp; Agentic AI</span>
-        <span>Muscat, Oman<br />Open to work</span>
+    <!-- ================= HERO: one photograph, one word behind the dunes =================
+         Three layers share one frame: the sky, the name, then the dunes cut out of the same photograph. -->
+    <section id="top" class="hero" data-scene="a" data-veil="high">
+      <div class="hero-stage">
+        <picture><source media="(min-aspect-ratio: 5/8)" srcset="img/hero/wide-sky.webp" /><img class="hero-img" src="img/hero/tall-sky.webp" alt="" /></picture>
+        <h1 class="hero-name"><span class="visually-hidden" data-en="Sara Alharbi, AI Engineer">سارة الحربي، مهندسة ذكاء اصطناعي</span><span class="hero-word" id="hero-word" aria-hidden="true" data-en="Sara">سارة</span></h1>
+        <picture><source media="(min-aspect-ratio: 5/8)" srcset="img/hero/wide-front.webp" /><img class="hero-img hero-dunes" src="img/hero/tall-front.webp" alt="" fetchpriority="high" /></picture>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="spots" role="group" aria-label="مشاريع مختارة" data-ar-label="مشاريع مختارة" data-en-label="Selected projects">
+          <button type="button" class="spot" data-id="baseera" style="--x:21%;--y:62%;--mx:40%;--my:43%" aria-controls="spot-card" aria-expanded="false"><i aria-hidden="true"></i><span lang="en" dir="ltr">Baseera</span></button>
+          <button type="button" class="spot" data-id="gold-tracker" style="--x:37%;--y:58.5%;--mx:66%;--my:46.5%" aria-controls="spot-card" aria-expanded="false"><i aria-hidden="true"></i><span lang="en" dir="ltr">GoldOMR</span></button>
+          <button type="button" class="spot" data-id="document-rag" style="--x:53%;--y:67%;--mx:24%;--my:50%" aria-controls="spot-card" aria-expanded="false"><i aria-hidden="true"></i><span lang="en" dir="ltr">Document RAG</span></button>
+        </div>
       </div>
-      <div class="lockup">
-        <span class="mark" id="hero-mark">
-          <img class="only-light" src="img/logo-block-black.png" alt="" width="608" height="723" />
-          <img class="only-dark" src="img/logo-block-white.png" alt="" width="608" height="723" />
-        </span>
-        <p class="lockup-name" lang="en" dir="ltr">Sara Alharbi</p>
-        <p class="lockup-role" lang="en" dir="ltr">AI Engineer</p>
-        <p class="lockup-est" lang="en" dir="ltr" aria-hidden="true"><span>Est</span><span>2026</span></p>
+      <svg class="spot-line" id="spot-line" aria-hidden="true"><path fill="none" /></svg>
+      <div class="hero-front">
+        <div class="hero-copy">
+          <p class="hero-line" data-en="I build AI systems that run inside real products.">أبني أنظمة ذكاء اصطناعي تشتغل داخل منتجات حقيقية</p>
+          <div class="hero-actions">
+            <a class="pill pill-ink" href="#projects"><span data-roll data-en="View my work — 2026">شاهد أعمالي — 2026</span><span class="pill-dot" aria-hidden="true">→</span></a>
+            <a class="pill pill-ghost" href="mailto:Saraalharbi0031@gmail.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84" data-roll data-en="Contact me">تواصل معي</a>
+          </div>
+        </div>
+        <a class="spot-card" id="spot-card" href="#projects" hidden></a>
+        <dl class="hero-bar">
+          <div><dt data-en="Role">التخصص</dt><dd data-en="AI Engineer">مهندسة ذكاء اصطناعي</dd></div>
+          <div><dt data-en="Focus">المجال</dt><dd data-en="Backend &amp; Agentic AI">الباك إند والـ Agentic AI</dd></div>
+          <div><dt data-en="Based in">الموقع</dt><dd data-en="Muscat, Oman">مسقط، عُمان</dd></div>
+          <div><dt data-en="Status">الحالة</dt><dd data-en="Open to work">متاح للعمل</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -111,16 +129,15 @@
     <section id="intro" class="intro" data-scene="a" data-veil="high">
       <div class="container intro-grid">
         <div class="intro-copy">
-          <h1 class="display intro-title" data-en="I build AI systems<br />that run inside real products.">أبني أنظمة ذكاء اصطناعي<br />تشتغل داخل منتجات حقيقية</h1>
+          <h2 class="visually-hidden" data-en="About">نبذة</h2>
           <p class="intro-subtitle" data-en="AI engineer and backend developer with a BSc in Computer Science &amp; AI, First Class Honours (GPA 3.9, July 2026). I work with RAG, AI agents, Django and FastAPI, and I co-founded Baseera.">
             مهندسة ذكاء اصطناعي ومطوّرة باك إند، حاصلة على بكالوريوس علوم الحاسوب والذكاء الاصطناعي بمرتبة الشرف الأولى (3.9) في يوليو 2026.
             أعمل على RAG ووكلاء الذكاء الاصطناعي وخدمات Django وFastAPI، وشاركت في تأسيس «بصيرة».
           </p>
           <div class="intro-actions">
-            <a class="pill pill-ink" href="#projects"><span data-roll data-en="View my work — 2026">شاهد أعمالي — 2026</span><span class="pill-dot" aria-hidden="true">→</span></a>
-            <a class="pill pill-ghost" href="mailto:Saraalharbi0031@gmail.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84" data-roll data-en="Contact me">تواصل معي</a>
+            <a class="pill" href="Sara-Alharbi-CV.pdf" download data-en="Download CV (PDF)">تحميل السيرة الذاتية (PDF)</a>
+            <a class="pill pill-ghost" href="https://wa.me/96894535520?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A7%D8%B1%D8%A9%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83." target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a>
           </div>
-          <p class="intro-links"><a href="https://wa.me/96894535520?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A7%D8%B1%D8%A9%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83." target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a><a href="Sara-Alharbi-CV.pdf" download data-en="Download CV (PDF)">تحميل السيرة الذاتية (PDF)</a></p>
         </div>
 
         <button type="button" class="chat-fab" id="chat-fab" aria-controls="ask" aria-expanded="false" aria-label="اسأل سارة" data-ar-label="اسأل سارة" data-en-label="Ask Sara" title="اسأل سارة"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/><path d="M9.8 8.6c0-1.2.9-2 2.2-2s2.2.8 2.2 1.9c0 1.7-2.2 1.7-2.2 3.4" stroke-linecap="round"/><path d="M12 13.8v.1" stroke-linecap="round" stroke-width="2"/></svg></button>
@@ -634,7 +651,7 @@
     <img id="cert-dialog-img" alt="" />
   </dialog>
 
-  <script src="js/config.js?v=20261231a"></script>
-  <script src="js/main.js?v=20261231a"></script>
+  <script src="js/config.js?v=20270101a"></script>
+  <script src="js/main.js?v=20270101a"></script>
 </body>
 </html>

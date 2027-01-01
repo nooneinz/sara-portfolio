@@ -137,70 +137,21 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ---------------- Header & mobile nav ---------------- */
-  const header = document.querySelector(".site-header");
   const toggle = document.getElementById("menu-toggle"); // shown on small screens only
   const isMobileNav = () => window.matchMedia("(max-width: 900px)").matches;
   const nav = document.getElementById("site-nav");
-  // Frosted once scrolled past the hero's top.
-  const syncHeader = () => header.classList.toggle("is-solid", window.scrollY > 40);
-  window.addEventListener("scroll", syncHeader, { passive: true });
-  syncHeader();
 
-  /* ---------------- The logo flies home ----------------
-     The big mark in the hero travels and shrinks into the header's logo as the visitor
-     scrolls; the name and role fade with it. Reduced motion: the header logo just stays. */
+  /* ---------------- Hero: one thing moves ----------------
+     The name rises from behind the dune on load (CSS) and sinks back as the visitor scrolls. */
   const heroEl = document.getElementById("top");
-  const mark = document.getElementById("hero-mark");
-  const heroFade = [...document.querySelectorAll(".lockup-name, .lockup-role, .lockup-est, .hero-meta")];
-  const headerLogo = document.querySelector(".site-header .logo");
-  if (heroEl && mark && headerLogo && !reduceMotion) {
-    let from = null;
-    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
-    const measure = () => {
-      mark.style.transform = "";
-      const r = mark.getBoundingClientRect();
-      from = { x: r.left, y: r.top + window.scrollY, w: r.width };
-      flyLogo();
-    };
-      /* The flight follows a smoothed copy of the scroll progress, so wheel notches and
-       momentum jitter become one continuous glide instead of stepping with the scrollbar. */
-    let smooth = null, last = 0, loop = 0;
-    const target = () => clamp(window.scrollY / Math.max(1, heroEl.offsetHeight * 0.62));
-    function tick(now) {
-      loop = 0;
-      const goal = target();
-      if (smooth === null) smooth = goal;
-      const dt = Math.min(64, now - (last || now)); last = now;
-      smooth += (goal - smooth) * (1 - Math.exp(-dt / 110));
-      if (Math.abs(goal - smooth) < 0.0005) smooth = goal;
-      flyLogo(smooth);
-      if (smooth !== goal) loop = requestAnimationFrame(tick); else last = 0;
-    }
-    const kick = () => { if (!loop) loop = requestAnimationFrame(tick); };
-    function flyLogo(k = smooth ?? target()) {
-      if (!from) return;
-      const to = [...headerLogo.querySelectorAll(".logo-img")].map((el) => el.getBoundingClientRect()).find((r) => r.width) || headerLogo.getBoundingClientRect();
-      const e = ease(k);
-      const s = 1 + (to.width / from.w - 1) * (1 - Math.pow(1 - k, 3)); // shrinks a little ahead of the travel
-      const x = from.x + (to.left - from.x) * e;
-      // Glide on screen from where the mark first stood to the header slot.
-      const y = from.y + (to.top - from.y) * e;
-      mark.style.transform = `translate(${x - from.x}px, ${y - (from.y - window.scrollY)}px) scale(${s})`;
-      mark.style.visibility = k >= 1 ? "hidden" : "";
-      root.classList.toggle("flying", k < 1);
-      const f = clamp(1 - k * 2.2);
-      heroFade.forEach((el) => { el.style.opacity = String(f); el.style.transform = `translateY(${(1 - f) * -16}px)`; });
-    }
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", measure);
-    // Measure right away so an early scroll already flies, then again once the entrance
-    // animation (which moves the mark) and the web fonts (which move the lockup) settle.
-    root.classList.add("flying");
-    measure();
-    mark.addEventListener("animationend", measure, { once: true });
-    document.fonts?.ready.then(measure);
-    window.addEventListener("load", measure, { once: true });
-  }
+  const word = document.getElementById("hero-word");
+  const syncHero = () => {
+    const h = heroEl.offsetHeight;
+    root.classList.toggle("on-hero", window.scrollY < h - 60);
+    if (!reduceMotion && window.scrollY <= h) word.style.setProperty("--sink", `${Math.round(window.scrollY * 0.55)}px`);
+  };
+  window.addEventListener("scroll", syncHero, { passive: true });
+  syncHero();
 
   const setMenu = (open) => {
     nav.classList.toggle("is-open", open);
@@ -456,7 +407,41 @@
     tr.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
 
+  /* ---------- Hero hotspots: three projects pinned to the photograph, one card ---------- */
+  const spots = [...document.querySelectorAll(".spot")];
+  const spotCard = document.getElementById("spot-card");
+  const spotPath = document.querySelector("#spot-line path");
+  const isWide = () => window.matchMedia("(min-width: 761px)").matches;
+  let spotOn = isWide() ? "baseera" : null;
+  function drawSpotLine() {
+    const btn = spots.find((s) => s.dataset.id === spotOn);
+    if (!btn || spotCard.hidden) return spotPath.setAttribute("d", "");
+    const o = heroEl.getBoundingClientRect(), a = btn.querySelector("i").getBoundingClientRect(), b = spotCard.getBoundingClientRect();
+    const ax = a.left + a.width / 2 - o.left, ay = a.top + a.height / 2 - o.top;
+    // Level with the card: one straight line to its side. Above it: a soft elbow down to its top.
+    if (a.bottom > b.top - 8) return spotPath.setAttribute("d", a.left > b.right ? `M${ax - 16} ${ay}H${b.right - o.left}` : a.right < b.left ? `M${ax + 16} ${ay}H${b.left - o.left}` : "");
+    const bx = clamp(ax, b.left + 40, b.right - 40) - o.left, by = b.top - o.top;
+    const r = Math.min(18, Math.abs(bx - ax) / 2), s = Math.sign(bx - ax);
+    const y = ay + 16, mid = (y + by) / 2;
+    spotPath.setAttribute("d", r < 2 ? `M${ax} ${y}V${by}`
+      : `M${ax} ${y}V${mid - r}Q${ax} ${mid} ${ax + s * r} ${mid}H${bx - s * r}Q${bx} ${mid} ${bx} ${mid + r}V${by}`);
+  }
+  function renderSpot() {
+    const p = items.find((x) => x.id === spotOn);
+    spots.forEach((s) => s.setAttribute("aria-expanded", String(s.dataset.id === spotOn)));
+    spotCard.hidden = !p;
+    if (p) {
+      spotCard.href = `#work/${p.id}`;
+      spotCard.innerHTML = `<p><strong lang="en" dir="ltr">${escHtml(p.title)}</strong><small>${pick(p, "kind")}</small></p><span>${t("view")}</span><span class="pill-dot" aria-hidden="true">→</span>`;
+    }
+    drawSpotLine();
+  }
+  spots.forEach((s) => s.addEventListener("click", () => { spotOn = spotOn === s.dataset.id ? null : s.dataset.id; renderSpot(); }));
+  window.addEventListener("resize", drawSpotLine);
+  document.fonts?.ready.then(drawSpotLine);
+
   function renderShowcase() {
+    renderSpot();
     track.setAttribute("aria-label", lang === "en" ? "Projects" : "المشاريع");
     showcase.setAttribute("aria-label", lang === "en" ? "Projects" : "المشاريع");
     const list = shown();
@@ -710,53 +695,4 @@
 
   if (lang === "en") applyLang("en");
   else { buildRolls(); if (langBtn) setRoll(langBtn, "EN");  }
-})();
-
-/* ---------- Drifting sand: wind to the side, gusting on scroll, blown away by the cursor ---------- */
-(() => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cv = document.createElement("canvas");
-  cv.className = "dust";
-  cv.setAttribute("aria-hidden", "true");
-  document.body.appendChild(cv);
-  const ctx = cv.getContext("2d");
-  let W = 0, H = 0, dpr = 1;
-  const size = () => { dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
-  size();
-  window.addEventListener("resize", size);
-
-  const wind = document.documentElement.dir === "rtl" ? -1 : 1; // drift with the reading direction
-  const P = Array.from({ length: innerWidth < 700 ? 40 : 80 }, () => ({
-    x: Math.random(), y: Math.random(), z: 0.3 + Math.random() * 0.9, s: 0.6 + Math.random() * 1.6,
-    a: 0.12 + Math.random() * 0.35, ph: Math.random() * 6.28, vx: 0, vy: 0,
-  }));
-  const mouse = { x: -999, y: -999, moved: 0 };
-  window.addEventListener("pointermove", (e) => {
-    mouse.moved = Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y);
-    mouse.x = e.clientX; mouse.y = e.clientY;
-  }, { passive: true });
-
-  let lastY = scrollY, t0 = performance.now();
-  const frame = (t) => {
-    const dt = Math.min(50, t - t0) / 16.7; t0 = t; mouse.moved *= 0.9;
-    const dy = (scrollY - lastY) / innerHeight; lastY = scrollY;
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#ffffff";
-    for (const p of P) {
-      p.x += wind * (0.0008 * p.z + Math.abs(dy) * 0.05) * dt;
-      p.y += Math.sin(t / 1600 + p.ph) * 0.0003 * dt - dy * 0.35 * p.z;
-      const ddx = p.x * innerWidth - mouse.x, ddy = p.y * innerHeight - mouse.y, d2 = ddx * ddx + ddy * ddy;
-      if (d2 < 22500) { // within ~150px of the cursor
-        const d = Math.sqrt(d2) + 1, f = (1 - d / 150) * Math.min(1, 0.25 + mouse.moved / 40) * 0.0045;
-        p.vx += (ddx / d) * f; p.vy += (ddy / d) * f;
-      }
-      p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.96; p.vy *= 0.96;
-      if (p.x > 1.02) p.x = -0.02; else if (p.x < -0.02) p.x = 1.02;
-      if (p.y > 1.02) p.y = -0.02; else if (p.y < -0.02) p.y = 1.02;
-      ctx.globalAlpha = p.a;
-      ctx.fillRect(p.x * W, p.y * H, p.s * dpr * p.z * 1.4, p.s * dpr * p.z * 0.9);
-    }
-    requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
 })();
