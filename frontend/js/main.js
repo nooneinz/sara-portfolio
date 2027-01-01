@@ -352,7 +352,7 @@
 
   /* ---------------- Blocks settle in once, as they arrive ---------------- */
   const arrive = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting && e.boundingClientRect.top > 0) return; // still below; anything already passed is simply shown
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) { e.target.style.removeProperty("--d"); return; } // still below; anything already passed is simply shown
     e.target.classList.add("in");
     arrive.unobserve(e.target);
   }), { rootMargin: "0px 0px -7% 0px" });
@@ -362,6 +362,36 @@
       el.classList.add("rv");
       arrive.observe(el);
     });
+  }
+
+  /* ---------------- Page turn (layered slide) ----------------
+     `change` swaps the page and returns what to play once the new one is on its way in. */
+  const canTurn = !reduceMotion && "startViewTransition" in document;
+  let turn = 0;
+  function pageTurn(change, kind = "", keepBar = false) {
+    const page = document.getElementById("work-page");
+    if (!canTurn) { change()(); return; }
+    const mine = ++turn;
+    root.classList.remove("vt-back", "vt-close", "vt-bar");
+    root.classList.add("vt-page", ...[kind, keepBar && "vt-bar"].filter(Boolean));
+    page.classList.add("vt-in");
+    let play = () => {};
+    const vt = document.startViewTransition(() => { play = change(); });
+    vt.ready.catch(() => {});
+    vt.updateCallbackDone.then(() => setTimeout(play, 260), () => play());
+    vt.finished.finally(() => { if (mine === turn) root.classList.remove("vt-page", "vt-back", "vt-close", "vt-bar"); });
+  }
+  /* The name rises first, then each block follows the one before it. */
+  function choreograph(scope, parts) {
+    const frame = scope.matches(".hero") ? scope : scope.querySelector(".band") ?? scope;
+    const blocks = parts.flatMap((s) => [...scope.querySelectorAll(s)]);
+    frame.classList.remove("is-in");
+    frame.classList.add("near");
+    blocks.forEach((b, i) => { arrive.unobserve(b); b.classList.remove("in"); b.classList.add("rv"); b.style.setProperty("--d", Math.min(i, 7) + 1); });
+    return () => {
+      frame.classList.add("is-in");
+      blocks.forEach((b) => arrive.observe(b));
+    };
   }
 
   /* ---------------- Numbers roll to their value ---------------- */
@@ -812,43 +842,90 @@
     return true;
   }
 
-  function openWork(id) {
-    if (!renderWork(id)) return closeWork();
-    clearTimeout(closing);
-    page.classList.remove("is-closing");
+  function showWork(id) {
     openWorkTitle = items.find((p) => p.id === id).title;
     syncTitle();
+    clearTimeout(closing);
+    page.classList.remove("is-closing");
     page.hidden = false;
     fitWords();
     syncHeader();
     page.scrollTop = 0;
-    requestAnimationFrame(() => requestAnimationFrame(() => page.querySelector(".band").classList.add("is-in", "near")));
     root.style.overflow = "hidden";
     body.focus({ preventScroll: true });
   }
-  function closeWork() {
+  function openWork(id, animate) {
+    if (!items.some((p) => p.id === id)) return closeWork(animate);
+    const swap = () => {
+      renderWork(id);
+      showWork(id);
+      if (!animate) { page.querySelector(".band").classList.add("is-in", "near"); return () => {}; }
+      return choreograph(page, [".band-copy", ".work-meta > div", ".work-overview", ".work-links", ".work-media figure", ".next-work"]);
+    };
+    if (animate) pageTurn(swap); else swap();
+  }
+  function closeWork(animate) {
     if (page.hidden) return;
+    const row = items.findIndex((p) => lastWork === p.id);
+    const done = () => {
+      page.hidden = true;
+      page.classList.remove("is-closing");
+      root.style.overflow = "";
+      syncHeader();
+      track.querySelectorAll(".slide-cta")[Math.max(row, 0)]?.focus({ preventScroll: true });
+    };
     openWorkTitle = "";
     syncTitle();
-    page.classList.add("is-closing");
     clearTimeout(closing);
-    closing = setTimeout(() => { page.hidden = true; page.classList.remove("is-closing"); syncHeader(); }, reduceMotion ? 0 : 200);
-    root.style.overflow = "";
-    const row = items.findIndex((p) => location.hash === "#work/" + p.id);
-    track.querySelectorAll(".slide-cta")[Math.max(row, 0)]?.focus({ preventScroll: true });
+    if (animate && canTurn) return pageTurn(() => { done(); return () => {}; }, "vt-close");
+    page.classList.add("is-closing");
+    closing = setTimeout(done, reduceMotion ? 0 : 200);
   }
-  const route = () => {
+  let lastWork = "";
+  const route = (animate) => {
     const m = location.hash.match(/^#work\/(.+)$/);
-    if (m) openWork(decodeURIComponent(m[1])); else closeWork();
+    if (m) openWork(lastWork = decodeURIComponent(m[1]), animate); else closeWork(animate);
   };
-  window.addEventListener("hashchange", route);
-  document.addEventListener("click", (e) => { if (e.target.closest('a[href^="#work/"]')) openedHere = true; });
+  let swiped = false; // the browser already animated a back swipe
+  window.addEventListener("popstate", (e) => { swiped = !!e.hasUAVisualTransition; });
+  window.addEventListener("hashchange", () => { route(!swiped); swiped = false; });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#work/"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (page.contains(a)) { // the next project takes this one's place, so "All work" still leads back to the list
+      e.preventDefault();
+      history.replaceState(null, "", a.getAttribute("href"));
+      route(true);
+    } else openedHere = true;
+  });
   document.getElementById("work-back").addEventListener("click", (e) => {
     e.preventDefault();
     if (openedHere) { openedHere = false; history.back(); return; }
     history.replaceState(null, "", location.pathname + location.search);
-    closeWork();
+    closeWork(true);
   });
+
+  /* ---------- Sections from the menu: the same page turn ---------- */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || !canTurn || e.metaKey || e.ctrlKey || e.shiftKey || page.contains(a) || a.matches(".skip-link")) return;
+    const id = a.getAttribute("href").slice(1), target = id && document.getElementById(id);
+    if (!target || !target.matches(".hero, section, .site-end")) return;
+    const dist = target.getBoundingClientRect().top;
+    e.preventDefault();
+    e.stopPropagation();
+    if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+    const menuOpen = nav.classList.contains("is-open");
+    if (Math.abs(dist) < 8) { if (menuOpen) setMenu(false); return; }
+    pageTurn(() => {
+      if (menuOpen) setMenu(false);
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      syncHeader();
+      return choreograph(target, [".band-copy", ".hero-copy", ".hero-bar", ".spots"]);
+    }, dist < 0 ? "vt-back" : "", !menuOpen);
+  }, true);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !page.hidden) document.getElementById("work-back").click();
   });
@@ -857,7 +934,7 @@
   function renderWorks() {
     if (!items.length) return;
     renderShowcase();
-    if (!page.hidden) route();
+    if (!page.hidden) route(false);
   }
 
   async function loadWorks() {
@@ -866,7 +943,7 @@
       if (!res.ok) throw new Error(String(res.status));
       items = (await res.json()).map((p) => (p.showImages ? p : { ...p, image: null })); // screenshots only where opted in
       renderWorks();
-      route();
+      route(false);
     } catch {
       track.innerHTML = `<li class="load-error" role="alert"><p>${t("noWorks")}</p><button type="button" class="pill">${t("retry")}</button></li>`;
       track.querySelector("button").addEventListener("click", loadWorks);

@@ -1096,7 +1096,7 @@ p { text-wrap: pretty; }
   /* Blocks settle in as they arrive */
   .rv { opacity: 0; translate: 0 32px; }
   .spots.rv { translate: none; } /* its dots are pinned to the photograph */
-  .rv.in { opacity: 1; translate: none; transition: opacity calc(0.7s * var(--motion-speed)) ease-out, translate calc(0.9s * var(--motion-speed)) cubic-bezier(0.16, 1, 0.3, 1); }
+  .rv.in { opacity: 1; translate: none; transition-delay: calc(var(--d, 0) * 80ms) !important; transition: opacity calc(0.7s * var(--motion-speed)) ease-out, translate calc(0.9s * var(--motion-speed)) cubic-bezier(0.16, 1, 0.3, 1); }
 }
 @keyframes far { from { translate: 0 -7%; } to { translate: 0 7%; } }
 @keyframes near { from { translate: 0 9%; animation-timing-function: ease-out; } 50%, to { translate: none; } }
@@ -1109,6 +1109,32 @@ strong .odo, strong .odo span { font-size: inherit; font-weight: inherit; color:
 .odo-col { height: 1.1em; overflow: hidden; }
 .odo-strip { display: flex; flex-direction: column; }
 .odo.in .odo-strip { transform: translateY(var(--to)); transition: transform calc(1.5s * var(--motion-speed)) cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 0.09s); }
+
+/* ---------- Page transition: layered slide ----------
+   The page you leave fades and drifts a little; the one you open slides over it, then its content arrives in order.
+   Forward comes from below, backward from above; closing a project lowers it away again. */
+.vt-page .work-page, .work-page.vt-in { animation: none; }
+.vt-page .site-nav { transition: none !important; }
+.vt-page.vt-bar .site-header { view-transition-name: site-header; } /* between sections the bar stays put */
+.vt-page .chat-fab { view-transition-name: chat-fab; }
+.vt-page::view-transition { background: var(--night); }
+.vt-page::view-transition-old(root), .vt-page::view-transition-new(root) {
+  animation: 0.8s cubic-bezier(0.7, 0, 0.15, 1) both;
+  animation-duration: calc(0.8s * var(--motion-speed));
+}
+.vt-page::view-transition-old(root) { z-index: 1; animation-name: leave-up; }
+.vt-page::view-transition-new(root) { z-index: 2; animation-name: come-up; }
+.vt-page.vt-back::view-transition-old(root) { animation-name: leave-down; }
+.vt-page.vt-back::view-transition-new(root) { animation-name: come-down; }
+.vt-page.vt-close::view-transition-old(root) { z-index: 2; animation-name: lower; }
+.vt-page.vt-close::view-transition-new(root) { z-index: 1; animation-name: return; }
+@keyframes leave-up { to { opacity: 0; transform: translateY(-14%); } }
+@keyframes leave-down { to { opacity: 0; transform: translateY(14%); } }
+@keyframes come-up { from { transform: translateY(100%); } }
+@keyframes come-down { from { transform: translateY(-100%); } }
+@keyframes lower { to { transform: translateY(100%); } }
+@keyframes return { from { opacity: 0.2; transform: translateY(-14%); } }
+main section:focus, .site-end:focus { outline: none; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
