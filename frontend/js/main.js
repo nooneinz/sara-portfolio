@@ -164,7 +164,12 @@
     root.classList.toggle("on-hero", top);
     root.classList.toggle("fab-dark", bottom);
   };
-  window.addEventListener("scroll", syncHeader, { passive: true });
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; syncHeader(); });
+  }, { passive: true });
 
   /* ---------------- Names behind the dunes ----------------
      RIDGES holds the skyline of each cut-out: 61 heights, left to right, in thousandths of the frame.
@@ -183,7 +188,13 @@
   const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   const PX = 64; // the name is measured at this size, then scaled
 
+  const inks = new Map();
   function inkOf(lines, en) {
+    const key = `${lines.join("|")}${document.fonts?.check(`600 20px "Alexandria"`, lines[0])}`;
+    if (!inks.has(key)) inks.set(key, measureInk(lines, en));
+    return inks.get(key);
+  }
+  function measureInk(lines, en) {
     pen.font = `600 ${PX}px ${FONT}`;
     const spacing = en ? -0.04 * PX : 0;
     if ("letterSpacing" in pen) pen.letterSpacing = `${spacing}px`;
@@ -199,9 +210,14 @@
     const d = pen.getImageData(0, 0, W, H).data, last = base + (lines.length - 1) * lh * PX, cols = [];
     let top = H, bottom = 0;
     for (let x = 0; x < W; x += 2) {
-      const ys = [];
-      for (let y = 0; y < H; y += 2) if (d[(y * W + x) * 4 + 3] > 100) { ys.push(y - pad0); top = Math.min(top, y - pad0); bottom = Math.max(bottom, y - pad0); }
-      cols.push(ys);
+      // under[y] = how many inked samples sit at y or lower
+      const under = new Uint16Array((H >> 1) + 2);
+      for (let r = (H - 1) >> 1; r >= 0; r--) {
+        const on = d[(r * 2 * W + x) * 4 + 3] > 100;
+        under[r] = under[r + 1] + (on ? 1 : 0);
+        if (on) { const y = r * 2 - pad0; if (y < top) top = y; if (y > bottom) bottom = y; }
+      }
+      cols.push(under);
     }
     return { W, cols, top, bottom, last };
   }
@@ -210,13 +226,11 @@
   function reads(ink, k, left, top, ridgeAt) {
     const N = 14, seen = new Array(N).fill(0), lost = new Array(N).fill(0);
     let tail = 0, tailLost = 0;
-    ink.cols.forEach((ys, i) => {
-      const r = ridgeAt(left + i * 2 * k), g = Math.min(N - 1, Math.floor((i / ink.cols.length) * N));
-      for (const y of ys) {
-        const hid = top + y * k > r, low = y > ink.last + 3;
-        seen[g]++; if (hid) lost[g]++;
-        if (low) { tail++; if (hid) tailLost++; }
-      }
+    const at = (under, y) => under[clamp(Math.ceil((y + PX) / 2), 0, under.length - 1)];
+    ink.cols.forEach((under, i) => {
+      const cut = (ridgeAt(left + i * 2 * k) - top) / k, g = Math.min(N - 1, Math.floor((i / ink.cols.length) * N));
+      seen[g] += under[0]; lost[g] += at(under, cut);
+      tail += at(under, ink.last + 3); tailLost += at(under, Math.max(cut, ink.last + 3));
     });
     return lost.every((l, g) => l <= seen[g] * 0.17) && tailLost <= tail * 0.12;
   }
@@ -262,20 +276,32 @@
     el.textContent = lines.join("\n");
     Object.assign(el.style, { fontSize: `${best.size.toFixed(1)}px`, lineHeight: lines.length > 1 ? "1.2" : "1", left: `${(best.cx - sx).toFixed(1)}px`, top: `${(best.top - sy).toFixed(1)}px`, bottom: "auto" });
   }
-  const fitWords = () => document.querySelectorAll(".hero-word, .band-word").forEach(placeName);
+  /* What is on screen is placed now; the rest one at a time in between frames, so the page never freezes. */
+  let fitRun = 0;
+  const fitWords = () => {
+    const run = ++fitRun, words = [...document.querySelectorAll(".hero-word, .band-word")].filter((w) => w.offsetParent);
+    const near = words.filter((w) => { const r = w.closest(".hero, .band").getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+    near.forEach(placeName);
+    const rest = words.filter((w) => !near.includes(w));
+    const next = () => {
+      if (run !== fitRun || !rest.length) return;
+      placeName(rest.shift());
+      setTimeout(next, 30);
+    };
+    setTimeout(next, 30);
+  };
 
   /* Each name rises once, when a good part of its photograph is on screen. */
   const rise = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add("is-in");
     rise.unobserve(e.target);
-  }), { threshold: 0.4 });
+  }), { threshold: 0.25 });
   const fontReady = Promise.race([
     document.fonts?.load(`600 100px "Alexandria"`, "سارةSara") ?? Promise.resolve(),
     new Promise((r) => setTimeout(r, 1500)),
   ]).catch(() => {});
   fontReady.then(() => { fitWords(); requestAnimationFrame(() => document.querySelectorAll(".hero, .band").forEach((el) => rise.observe(el))); });
-  document.fonts?.ready.then(fitWords);
   let fitW = window.innerWidth, fitH = window.innerHeight;
   window.addEventListener("resize", () => {
     // Phone browsers resize when their bars slide away; that alone must not move anything.
@@ -283,8 +309,77 @@
     fitW = window.innerWidth; fitH = window.innerHeight;
     fitWords(); syncHeader();
   });
-  fitWords();
   syncHeader();
+
+  /* Photographs are decoded a screen and a half ahead, so none of them hitches on arrival. */
+  const ahead = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    ahead.unobserve(e.target);
+    e.target.querySelectorAll("img").forEach((im) => im.decode?.().catch(() => {}));
+  }), { rootMargin: "150% 0px" });
+  document.querySelectorAll(".band").forEach((b) => ahead.observe(b));
+  // Only the photographs around the screen hold live layers; the others cost nothing.
+  const live = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("near", e.isIntersecting)), { rootMargin: "40% 0px" });
+  document.querySelectorAll(".hero, .band").forEach((b) => live.observe(b));
+
+  /* ---------------- Depth on scroll, for browsers without scroll timelines ---------------- */
+  if (!reduceMotion && !CSS.supports("animation-timeline: view()")) {
+    const layers = [...document.querySelectorAll(".hero, .band")].map((el) => ({
+      el, on: false,
+      far: el.querySelector(".hero-stage .hero-img, .band-stage > .band-img"),
+      near: el.matches(".band") ? el.querySelector(".band-stage > .band-img:last-child") : null,
+      name: el.querySelector(".hero-name, .band-name"),
+    }));
+    const vis = new IntersectionObserver((es) => es.forEach((e) => { layers.find((l) => l.el === e.target).on = e.isIntersecting; move(); }));
+    let queued = false;
+    const move = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const vh = window.innerHeight;
+        layers.filter((l) => l.on).map((l) => { const r = l.el.getBoundingClientRect(); return [l, clamp((vh - r.top) / (vh + r.height))]; }).forEach(([l, p]) => {
+          const inn = Math.pow(1 - Math.min(1, p * 2), 2), out = Math.pow(Math.max(0, p * 2 - 1), 2);
+          l.far.style.translate = `0 ${(p * 14 - 7).toFixed(2)}%`;
+          if (l.near) l.near.style.translate = `0 ${(inn * 9).toFixed(2)}%`;
+          l.name.style.translate = `0 ${(inn * 6 - out * 7).toFixed(2)}%`;
+        });
+      });
+    };
+    layers.forEach((l) => vis.observe(l.el));
+    window.addEventListener("scroll", move, { passive: true });
+  }
+
+  /* ---------------- Blocks settle in once, as they arrive ---------------- */
+  const arrive = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) return; // still below; anything already passed is simply shown
+    e.target.classList.add("in");
+    arrive.unobserve(e.target);
+  }), { rootMargin: "0px 0px -7% 0px" });
+  if (!reduceMotion) {
+    document.querySelectorAll(".band-copy, .spots, .showcase, .all-wrap, .sub-head, .step, .xp-row, .cert-showcase, .ent-row, .ent-sub, .cta-row, .end-grid, .end-bar").forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("rv");
+      arrive.observe(el);
+    });
+  }
+
+  /* ---------------- Numbers roll to their value ---------------- */
+  function rollNumbers(scope) {
+    if (reduceMotion) return;
+    scope.querySelectorAll(".stat strong, .slide-metric strong, .work-meta .num").forEach((el) => {
+      const text = el.textContent.trim();
+      if (el.querySelector(".odo") || !/\d/.test(text)) return;
+      let i = 0;
+      const strip = Array.from({ length: 20 }, (_, n) => `<span>${n % 10}</span>`).join("");
+      const cols = [...text].map((ch) => (/\d/.test(ch)
+        ? `<span class="odo-col"><span class="odo-strip" style="--i:${i++};--to:${-(10 + +ch) * 5}%">${strip}</span></span>`
+        : `<span>${escHtml(ch)}</span>`)).join("");
+      el.innerHTML = `<span class="visually-hidden">${escHtml(text)}</span><span class="odo" aria-hidden="true">${cols}</span>`;
+      arrive.observe(el.querySelector(".odo"));
+    });
+  }
+  rollNumbers(document);
 
   const setMenu = (open) => {
     nav.classList.toggle("is-open", open);
@@ -619,6 +714,7 @@
     goTo(slide, false);
     labelCerts();
     buildRolls();
+    rollNumbers(track);
   }
 
   slidesKeys(track, () => slide, () => shown().length, goTo);
@@ -711,6 +807,7 @@
           </div>
         </a>
       </section>`;
+    rollNumbers(body);
     page.setAttribute("aria-labelledby", "work-title");
     return true;
   }
@@ -725,7 +822,7 @@
     fitWords();
     syncHeader();
     page.scrollTop = 0;
-    requestAnimationFrame(() => requestAnimationFrame(() => page.querySelector(".band").classList.add("is-in")));
+    requestAnimationFrame(() => requestAnimationFrame(() => page.querySelector(".band").classList.add("is-in", "near")));
     root.style.overflow = "hidden";
     body.focus({ preventScroll: true });
   }
