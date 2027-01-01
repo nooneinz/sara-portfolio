@@ -8,7 +8,7 @@
     "kind_en": "Featured project",
     "problem_ar": "الشركات عندها بيانات مالية ومبيعات ومخزون، لكن تحويلها إلى قرار يأخذ وقتاً، ويضيع معه الهدر والفرص.",
     "problem_en": "Companies hold finance, sales and inventory data, but turning it into a decision is slow, so waste and opportunities go unnoticed.",
-    "solution_ar": "منصة B2B SaaS تعتمد على Agentic AI تحلّل البيانات وتقدّم توصيات استراتيجية فورية وتقارير تفاعلية. شاركت بها في مسابقة “Engineer It with AI” التابعة لمؤسسة مدار.",
+    "solution_ar": "منصة B2B SaaS تعتمد على Agentic AI تحلّل البيانات وتقدّم توصيات استراتيجية فورية وتقارير تفاعلية. شاركت بها في مسابقة «Engineer It with AI» التابعة لمؤسسة مدار.",
     "solution_en": "A B2B SaaS platform that uses Agentic AI to analyze the data and give instant strategic recommendations and interactive reports. Entered in the “Engineer It with AI” competition by Madaar.",
     "tags": [
       "Django",

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سارة الحربي | Sara Alharbi — AI Engineer</title>
-  <meta name="description" content="سارة الحربي — مهندسة ذكاء اصطناعي ومطوّرة باك إند، حاصلة على بكالوريوس علوم الحاسوب والذكاء الاصطناعي بمرتبة الشرف الأولى. Django وFastAPI وواجهات REST ووكلاء الذكاء الاصطناعي، ومؤسِّسة مشاركة لبصيرة." />
+  <title>سارة الحربي | مهندسة ذكاء اصطناعي</title>
+  <meta name="description" content="سارة الحربي، مهندسة ذكاء اصطناعي ومطوّرة باك إند، حاصلة على بكالوريوس علوم الحاسوب والذكاء الاصطناعي بمرتبة الشرف الأولى. Django وFastAPI وواجهات REST ووكلاء الذكاء الاصطناعي، ومؤسِّسة مشاركة لبصيرة." />
   <meta name="theme-color" content="#111117" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111117" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
@@ -15,6 +15,8 @@
       try { t = localStorage.getItem("sa-theme"); } catch (e) {}
       if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", t);
+      /* Same for the language, so the page never flips sides after it is drawn. */
+      try { if (localStorage.getItem("sa-lang") === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; } } catch (e) {}
     })();
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -26,23 +28,34 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="canonical" href="https://saraai.site/" />
 
-  <meta property="og:title" content="سارة الحربي | Sara Alharbi" />
-  <meta property="og:description" content="مهندسة ذكاء اصطناعي ومطوّرة باك إند — Django وFastAPI وRAG ووكلاء الذكاء الاصطناعي. اسأل المساعد عن مشاريعي ومهاراتي." />
+  <meta property="og:title" content="سارة الحربي | مهندسة ذكاء اصطناعي" />
+  <meta property="og:site_name" content="Sara Alharbi" />
+  <meta property="og:locale" content="ar_OM" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:description" content="مهندسة ذكاء اصطناعي ومطوّرة باك إند. أبني أنظمة ذكاء اصطناعي تشتغل داخل منتجات حقيقية." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://saraai.site/" />
-  <meta property="og:image" content="https://saraai.site/img/og-image.jpg?v=9" />
+  <meta property="og:image" content="https://saraai.site/img/og-image.jpg?v=10" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="اسم سارة يطلع من خلف كثيب رملي بالأبيض والأسود" />
+  <meta name="twitter:title" content="سارة الحربي | مهندسة ذكاء اصطناعي" />
+  <meta name="twitter:description" content="مهندسة ذكاء اصطناعي ومطوّرة باك إند. أبني أنظمة ذكاء اصطناعي تشتغل داخل منتجات حقيقية." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://saraai.site/img/og-image.jpg?v=9" />
+  <meta name="twitter:image" content="https://saraai.site/img/og-image.jpg?v=10" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
+  <script>
+    /* Fetch the faces of the visitor's language first. */
+    (document.documentElement.lang === "en" ? ["alexandria-latin", "inter-latin"] : ["alexandria-arabic", "plex-arabic-400", "plex-arabic-500", "plex-arabic-600"]).forEach(function (f) {
+      var l = document.createElement("link");
+      l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = ""; l.href = "fonts/" + f + ".woff2";
+      document.head.appendChild(l);
+    });
+  </script>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/digits.woff2" crossorigin />
   <link rel="preload" as="image" href="img/hero/wide-front.webp" media="(min-aspect-ratio: 5/8)" />
   <link rel="preload" as="image" href="img/hero/tall-front.webp" media="not all and (min-aspect-ratio: 5/8)" />
-  <link rel="stylesheet" href="css/styles.css?v=20270101c" />
+  <link rel="stylesheet" href="css/styles.css?v=20270101d" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
@@ -50,7 +63,7 @@
   <!-- ================= HEADER ================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="logo" aria-label="سارة الحربي — الصفحة الرئيسية">
+      <a href="#top" class="logo" aria-label="سارة الحربي، الصفحة الرئيسية">
         <img class="logo-img only-light" src="img/logo-block-black.png" alt="" width="37" height="44" />
         <img class="logo-img only-dark" src="img/logo-block-white.png" alt="" width="37" height="44" />
         <span class="logo-name" data-en="Sara Alharbi">سارة الحربي</span>
@@ -93,7 +106,7 @@
         <div class="hero-copy">
           <p class="hero-line" data-en="I build AI systems that run inside real products.">أبني أنظمة ذكاء اصطناعي تشتغل داخل منتجات حقيقية</p>
           <div class="hero-actions">
-            <a class="pill pill-ink" href="#projects"><span data-roll data-en="View my work — 2026">شاهد أعمالي — 2026</span><span class="pill-dot" aria-hidden="true">→</span></a>
+            <a class="pill pill-ink" href="#projects"><span data-roll data-en="View my work · 2026">شاهد أعمالي · 2026</span><span class="pill-dot" aria-hidden="true">→</span></a>
             <a class="pill pill-ghost" href="mailto:Saraalharbi0031@gmail.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84" data-roll data-en="Contact me">تواصل معي</a>
           </div>
         </div>
@@ -220,7 +233,7 @@
               <p class="xp-desc" data-en="Co-founded an agentic-AI platform that turns a company’s sales, finance and inventory data into recommendations. I lead the backend and AI work: Django REST APIs, PostgreSQL, agents that hand work to each other, and CI/CD from GitHub to Render behind Cloudflare.">أسّسنا منصة ذكاء اصطناعي وكيلي تحوّل بيانات المبيعات والمالية والمخزون في الشركة إلى توصيات، وأقود فيها الباك إند والذكاء الاصطناعي: واجهات Django REST وPostgreSQL ووكلاء يسلّمون العمل لبعضهم، مع نشر آلي من GitHub إلى Render خلف Cloudflare.</p>
               <ul class="tags" lang="en" dir="ltr"><li>Django</li><li>Agentic AI</li><li>PostgreSQL</li><li>CI/CD</li></ul>
             </div>
-            <div class="xp-date"><span data-en="Jun 2026 — Present">يونيو 2026 — حتى الآن</span><span class="xp-now"><i aria-hidden="true"></i><span data-en="Current">حاليًا</span></span></div>
+            <div class="xp-date"><span data-en="Jun 2026 – Present">يونيو 2026 – حتى الآن</span><span class="xp-now"><i aria-hidden="true"></i><span data-en="Current">حاليًا</span></span></div>
           </li>
           <li class="xp-row">
             <img class="xp-logo" src="img/experience/omantel.jpg" alt="" width="56" height="56" data-fb="O" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'xp-logo xp-fb',textContent:this.dataset.fb}))" />
@@ -231,7 +244,7 @@
               <ul class="tags" lang="en" dir="ltr"><li>IT Support</li><li>Agentic AI</li><li>RAG</li></ul>
               <div class="cert-actions"><button type="button" class="cert-view" data-cert="img/community/omantel-training.jpg" data-title="Omantel · On-job training" aria-haspopup="dialog"><span data-en="View certificate">انظر للشهادة</span></button></div>
             </div>
-            <div class="xp-date"><span data-en="Nov 2026 — Dec 2026">نوفمبر 2026 — ديسمبر 2026</span></div>
+            <div class="xp-date"><span data-en="Nov 2026 – Dec 2026">نوفمبر 2026 – ديسمبر 2026</span></div>
           </li>
           <li class="xp-row">
             <img class="xp-logo" src="img/experience/majan.jpg" alt="" width="56" height="56" data-fb="M" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'xp-logo xp-fb',textContent:this.dataset.fb}))" />
@@ -242,17 +255,17 @@
               <ul class="tags" lang="en" dir="ltr"><li>Web Technologies</li><li>Front-End</li></ul>
               <div class="cert-actions"><button type="button" class="cert-view" data-cert="img/community/majan-completion.jpg" data-title="Majan Youth Empowerment Program" aria-haspopup="dialog"><span data-en="View certificate">انظر للشهادة</span></button></div>
             </div>
-            <div class="xp-date"><span data-en="Sep 2026 — Dec 2026">سبتمبر 2026 — ديسمبر 2026</span></div>
+            <div class="xp-date"><span data-en="Sep 2026 – Dec 2026">سبتمبر 2026 – ديسمبر 2026</span></div>
           </li>
           <li class="xp-row">
             <img class="xp-logo" src="img/experience/mtcit.jpg" alt="" width="56" height="56" data-fb="M" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'xp-logo xp-fb',textContent:this.dataset.fb}))" />
             <div class="xp-main">
               <h3 class="xp-org" lang="en" dir="ltr">Ministry of Transport, Communications &amp; IT</h3>
               <p class="xp-role"><span data-en="Training in IT &amp; AI">تدريب في تكنولوجيا المعلومات والذكاء الاصطناعي</span> · <span data-en="Oman">عُمان</span></p>
-              <p class="xp-desc" data-en="Took part in the intensive boot camp for the “Engineer It with AI” competition, focused on Agentic AI fundamentals, UI/UX design principles, and prototyping intelligent solutions.">شاركت في المعسكر التدريبي المكثّف لمسابقة “Engineer It with AI”، وركّز على أساسيات الـ Agentic AI ومبادئ تصميم تجربة المستخدم وبناء نماذج أولية لحلول ذكية.</p>
+              <p class="xp-desc" data-en="Took part in the intensive boot camp for the «Engineer It with AI» competition, focused on Agentic AI fundamentals, UI/UX design principles, and prototyping intelligent solutions.">شاركت في المعسكر التدريبي المكثّف لمسابقة «Engineer It with AI»، وركّز على أساسيات الـ Agentic AI ومبادئ تصميم تجربة المستخدم وبناء نماذج أولية لحلول ذكية.</p>
               <ul class="tags" lang="en" dir="ltr"><li>Agentic AI</li><li>UI/UX</li><li>Prototyping</li></ul>
             </div>
-            <div class="xp-date"><span data-en="Jul 2026 — Sep 2026">يوليو 2026 — سبتمبر 2026</span></div>
+            <div class="xp-date"><span data-en="Jul 2026 – Sep 2026">يوليو 2026 – سبتمبر 2026</span></div>
           </li>
         </ul>
       </div>
@@ -278,10 +291,10 @@
 
         <ul class="ent-list degree-list">
           <li class="ent-row">
-            <div class="ent-date" lang="en" dir="ltr">2021 — 2026</div>
+            <div class="ent-date" lang="en" dir="ltr">2021 – 2026</div>
             <div class="ent-main">
               <h3 class="ent-title" data-en="B.Sc. in Computer Science &amp; Artificial Intelligence">بكالوريوس علوم الحاسوب والذكاء الاصطناعي</h3>
-              <p class="xp-role" data-en="Gulf College — Cardiff Metropolitan University">كلية الخليج — جامعة كارديف متروبوليتان</p>
+              <p class="xp-role" data-en="Gulf College, Cardiff Metropolitan University">كلية الخليج، جامعة كارديف متروبوليتان</p>
               <p class="xp-desc" data-en="First Class Honours, GPA 3.9. Awarded 15 July 2026.">مرتبة الشرف الأولى، المعدل 3.9. تاريخ المنح 15 يوليو 2026.</p>
               <ul class="tags" lang="en" dir="ltr"><li>First Class Honours</li><li>GPA 3.9</li></ul>
             </div>
@@ -470,7 +483,7 @@
         </div>
 
         <p class="cta-row">
-          <a class="pill" href="https://www.linkedin.com/in/sara-alharbi-1b53263a2" target="_blank" rel="noopener"><span data-roll data-en="View my full career on LinkedIn">اطّلع على مسيرتي المهنية وتجاربي كاملة على LinkedIn</span> <span aria-hidden="true">↗</span></a>
+          <a class="pill" href="https://www.linkedin.com/in/sara-alharbi-1b53263a2" target="_blank" rel="noopener"><span data-roll data-en="View my full career on LinkedIn">شاهد مسيرتي كاملة على LinkedIn</span> <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </section>
@@ -495,7 +508,7 @@
       <div class="container">
         <ul class="ent-list">
           <li class="ent-row">
-            <div class="ent-date" data-en="20 — 24 Sep 2026">20 — 24 سبتمبر 2026</div>
+            <div class="ent-date" data-en="20 – 24 Sep 2026">20 – 24 سبتمبر 2026</div>
             <div class="ent-main">
               <h3 class="ent-title" data-en="Entrepreneurship Camp for Innovators">معسكر رواد ريادة الأعمال للمبتكرين</h3>
               <p class="xp-role" data-en="University track · with Riyada and the Ministry of Higher Education, Research &amp; Innovation">فئة التعليم الجامعي · بالتعاون مع ريادة ووزارة التعليم العالي والبحث العلمي والابتكار</p>
@@ -505,7 +518,7 @@
             </div>
           </li>
           <li class="ent-row">
-            <div class="ent-date" data-en="25 — 29 Oct 2026">25 — 29 أكتوبر 2026</div>
+            <div class="ent-date" data-en="25 – 29 Oct 2026">25 – 29 أكتوبر 2026</div>
             <div class="ent-main">
               <h3 class="ent-title" data-en="Developing local suppliers for SMEs">تطوير موردين محليين للمؤسسات الصغيرة والمتوسطة</h3>
               <p class="xp-role" data-en="Al-Ansar Institute · Riyada · Muscat Entrepreneurship Hall">معهد الأنصار للعلوم الإدارية · ريادة · قاعة ريادة الأعمال بمسقط</p>
@@ -546,7 +559,7 @@
       <div class="container">
         <ul class="ent-list">
           <li class="ent-row">
-            <div class="ent-date" data-en="14 — 16 Dec 2026">14 — 16 ديسمبر 2026</div>
+            <div class="ent-date" data-en="14 – 16 Dec 2026">14 – 16 ديسمبر 2026</div>
             <div class="ent-main">
               <h3 class="ent-title" data-en="Workshop: Developing personal skills">ورشة «تطوير المهارات الشخصية»</h3>
               <p class="xp-role" data-en="Omantel Academy">أكاديمية عمانتل</p>
@@ -576,7 +589,7 @@
             </div>
           </li>
           <li class="ent-row">
-            <div class="ent-date" data-en="Sep — Dec 2026">سبتمبر — ديسمبر 2026</div>
+            <div class="ent-date" data-en="Sep – Dec 2026">سبتمبر – ديسمبر 2026</div>
             <div class="ent-main">
               <h3 class="ent-title" data-en="Majan youth empowerment programme · first edition">برنامج مجان لتمكين الشباب · النسخة الأولى</h3>
               <p class="xp-role" data-en="Majan Programmers">Majan Programmers</p>
@@ -650,7 +663,7 @@
     <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions">
       <div class="msg msg-bot">
         <span class="msg-who" data-en="Assistant">المساعد</span>
-        <p class="msg-text" data-en="Welcome. Ask me about Sara’s projects, skills, or how to reach her — in Arabic or English.">أهلاً بك. اسألني عن مشاريع سارة، مهاراتها، أو طريقة التواصل معها — بالعربية أو بالإنجليزية.</p>
+        <p class="msg-text" data-en="Welcome. Ask me about Sara’s projects, skills, or how to reach her, in Arabic or English.">أهلاً بك. اسألني عن مشاريع سارة، مهاراتها، أو طريقة التواصل معها — بالعربية أو بالإنجليزية.</p>
       </div>
     </div>
 
@@ -685,9 +698,10 @@
       <button type="button" class="cert-close" aria-label="إغلاق" data-ar-label="إغلاق" data-en-label="Close">✕</button>
     </div>
     <img id="cert-dialog-img" alt="" />
+    <p class="cert-note" id="cert-note" role="alert" hidden></p>
   </dialog>
 
-  <script src="js/config.js?v=20270101c"></script>
-  <script src="js/main.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101d"></script>
+  <script src="js/main.js?v=20270101d"></script>
 </body>
 </html>

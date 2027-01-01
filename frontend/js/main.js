@@ -15,20 +15,34 @@
 
   /* ---------------- Language (AR / EN) ---------------- */
   const STR = {
-    ar: { menu: "القائمة", close: "إغلاق", you: "أنت", bot: "المساعد", typing: "يكتب…", online: "متصل", offline: "غير متصل",
-      noAnswer: "تعذّر الحصول على إجابة الآن.", none: "لم تصل إجابة.", timeout: "انتهت مهلة الطلب. حاول مرة أخرى.",
-      conn: "تعذّر الاتصال بالمساعد حالياً. يمكنك التواصل مع سارة مباشرة عبر Saraalharbi0031@gmail.com",
+    ar: { menu: "القائمة", close: "إغلاق", you: "أنت", bot: "المساعد", typing: "يكتب…", online: "متصل", offline: "تعذّر الرد",
+      none: "رجع المساعد بدون إجابة. أعد صياغة السؤال وأرسله مرة أخرى.",
+      empty: "اكتب سؤالك أولاً، ثم اضغط إرسال.",
+      noNet: "جهازك غير متصل بالإنترنت. أعد الاتصال ثم أرسل السؤال مرة أخرى.",
+      timeout: "تأخر المساعد في الرد فأوقفنا الطلب. سؤالك ما زال في الخانة، أرسله مرة أخرى.",
+      many: "وصلت أسئلة كثيرة في وقت قصير. انتظر دقيقة ثم أرسل السؤال مرة أخرى.",
+      badQ: "لم يقبل المساعد هذا السؤال. اكتبه في أقل من 600 حرف ثم أرسله.",
+      conn: "خدمة المساعد متوقفة الآن، والعطل من الموقع وليس منك. جرّب بعد قليل أو راسل سارة: Saraalharbi0031@gmail.com",
+      noWorks: "لم تُحمَّل قائمة المشاريع. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.", retry: "أعد المحاولة",
+      noCert: "لم تُحمَّل صورة الشهادة. تأكد من اتصالك بالإنترنت ثم افتحها مرة أخرى.",
       thinking: "جارٍ الكتابة", link: "رابط", sw: "التبديل إلى الإنجليزية",
       open: "افتح المشروع", show: "اعرض المشروع", view: "عرض المشروع", discipline: "المجال", stack: "التقنيات",
       cover: "الغلاف", poster: "ملصق المشروع", ui: "الواجهة", screen: "الشاشة الرئيسية", arch: "المعمارية", flow: "تدفق البيانات",
-      next: "المشروع التالي", prev: "المشروع السابق", index: "الفهرس", indexTitle: "فهرس المشاريع", priv: "المستودع غير منشور", home: "سارة الحربي — الصفحة الرئيسية" },
-    en: { menu: "Menu", close: "Close", you: "You", bot: "Assistant", typing: "Typing…", online: "Online", offline: "Offline",
-      noAnswer: "Couldn't get an answer right now.", none: "No answer received.", timeout: "The request timed out. Please try again.",
-      conn: "Couldn't reach the assistant right now. You can contact Sara directly at Saraalharbi0031@gmail.com",
+      next: "المشروع التالي", prev: "المشروع السابق", index: "الفهرس", indexTitle: "فهرس المشاريع", priv: "المستودع غير منشور", home: "سارة الحربي، الصفحة الرئيسية" },
+    en: { menu: "Menu", close: "Close", you: "You", bot: "Assistant", typing: "Typing…", online: "Online", offline: "No reply",
+      none: "The assistant came back without an answer. Rephrase the question and send it again.",
+      empty: "Type your question first, then press Send.",
+      noNet: "Your device is offline. Reconnect, then send the question again.",
+      timeout: "The assistant took too long, so we stopped. Your question is still in the box: send it again.",
+      many: "Too many questions arrived in a short time. Wait a minute, then send it again.",
+      badQ: "The assistant didn't accept this question. Keep it under 600 characters and send it again.",
+      conn: "The assistant is down right now. The fault is on our side, not yours. Try again soon or write to Sara: Saraalharbi0031@gmail.com",
+      noWorks: "The project list didn't load. Check your connection, then try again.", retry: "Try again",
+      noCert: "The certificate image didn't load. Check your connection, then open it again.",
       thinking: "Typing", link: "Link", sw: "Switch to Arabic",
       open: "Open project", show: "Show project", view: "View project", discipline: "Discipline", stack: "Stack",
       cover: "Cover", poster: "Project poster", ui: "Interface", screen: "Main screen", arch: "Architecture", flow: "Data flow",
-      next: "Next project", prev: "Previous project", index: "Index", indexTitle: "Project index", priv: "Private repository", home: "Sara Alharbi — home" },
+      next: "Next project", prev: "Previous project", index: "Index", indexTitle: "Project index", priv: "Private repository", home: "Sara Alharbi, home" },
   };
   let lang = store.get("sa-lang") === "en" ? "en" : "ar";
   const t = (k) => STR[lang][k];
@@ -38,17 +52,18 @@
   document.querySelectorAll("[data-en]").forEach((el) => { el.dataset.ar = el.innerHTML; });
   document.querySelectorAll("[data-en-ph]").forEach((el) => { el.dataset.arPh = el.getAttribute("placeholder") || ""; });
   const arTitle = document.title;
+  let openWorkTitle = ""; // the tab names the project while its page is open
+  const syncTitle = () => {
+    const site = lang === "en" ? "Sara Alharbi | AI Engineer" : arTitle;
+    document.title = openWorkTitle ? `${openWorkTitle} | ${lang === "en" ? "Sara Alharbi" : "سارة الحربي"}` : site;
+  };
 
-  /* ---------------- Letter roll ----------------
-     Each letter is stacked twice and slides up on hover, 20ms apart. Arabic letters join,
-     so Arabic labels roll as one piece. The visible copy is hidden from screen readers. */
+  /* ---------------- Label roll ----------------
+     The label is stacked twice and slides up on hover as one piece. The visible copy is hidden from screen readers. */
   function setRoll(el, text) {
     el.setAttribute("aria-label", text);
-    const parts = /[؀-ۿ]/.test(text) ? [text] : Array.from(text);
-    el.innerHTML = `<span class="roll" aria-hidden="true">${parts.map((c, i) => {
-      const ch = escHtml(c === " " ? " " : c);
-      return `<span class="roll-char"><span class="roll-stack" style="--i:${i}"><span>${ch}</span><span>${ch}</span></span></span>`;
-    }).join("")}</span>`;
+    const label = escHtml(text);
+    el.innerHTML = `<span class="roll" aria-hidden="true"><span class="roll-char"><span class="roll-stack"><span>${label}</span><span>${label}</span></span></span></span>`;
   }
   const buildRolls = () => document.querySelectorAll("[data-roll]").forEach((el) => setRoll(el, el.querySelector(".roll") ? el.getAttribute("aria-label") : el.textContent.trim()));
 
@@ -65,7 +80,7 @@
     if (toggle) toggle.setAttribute("aria-label", nav.classList.contains("is-open") ? t("close") : t("menu"));
     document.querySelectorAll(".msg-user .msg-who").forEach((el) => (el.textContent = t("you")));
     if (!busy) status.textContent = status.classList.contains("is-error") ? t("offline") : t("online");
-    document.title = l === "en" ? "Sara Alharbi — AI Engineer" : arTitle;
+    syncTitle();
     syncThemeBtn();
     store.set("sa-lang", l);
     fitWords();
@@ -393,6 +408,7 @@
     addMessage("user", q);
     input.value = "";
     setBusy(true);
+    document.getElementById("chat-suggestions").hidden = true; // the answer needs the room
 
     const { wrap, p } = addMessage("bot");
     showThinking(p);
@@ -408,24 +424,18 @@
         signal: controller.signal,
       });
 
-      let data = {};
-      try { data = await res.json(); } catch { /* non-JSON */ }
-
-      if (!res.ok) {
-        const detail = typeof data.detail === "string" ? data.detail : null;
-        throw new Error(detail || t("noAnswer"));
-      }
+      if (!res.ok) throw new Error(res.status === 429 ? "many" : res.status === 504 ? "timeout" : [400, 413, 422].includes(res.status) ? "badQ" : "conn");
+      const data = await res.json();
 
       await typeOut(p, data.answer || t("none"));
     } catch (err) {
       wrap.classList.add("msg-error");
-      const msg =
-        err.name === "AbortError"
-          ? t("timeout")
-          : err instanceof TypeError
-          ? t("conn")
-          : err.message;
+      const why = err.name === "AbortError" ? "timeout" : navigator.onLine === false ? "noNet" : ["many", "timeout", "badQ"].includes(err.message) ? err.message : "conn";
+      const msg = t(why);
+      setDir(p, msg);
+      input.value = q; // nothing typed is lost
       p.innerHTML = linkify(msg);
+      scrollToBottom();
       status.classList.add("is-error");
     } finally {
       clearTimeout(timer);
@@ -443,6 +453,9 @@
     e.preventDefault();
     ask(input.value);
   });
+
+  input.addEventListener("invalid", () => input.setCustomValidity(t("empty")));
+  input.addEventListener("input", () => input.setCustomValidity(""));
 
   chips.forEach((chip) => chip.addEventListener("click", () => ask(chip.textContent)));
 
@@ -706,6 +719,8 @@
     if (!renderWork(id)) return closeWork();
     clearTimeout(closing);
     page.classList.remove("is-closing");
+    openWorkTitle = items.find((p) => p.id === id).title;
+    syncTitle();
     page.hidden = false;
     fitWords();
     syncHeader();
@@ -716,6 +731,8 @@
   }
   function closeWork() {
     if (page.hidden) return;
+    openWorkTitle = "";
+    syncTitle();
     page.classList.add("is-closing");
     clearTimeout(closing);
     closing = setTimeout(() => { page.hidden = true; page.classList.remove("is-closing"); syncHeader(); }, reduceMotion ? 0 : 200);
@@ -746,22 +763,29 @@
     if (!page.hidden) route();
   }
 
-  (async () => {
+  async function loadWorks() {
     try {
       const res = await fetch("data/projects.json", { cache: "no-cache" });
-      if (!res.ok) return;
+      if (!res.ok) throw new Error(String(res.status));
       items = (await res.json()).map((p) => (p.showImages ? p : { ...p, image: null })); // screenshots only where opted in
       renderWorks();
       route();
-    } catch { /* keep the section empty */ }
-  })();
+    } catch {
+      track.innerHTML = `<li class="load-error" role="alert"><p>${t("noWorks")}</p><button type="button" class="pill">${t("retry")}</button></li>`;
+      track.querySelector("button").addEventListener("click", loadWorks);
+    }
+  }
+  loadWorks();
 
   /* ---------------- Certificate viewer ---------------- */
   const certDialog = document.getElementById("cert-dialog");
-  const certImg = document.getElementById("cert-dialog-img");
+  const certImg = document.getElementById("cert-dialog-img"), certNote = document.getElementById("cert-note");
+  certImg?.addEventListener("error", () => { certImg.hidden = true; certNote.textContent = t("noCert"); certNote.hidden = false; });
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".cert-view");
     if (!b || !certDialog?.showModal) return;
+    certNote.hidden = true;
+    certImg.hidden = false;
     certImg.src = b.dataset.cert;
     certImg.alt = b.dataset.title;
     document.getElementById("cert-dialog-title").textContent = b.dataset.title;
@@ -774,8 +798,10 @@
   /* A carousel is only as tall as the slide on screen, so short slides leave no blank space. */
   document.querySelectorAll(".track").forEach((tr) => {
     const fit = () => {
-      const s = tr.querySelector(":scope > .is-current");
-      if (s && s.offsetHeight) tr.style.height = `${s.offsetHeight}px`;
+      // Projects share the tallest slide's height, so the page below never moves. Certificates vary too much for that.
+      const s = tr.id === "track" ? [...tr.children] : [...tr.querySelectorAll(":scope > .is-current")];
+      const hgt = Math.max(0, ...s.map((x) => x.offsetHeight));
+      if (hgt) tr.style.height = `${hgt}px`;
     };
     const ro = new ResizeObserver(fit);
     const watch = () => { ro.disconnect(); [...tr.children].forEach((s) => ro.observe(s)); fit(); };
